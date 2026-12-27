@@ -1,0 +1,14 @@
+{
+  "appId": "com.sproutgarden.defense",
+  "appName": "萌芽保卫战",
+  "webDir": "www",
+  "backgroundColor": "#245d47",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile", "scrollEnabled": false },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true, "launchShowDuration": 1200, "launchFadeOutDuration": 180,
+      "backgroundColor": "#245d47", "showSpinner": false, "androidScaleType": "CENTER_CROP"
+    }
+  }
+}

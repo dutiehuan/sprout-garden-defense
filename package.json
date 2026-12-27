@@ -1,0 +1,10 @@
+{
+  "name": "garden-build",
+  "private": true,
+  "version": "3.1.0",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.cjs",
+    "package": "pwsh -NoProfile -File scripts/package.ps1"
+  }
+}
