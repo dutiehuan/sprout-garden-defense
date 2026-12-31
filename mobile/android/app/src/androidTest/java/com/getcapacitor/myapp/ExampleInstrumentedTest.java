@@ -21,6 +21,8 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        assertEquals("com.getcapacitor.app", appContext.getPackageName());
+        assertEquals("com.sproutgarden.defense", appContext.getPackageName());
+        assertEquals("萌芽保卫战", appContext.getApplicationInfo()
+                .loadLabel(appContext.getPackageManager()).toString());
     }
 }

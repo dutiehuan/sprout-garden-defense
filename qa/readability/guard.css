@@ -1,0 +1,25 @@
+/* Only the two-row four-player layout. The first heading starts 54.84px
+   below the arena split. Clamp the split before an inset moves the
+   heading across the viewport midpoint. At 601px, 48px bottom inset
+   leaves 295.5px for the two cards after borders, padding and gap. */
+@media (min-height:601px) and (max-height:680px) and (max-aspect-ratio:6/5){
+ .people-defense-screen[data-players="4"]{
+  grid-template-rows:clamp(50% - 54px,100% - var(--safe-bottom) - 321px,50% - 44px) minmax(0,1fr);
+ }
+ [data-players="4"] .people-answer-zones{
+  grid-template-rows:max(155px,50% - 1px) minmax(0,1fr);
+  container:answer-grid / size;
+ }
+ /* Use the available grid height, including the effect of the inset.
+    Keep the same score font and the 70px used by the three buttons. */
+ @container answer-grid (max-height:313px){
+  [data-players="4"] .people-player-zone:nth-child(n+3){
+   padding-block:1px;row-gap:1px;
+  }
+  [data-players="4"] .people-player-zone:nth-child(n+3) .pd-info{row-gap:1px}
+  [data-players="4"] .people-player-zone:nth-child(n+3) .pd-id,
+  [data-players="4"] .people-player-zone:nth-child(n+3) .pd-info>span b{font-size:1em}
+  [data-players="4"] .people-player-zone:nth-child(n+3) .pd-health span{line-height:1.15}
+  [data-players="4"] .people-player-zone:nth-child(n+3) .pd-health .pd-meter{height:4px;margin-top:1px}
+ }
+}

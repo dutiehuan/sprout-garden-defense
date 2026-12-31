@@ -1,0 +1,1312 @@
+{
+  "base": "8f37ed3fdae0da1764780544c38ce27f251e80182c1be594f4710e126e7a85e2",
+  "preview": "2586e7b39500e8d704fd0dc3fa3c555c39b6f4b7c5d8dec3c712b8defa364f83",
+  "method": "Reference boundaries are approximate. Fixed normalized RGB samples in the ready frame can include actors and controls. These are not fidelity scores.",
+  "cases": {
+    "2p-landscape": {
+      "note": "保留左右两席和横排选项，把红色血条移到首领名字上方。中路石板加冷光，两侧栅栏透出暖光。仍保留每席技能和真实题干。",
+      "references": {
+        "横屏双人.webp": {
+          "sha256": "c93c5d39693858086fc5bb35d1d9d1366872e4341ffdbaf8383d925d8c72bc9f",
+          "approxFieldPct": 60,
+          "rgb": {
+            "sky": [
+              9,
+              51,
+              123
+            ],
+            "fence": [
+              85,
+              59,
+              37
+            ],
+            "edge": [
+              99,
+              74,
+              51
+            ],
+            "path": [
+              131,
+              121,
+              119
+            ],
+            "lawn": [
+              69,
+              76,
+              63
+            ]
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "fieldPct": 60.0,
+          "boss": "岩盔队长",
+          "bossHeight": 132.3,
+          "plinthMidY": 195.8,
+          "estimatedRimWidth": 255.1,
+          "stageContainerWidth": 161.5,
+          "frontGap": 4.4,
+          "meterY": 12.8,
+          "minChoiceHeight": 76.3,
+          "choiceDirection": "横排",
+          "labels": [
+            "−92",
+            "−92"
+          ],
+          "bolts": 2,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              21,
+              58,
+              114
+            ],
+            "fence": [
+              77,
+              60,
+              49
+            ],
+            "edge": [
+              102,
+              92,
+              50
+            ],
+            "path": [
+              125,
+              124,
+              109
+            ],
+            "lawn": [
+              71,
+              82,
+              72
+            ]
+          }
+        },
+        "webkit": {
+          "fieldPct": 60.0,
+          "boss": "岩盔队长",
+          "bossHeight": 132.3,
+          "plinthMidY": 195.8,
+          "estimatedRimWidth": 255.1,
+          "stageContainerWidth": 161.5,
+          "frontGap": 4.4,
+          "meterY": 12.8,
+          "minChoiceHeight": 75.9,
+          "choiceDirection": "横排",
+          "labels": [
+            "−92",
+            "−92"
+          ],
+          "bolts": 2,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              21,
+              58,
+              114
+            ],
+            "fence": [
+              77,
+              60,
+              49
+            ],
+            "edge": [
+              102,
+              92,
+              50
+            ],
+            "path": [
+              125,
+              124,
+              110
+            ],
+            "lawn": [
+              71,
+              82,
+              72
+            ]
+          }
+        }
+      },
+      "before": {
+        "fieldPct": 61.0,
+        "bossHeight": 131.8,
+        "rgb": {
+          "sky": [
+            23,
+            61,
+            118
+          ],
+          "fence": [
+            75,
+            59,
+            50
+          ],
+          "edge": [
+            96,
+            88,
+            47
+          ],
+          "path": [
+            111,
+            110,
+            90
+          ],
+          "lawn": [
+            72,
+            83,
+            70
+          ]
+        },
+        "sha256": "45b577c263bf4555ad75d62d899575e915f76cd5ec4962b205bae9f17bc3fa74"
+      }
+    },
+    "2p-portrait": {
+      "note": "题卡左右对开，蓝粉两席的选项纵排。首领姓名与血条下移，蘑菇灯周边降亮。参考血条在约 14% 高处，实测约 11%，给首领和植物间距留空间。",
+      "references": {
+        "竖屏双人.webp": {
+          "sha256": "f835b72cc0726b96bbcddb5f2447ba24076c9ff01901a06dac3239873b4e8ae5",
+          "approxFieldPct": 56,
+          "rgb": {
+            "sky": [
+              28,
+              66,
+              118
+            ],
+            "fence": [
+              115,
+              88,
+              41
+            ],
+            "edge": [
+              75,
+              75,
+              66
+            ],
+            "path": [
+              104,
+              119,
+              110
+            ],
+            "lawn": [
+              71,
+              99,
+              61
+            ]
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "fieldPct": 56.0,
+          "boss": "岩盔队长",
+          "bossHeight": 185.3,
+          "plinthMidY": 332.8,
+          "estimatedRimWidth": 286.8,
+          "stageContainerWidth": 226.1,
+          "frontGap": 17.8,
+          "meterY": 116.2,
+          "minChoiceHeight": 69.0,
+          "choiceDirection": "竖排",
+          "labels": [
+            "−92",
+            "−92"
+          ],
+          "bolts": 2,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              47,
+              61,
+              100
+            ],
+            "fence": [
+              91,
+              71,
+              53
+            ],
+            "edge": [
+              98,
+              86,
+              56
+            ],
+            "path": [
+              105,
+              114,
+              90
+            ],
+            "lawn": [
+              80,
+              93,
+              71
+            ]
+          }
+        },
+        "webkit": {
+          "fieldPct": 56.0,
+          "boss": "岩盔队长",
+          "bossHeight": 185.3,
+          "plinthMidY": 332.8,
+          "estimatedRimWidth": 286.8,
+          "stageContainerWidth": 226.1,
+          "frontGap": 17.8,
+          "meterY": 116.2,
+          "minChoiceHeight": 68.9,
+          "choiceDirection": "竖排",
+          "labels": [
+            "−92",
+            "−92"
+          ],
+          "bolts": 2,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              47,
+              61,
+              100
+            ],
+            "fence": [
+              91,
+              71,
+              53
+            ],
+            "edge": [
+              98,
+              86,
+              56
+            ],
+            "path": [
+              105,
+              114,
+              91
+            ],
+            "lawn": [
+              80,
+              94,
+              71
+            ]
+          }
+        }
+      },
+      "before": {
+        "fieldPct": 55.0,
+        "bossHeight": 251.7,
+        "rgb": {
+          "sky": [
+            26,
+            63,
+            115
+          ],
+          "fence": [
+            92,
+            69,
+            52
+          ],
+          "edge": [
+            133,
+            115,
+            60
+          ],
+          "path": [
+            81,
+            88,
+            62
+          ],
+          "lawn": [
+            58,
+            70,
+            61
+          ]
+        },
+        "sha256": "6278c561cb7ca35c153aea6deb13ee7f69a237dc001e6b6ee07a7c8c417064ea"
+      }
+    },
+    "3p-landscape": {
+      "note": "按双人和四人之间的分区做三列。中间植物与首领保留垂直间距，纵排选项压缩间隙，飘字保留玩家编号。",
+      "references": {
+        "横屏双人.webp": {
+          "sha256": "c93c5d39693858086fc5bb35d1d9d1366872e4341ffdbaf8383d925d8c72bc9f",
+          "approxFieldPct": 60,
+          "rgb": {
+            "sky": [
+              9,
+              51,
+              123
+            ],
+            "fence": [
+              85,
+              59,
+              37
+            ],
+            "edge": [
+              99,
+              74,
+              51
+            ],
+            "path": [
+              131,
+              121,
+              119
+            ],
+            "lawn": [
+              69,
+              76,
+              63
+            ]
+          }
+        },
+        "横屏四人.webp": {
+          "sha256": "45c9fdbc11fbec1fab71b4b5b3d59e583201d6e18f9b587d60c56491e78f860b",
+          "approxFieldPct": 54.75,
+          "rgb": {
+            "sky": [
+              36,
+              59,
+              88
+            ],
+            "fence": [
+              73,
+              74,
+              38
+            ],
+            "edge": [
+              92,
+              86,
+              48
+            ],
+            "path": [
+              115,
+              106,
+              36
+            ],
+            "lawn": [
+              123,
+              114,
+              52
+            ]
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "fieldPct": 56.5,
+          "boss": "岩盔队长",
+          "bossHeight": 120.8,
+          "plinthMidY": 184.6,
+          "estimatedRimWidth": 321.4,
+          "stageContainerWidth": 147.4,
+          "frontGap": 4.1,
+          "meterY": 34.1,
+          "minChoiceHeight": 32.4,
+          "choiceDirection": "竖排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92"
+          ],
+          "bolts": 3,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              31,
+              62,
+              77
+            ],
+            "fence": [
+              75,
+              60,
+              41
+            ],
+            "edge": [
+              107,
+              97,
+              50
+            ],
+            "path": [
+              107,
+              137,
+              120
+            ],
+            "lawn": [
+              109,
+              108,
+              54
+            ]
+          }
+        },
+        "webkit": {
+          "fieldPct": 56.5,
+          "boss": "岩盔队长",
+          "bossHeight": 120.8,
+          "plinthMidY": 184.6,
+          "estimatedRimWidth": 321.4,
+          "stageContainerWidth": 147.4,
+          "frontGap": 4.1,
+          "meterY": 34.1,
+          "minChoiceHeight": 32.2,
+          "choiceDirection": "竖排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92"
+          ],
+          "bolts": 3,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              31,
+              62,
+              78
+            ],
+            "fence": [
+              75,
+              60,
+              41
+            ],
+            "edge": [
+              107,
+              97,
+              50
+            ],
+            "path": [
+              107,
+              137,
+              121
+            ],
+            "lawn": [
+              109,
+              108,
+              54
+            ]
+          }
+        }
+      },
+      "before": {
+        "fieldPct": 55.0,
+        "bossHeight": 113.5,
+        "rgb": {
+          "sky": [
+            33,
+            66,
+            81
+          ],
+          "fence": [
+            70,
+            57,
+            41
+          ],
+          "edge": [
+            100,
+            92,
+            49
+          ],
+          "path": [
+            99,
+            131,
+            120
+          ],
+          "lawn": [
+            81,
+            90,
+            50
+          ]
+        },
+        "sha256": "28074232154dadaae89a44f66d0b05542ea7e8cbec2e26169ff12d2f93129d69"
+      }
+    },
+    "3p-portrait": {
+      "note": "同方向两份参考并列。三席从上到下各占一行，A/B/C 横排。中间植物留在前排，中央一列的飘字单独检查。",
+      "references": {
+        "竖屏双人.webp": {
+          "sha256": "f835b72cc0726b96bbcddb5f2447ba24076c9ff01901a06dac3239873b4e8ae5",
+          "approxFieldPct": 56,
+          "rgb": {
+            "sky": [
+              28,
+              66,
+              118
+            ],
+            "fence": [
+              115,
+              88,
+              41
+            ],
+            "edge": [
+              75,
+              75,
+              66
+            ],
+            "path": [
+              104,
+              119,
+              110
+            ],
+            "lawn": [
+              71,
+              99,
+              61
+            ]
+          }
+        },
+        "竖屏四人.jpg": {
+          "sha256": "41d4567cd029717e75b1c4ae03cd2771505310db6168bfd75b432fa451df0f8e",
+          "approxFieldPct": 42,
+          "rgb": {
+            "sky": [
+              33,
+              43,
+              84
+            ],
+            "fence": [
+              62,
+              66,
+              49
+            ],
+            "edge": [
+              72,
+              69,
+              44
+            ],
+            "path": [
+              121,
+              122,
+              66
+            ],
+            "lawn": [
+              80,
+              90,
+              47
+            ]
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "fieldPct": 44.0,
+          "boss": "岩盔队长",
+          "bossHeight": 158.2,
+          "plinthMidY": 220.1,
+          "estimatedRimWidth": 305.0,
+          "stageContainerWidth": 193.0,
+          "frontGap": 60.4,
+          "meterY": 32.3,
+          "minChoiceHeight": 66.5,
+          "choiceDirection": "横排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92"
+          ],
+          "bolts": 3,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              32,
+              56,
+              92
+            ],
+            "fence": [
+              102,
+              81,
+              47
+            ],
+            "edge": [
+              73,
+              79,
+              54
+            ],
+            "path": [
+              100,
+              147,
+              148
+            ],
+            "lawn": [
+              73,
+              80,
+              52
+            ]
+          }
+        },
+        "webkit": {
+          "fieldPct": 44.0,
+          "boss": "岩盔队长",
+          "bossHeight": 158.2,
+          "plinthMidY": 220.1,
+          "estimatedRimWidth": 305.0,
+          "stageContainerWidth": 193.0,
+          "frontGap": 60.4,
+          "meterY": 32.3,
+          "minChoiceHeight": 66.1,
+          "choiceDirection": "横排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92"
+          ],
+          "bolts": 3,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              32,
+              56,
+              92
+            ],
+            "fence": [
+              102,
+              82,
+              48
+            ],
+            "edge": [
+              73,
+              79,
+              54
+            ],
+            "path": [
+              100,
+              146,
+              147
+            ],
+            "lawn": [
+              73,
+              80,
+              52
+            ]
+          }
+        }
+      },
+      "before": {
+        "fieldPct": 43.0,
+        "bossHeight": 159.2,
+        "rgb": {
+          "sky": [
+            38,
+            68,
+            107
+          ],
+          "fence": [
+            90,
+            73,
+            45
+          ],
+          "edge": [
+            98,
+            97,
+            51
+          ],
+          "path": [
+            97,
+            146,
+            150
+          ],
+          "lawn": [
+            48,
+            67,
+            54
+          ]
+        },
+        "sha256": "051d7e036fc4de5230956ecd1ce07ab72cda32b6668a2eaa59584d0965fb89d6"
+      }
+    },
+    "4p-landscape": {
+      "note": "按四列配色做连续席位色带，前排向内收、增大护臂轮廓，暖光覆盖石路与草丛。保留真实的血量和得分。",
+      "references": {
+        "横屏四人.webp": {
+          "sha256": "45c9fdbc11fbec1fab71b4b5b3d59e583201d6e18f9b587d60c56491e78f860b",
+          "approxFieldPct": 54.75,
+          "rgb": {
+            "sky": [
+              36,
+              59,
+              88
+            ],
+            "fence": [
+              73,
+              74,
+              38
+            ],
+            "edge": [
+              92,
+              86,
+              48
+            ],
+            "path": [
+              115,
+              106,
+              36
+            ],
+            "lawn": [
+              123,
+              114,
+              52
+            ]
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "fieldPct": 54.75,
+          "boss": "岩盔队长",
+          "bossHeight": 115.5,
+          "plinthMidY": 179.0,
+          "estimatedRimWidth": 307.3,
+          "stageContainerWidth": 140.9,
+          "frontGap": 4.0,
+          "meterY": 34.1,
+          "minChoiceHeight": 35.9,
+          "choiceDirection": "竖排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92",
+            "P4 −92"
+          ],
+          "bolts": 4,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P4",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              30,
+              61,
+              77
+            ],
+            "fence": [
+              73,
+              61,
+              42
+            ],
+            "edge": [
+              105,
+              96,
+              50
+            ],
+            "path": [
+              124,
+              113,
+              55
+            ],
+            "lawn": [
+              107,
+              109,
+              60
+            ]
+          }
+        },
+        "webkit": {
+          "fieldPct": 54.75,
+          "boss": "岩盔队长",
+          "bossHeight": 115.5,
+          "plinthMidY": 179.0,
+          "estimatedRimWidth": 307.3,
+          "stageContainerWidth": 140.9,
+          "frontGap": 4.0,
+          "meterY": 34.1,
+          "minChoiceHeight": 35.8,
+          "choiceDirection": "竖排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92",
+            "P4 −92"
+          ],
+          "bolts": 4,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P4",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              31,
+              61,
+              78
+            ],
+            "fence": [
+              74,
+              61,
+              42
+            ],
+            "edge": [
+              105,
+              96,
+              50
+            ],
+            "path": [
+              123,
+              113,
+              55
+            ],
+            "lawn": [
+              106,
+              109,
+              59
+            ]
+          }
+        }
+      },
+      "before": {
+        "fieldPct": 55.0,
+        "bossHeight": 113.5,
+        "rgb": {
+          "sky": [
+            32,
+            66,
+            81
+          ],
+          "fence": [
+            70,
+            58,
+            41
+          ],
+          "edge": [
+            99,
+            92,
+            48
+          ],
+          "path": [
+            104,
+            99,
+            56
+          ],
+          "lawn": [
+            81,
+            92,
+            55
+          ]
+        },
+        "sha256": "d94ddd4a11d9653cdca0d442b82be838d48f1d349541addb592e06c87e5d011b"
+      }
+    },
+    "4p-portrait": {
+      "note": "两行两列。后移站台，减小四株植物并给石路留缝，收暗两角，抬高选项区。参考里的计时标签不替代实际技能状态。",
+      "references": {
+        "竖屏四人.jpg": {
+          "sha256": "41d4567cd029717e75b1c4ae03cd2771505310db6168bfd75b432fa451df0f8e",
+          "approxFieldPct": 42,
+          "rgb": {
+            "sky": [
+              33,
+              43,
+              84
+            ],
+            "fence": [
+              62,
+              66,
+              49
+            ],
+            "edge": [
+              72,
+              69,
+              44
+            ],
+            "path": [
+              121,
+              122,
+              66
+            ],
+            "lawn": [
+              80,
+              90,
+              47
+            ]
+          }
+        }
+      },
+      "browsers": {
+        "chromium": {
+          "fieldPct": 42.0,
+          "boss": "岩盔队长",
+          "bossHeight": 145.2,
+          "plinthMidY": 210.5,
+          "estimatedRimWidth": 280.0,
+          "stageContainerWidth": 177.2,
+          "frontGap": 63.6,
+          "meterY": 32.3,
+          "minChoiceHeight": 38.9,
+          "choiceDirection": "竖排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92",
+            "P4 −92"
+          ],
+          "bolts": 4,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P4",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              33,
+              56,
+              90
+            ],
+            "fence": [
+              101,
+              82,
+              48
+            ],
+            "edge": [
+              67,
+              76,
+              52
+            ],
+            "path": [
+              112,
+              108,
+              58
+            ],
+            "lawn": [
+              73,
+              84,
+              57
+            ]
+          }
+        },
+        "webkit": {
+          "fieldPct": 42.0,
+          "boss": "岩盔队长",
+          "bossHeight": 145.2,
+          "plinthMidY": 210.5,
+          "estimatedRimWidth": 280.0,
+          "stageContainerWidth": 177.2,
+          "frontGap": 63.6,
+          "meterY": 32.3,
+          "minChoiceHeight": 38.7,
+          "choiceDirection": "竖排",
+          "labels": [
+            "P1 −92",
+            "P2 −92",
+            "P3 −92",
+            "P4 −92"
+          ],
+          "bolts": 4,
+          "players": [
+            {
+              "id": "P1",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P2",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P3",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            },
+            {
+              "id": "P4",
+              "health": "201 / 201",
+              "streak": "1",
+              "score": "602"
+            }
+          ],
+          "rgb": {
+            "sky": [
+              34,
+              55,
+              90
+            ],
+            "fence": [
+              101,
+              82,
+              48
+            ],
+            "edge": [
+              67,
+              76,
+              52
+            ],
+            "path": [
+              112,
+              109,
+              58
+            ],
+            "lawn": [
+              73,
+              84,
+              57
+            ]
+          }
+        }
+      },
+      "before": {
+        "fieldPct": 43.0,
+        "bossHeight": 171.0,
+        "rgb": {
+          "sky": [
+            34,
+            64,
+            106
+          ],
+          "fence": [
+            82,
+            64,
+            42
+          ],
+          "edge": [
+            109,
+            92,
+            58
+          ],
+          "path": [
+            85,
+            88,
+            55
+          ],
+          "lawn": [
+            61,
+            81,
+            60
+          ]
+        },
+        "sha256": "031c258e9e28264fc2ad3ba4fda9fa504c782b2de0d045a772ea7c311d5dd4eb"
+      }
+    }
+  },
+  "hashes": {
+    "final/chromium/reference/2p-landscape-ready.png": "1acb67930ab2cf544de238c64428518586e7ce9d9186691f44010144536b91ba",
+    "final/chromium/reference/2p-landscape-action.png": "aaef430cb4078347e2f84b412ff125c617a130a72722b026fbaeadea7243f9a9",
+    "final/chromium/skill-rotation/2p-to-landscape.png": "7f89ae1b1ec5ce04e6fd578095abfe056c512f7153974b965d890320fd77338e",
+    "final/webkit/reference/2p-landscape-ready.png": "38bd37b37a0531a6f9d1857dc9fc4324b73be29a33e7787e2bb6053a78a5e50d",
+    "final/webkit/reference/2p-landscape-action.png": "6d1a2eb9972709ffcfe0114d44aa31f6524a93707915326bbc8c024bfc81a3bb",
+    "final/webkit/skill-rotation/2p-to-landscape.png": "a7abe5250d63f46f10a1521a5f3e830bde78c6a0e797676fe97eae5237e615d5",
+    "final/chromium/reference/2p-portrait-ready.png": "ceef3c3293ad2944689021db9bbc025e8c5d58a3905cf67d936bb3b670a8cbf9",
+    "final/chromium/reference/2p-portrait-action.png": "1ee1e78f0866cb873828b472cb99856336cbf8491447ebe6075a94634006c19b",
+    "final/chromium/skill-rotation/2p-to-portrait.png": "08b12f6f2332bb3c1a8fdb76b760c40683f1e8d68b8f12941667f979d9bada25",
+    "final/webkit/reference/2p-portrait-ready.png": "28accbbbac41dde57011facd679c6a92898955676ea07a721fdd3afa2ab486db",
+    "final/webkit/reference/2p-portrait-action.png": "1a0ef7b97eafb61aae9eca0a8c43fcef20fa0ca4143990d5e0de10a693e09ae9",
+    "final/webkit/skill-rotation/2p-to-portrait.png": "96fd363cf6a0c7ad006934e823d045af4b9a1a8bda230ea31c7f432483ee5e5e",
+    "final/chromium/reference/3p-landscape-ready.png": "a74d390b3c33f62b90e6f06c55ab4a82bbdca22e3428d6382db345ce431a9b00",
+    "final/chromium/reference/3p-landscape-action.png": "f8179f14f4345352b3cd6fd4910afdb03046f4edd5df0edde2ed160ea8969096",
+    "final/chromium/skill-rotation/3p-to-landscape.png": "20d5859b199153ecea820fb56cdfa440b798a2115de3d9ae2263a2d77c7bff3c",
+    "final/webkit/reference/3p-landscape-ready.png": "ab2eef404c5404ee5d7be1ac4fd921c2a72a0b582f16a1f7cd95f918c518ff3b",
+    "final/webkit/reference/3p-landscape-action.png": "03d23b30cfdec70ca0e8f95fdf38ef6eb87362442c0be4c8f735d053f464263a",
+    "final/webkit/skill-rotation/3p-to-landscape.png": "4a09da9ab0fc4cf8bd2240e610eb75893329c4a39d09ba91a66f09dbd59e42eb",
+    "final/chromium/reference/3p-portrait-ready.png": "7a9c6fea9e3895122d497cf146eb4fdd0b7abd7e2d3f2369fbf68fb78f3d8919",
+    "final/chromium/reference/3p-portrait-action.png": "2b1664fbeaf618ec3318d104c3d9069a8a1339c0b9e27c12390f25e07f16f236",
+    "final/chromium/skill-rotation/3p-to-portrait.png": "fb03c8ea6a0da427f7f7bb136eaaf367d9c0260b4253a129bfdbd6baae09f0e6",
+    "final/webkit/reference/3p-portrait-ready.png": "0312dcbe313096ae5055f58aa30f0be9e83278a0800a61260240306983d09b9c",
+    "final/webkit/reference/3p-portrait-action.png": "8a8a8f9a4dd7bb19681a5fad0f271b090955ea835857a6bf5d19d5d664c373ba",
+    "final/webkit/skill-rotation/3p-to-portrait.png": "1c7b6a33af067c0b117249dc53864ff822b6d92939f2d87d21f66bc4af21530b",
+    "final/chromium/reference/4p-landscape-ready.png": "32f3ba59a2479cc1ac062513819bb5a3cb984e4e7feafa319abacc8a3de2962b",
+    "final/chromium/reference/4p-landscape-action.png": "7c1e60d5fe182efaae50b62697e24b2e2246118b34710c3d2e9500c3fd279c25",
+    "final/chromium/skill-rotation/4p-to-landscape.png": "e95de9fdddf57fe234e24662dfb3e82bc0aae3a7e85b7525845d72a0ab24188c",
+    "final/webkit/reference/4p-landscape-ready.png": "d1765f78d749350d6be4b3d5d96f15616a3af5d8fe3deb137892908095def1c0",
+    "final/webkit/reference/4p-landscape-action.png": "68fb274a28dc52c88152fbe0880b55d59e00a890a518b7d720bdc13cf813335a",
+    "final/webkit/skill-rotation/4p-to-landscape.png": "0fc9f93139296e4bc6dab829cbb06d9ff6fd701ea0ac8f8456428d5196ec600d",
+    "final/chromium/reference/4p-portrait-ready.png": "def34831a3287dd5c505b0da357f87f1d23edf887d293afc2e5cd5ea3315131a",
+    "final/chromium/reference/4p-portrait-action.png": "d313404b0472d815fd5c0ddda67bd585da10ee7de4dab250964c9047fd766fe7",
+    "final/chromium/skill-rotation/4p-to-portrait.png": "94b3031eec46c53660b7c92d10225be6e6192fece680f6237a041b0ce51094c4",
+    "final/webkit/reference/4p-portrait-ready.png": "8d76b7edc26cab2d028267b418ebd20715a4c51100e8e25842f2be1bb8a42e76",
+    "final/webkit/reference/4p-portrait-action.png": "a2d349c84536611a9cd976106fe418b95f367fe26028198207c529b782915802",
+    "final/webkit/skill-rotation/4p-to-portrait.png": "15029fb9b8b632a050d0b94892bffe904df371d1d761b89872ecb937ea18f4a3"
+  },
+  "sameSceneMeanRGBDelta": [
+    2.42,
+    1.29,
+    3.21
+  ]
+}

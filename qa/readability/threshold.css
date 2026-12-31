@@ -1,0 +1,11 @@
+/* In the shortest two-row range the 34 -> 35px inset can switch score
+   density without firing a window resize. Keep a 30px title track across
+   both layouts. Recover 1px from the gap between rows and 1px above the
+   card's bottom border. The three buttons keep their internal spacing. */
+@media (min-height:601px) and (max-height:610px) and (max-aspect-ratio:6/5){
+ [data-players="4"] .people-answer-zones{row-gap:1px}
+ [data-players="4"] .people-player-zone{
+  padding-bottom:1px;
+  grid-template-rows:auto minmax(0,30px) minmax(70px,1fr);
+ }
+}

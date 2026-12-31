@@ -13,6 +13,16 @@ const Campaign = (() => {
    ['星河天穹',49,'#40347f','#bb9afb','月牙码头 流星长桥 星空花田 银河之门 星渊之巅','星尘使能开启屏障，保留主动技能和必杀。']
   ].map(([name,boss,base,light,names,hint],i)=>({index:i,name,boss,base,light,names,hint,first:i*5+1,last:i*5+5}));
   const routes=['02413','31204','14032','40123','23140'];
+  // The map hint may describe an enemy introduced later in the expedition.
+  const openingHints={
+    11:'潮贝兵能减免弹丸伤害，用樱桃炸弹对付它。',
+    12:'海藻医师会治疗同排敌人，用寒冰弓手打断治疗。',
+    21:'樱吹雪会冲刺，用寒冰弓手让它慢下来。',
+    22:'团扇兵会推迟同排植物行动，试试刺栗卫的反伤。',
+    36:'炭火兵啃咬伤害高，用坚果盾卫护住后排。',
+    37:'烟囱怪会推迟同排植物行动，留好主动技能。',
+    46:'彗尾兵会快速突进，用减速和盾卫拦住它。'
+  };
   function expedition(map){
     const {index,boss,names,hint}=map;
     const locals=Array.from({length:boss-(index*5+1)-1},(_,j)=>index*5+1+j);
@@ -27,7 +37,7 @@ const Campaign = (() => {
        if((j+w)%3===0)return locals[(Math.floor(j/3)+w+stage)%Math.min(stage+1,locals.length)];
        return basic[(j*7+w*3+id)%basic.length];
       }));
-      return [name,275+25*Math.floor(index/3),span,routes[(index+stage)%5],stage%2?'120':'013',groups,hint];
+      return [name,275+25*Math.floor(index/3),span,routes[(index+stage)%5],stage%2?'120':'013',groups,openingHints[id]||hint];
     });
   }
   const levels = [

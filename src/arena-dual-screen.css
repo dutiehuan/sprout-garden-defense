@@ -1,0 +1,138 @@
+/* Keep the safe area real (asymmetric notches included) and the stage opaque.
+   Only the meadow and its actors need repainting during play. */
+dialog#sheet[data-panel=arena-dual]{
+ inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+ width:calc(100vw - var(--safe-left) - var(--safe-right));
+ height:calc(100dvh - var(--safe-top) - var(--safe-bottom));
+ max-height:none;max-width:none;margin:auto;padding:0;border:0;border-radius:0;
+ background:#123d3d;box-shadow:none;animation:none;touch-action:none;
+ --ad-gap:clamp(4px,1.1vmin,10px);
+ --ad-cream:#fff7d6
+}
+#sheet[data-panel=arena-dual]::backdrop{background:#123d3d;backdrop-filter:none}
+body:has(#sheet[open][data-panel=arena-dual]) #game{visibility:hidden}
+#sheet[data-panel=arena-dual] .inside,#sheet[data-panel=arena-dual] .content{
+ display:grid;place-items:stretch;grid-template:100% / 100%;margin:0;padding:0;border:0;
+ height:100%;max-height:none;width:100%;background:none;box-shadow:none;border-radius:0;
+ overflow:hidden;touch-action:none;outline:none
+}
+#sheet[data-panel=arena-dual] :is(header,.warning){display:none}
+#sheet[data-panel=arena-dual] button{
+ min-width:0;min-height:44px;padding:0;touch-action:none;transition:none;transform:none;
+ line-height:1.15;filter:none;-webkit-touch-callout:none
+}
+#sheet[data-panel=arena-dual] button:focus-visible{outline:3px solid #fa5;outline-offset:-4px}
+.ad-board{display:grid;gap:var(--ad-gap);grid-template:repeat(2,minmax(0,1fr)) / 100%}
+@media (orientation:landscape){.ad-board{grid-template:100% / repeat(2,minmax(0,1fr))}}
+.ad-board [data-side="0"],.ad-result [data-side="0"]{--ink:#104b54;--accent:#7bf3e4;--band:#096467}
+.ad-board [data-side="1"],.ad-result [data-side="1"]{--ink:#603230;--accent:#ffca8d;--band:#ae4c31}
+.ad-lane{
+ --pad:clamp(4px,1.3vmin,14px);
+ display:grid;min-height:0;min-width:0;grid-template-columns:100%;
+ grid-template-rows:clamp(44px,13vmin,78px) minmax(44px,1fr) clamp(106px,36vmin,210px);
+ background:var(--ink);color:white;container-type:size
+}
+.ad-hud{display:flex;align-items:center;justify-content:space-between;gap:3px;padding-left:var(--pad);
+ background:linear-gradient(175deg,var(--band),var(--ink));font-weight:900;
+ font-size:clamp(13px,4.8vmin,26px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ad-hud>b{border-radius:9px;background:var(--accent);color:var(--ink);padding:2px 7px;line-height:1.4}
+.ad-gold,.ad-life{display:flex;align-items:center;gap:4px}
+.ad-gold{color:#ffed88}
+.ad-gold:before{content:"";width:.92em;height:.92em;border-radius:50%;background:#ffcf30;
+ border:2px solid #fff494;box-shadow:inset 2px 2px #fff9b1,inset -1px -2px #e98119}
+.ad-life:before{content:"♥";color:#ff766c;font-size:1.35em;-webkit-text-stroke:.7px #fff6b6}
+/* The clock also carries skill notices when the field is short. Let the
+   notice wrap within its lane without pushing the pause target sideways. */
+.ad-clock{font-size:.84em;line-height:1.2;text-align:center;color:var(--ad-cream);white-space:pre-line;overflow-wrap:anywhere}
+.ad-hud [data-pause]{display:grid;place-items:center;border:0;background:none;box-shadow:none;
+ width:clamp(44px,13vmin,74px);height:100%;flex:none}
+.ad-hud [data-pause] i{display:block;width:30px;height:30px;border-radius:50%;
+ background:linear-gradient(90deg,transparent 27%,var(--ink) 27% 43%,transparent 43% 57%,var(--ink) 57% 73%,transparent 73%) center / 100% 44% no-repeat,var(--accent);
+ box-shadow:inset 0 2px 1px #ffffff7a,0 2px 0 #0006}
+.ad-field{position:relative;min-height:0;background:#b1de62;overflow:hidden}
+.ad-field canvas,.ad-cells{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.ad-cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));pointer-events:auto;
+ left:2%;width:max(176px,74%);right:auto}
+#sheet[data-panel=arena-dual] [data-cell]{border:0;border-radius:0;background:none;box-shadow:none}
+#sheet[data-panel=arena-dual] .ad-field[data-select] [data-cell][data-empty]{background:#fffe8b30;box-shadow:inset 0 0 0 2px #fff49b}
+.ad-tray{display:grid;grid-template:repeat(2,minmax(44px,1fr)) / repeat(4,minmax(0,1fr));
+ padding:var(--pad);gap:var(--pad);background:var(--ink)}
+.ad-tray button{
+ display:flex;align-items:center;justify-content:center;gap:2px;overflow:hidden;border:2px solid #ffe6a1;
+ border-radius:clamp(8px,3vmin,17px);box-shadow:none;
+ background:#fff4d3;background:color-mix(in srgb,var(--tint,#ffe8b2) 26%,#fff4d3);color:#52331e;
+ font-size:clamp(11px,2.8vmin,18px)
+}
+.ad-tray [data-shovel]{background:#e0f1e7;border-color:#afd9cc}
+.ad-tray canvas,.ad-tray svg{flex:none;display:block;width:46%;height:auto;max-height:96%;aspect-ratio:1;object-fit:contain}
+.ad-tray svg{width:37%}
+.ad-tray span{display:grid;gap:2px;justify-items:center;white-space:nowrap}
+.ad-tray em{font-style:normal;font-size:1.11em;color:#70380b}
+.ad-tray [aria-pressed=true]{border-color:#ffad38;background:#ffec7e;box-shadow:inset 0 0 0 2px white}
+.ad-card[data-poor]{background:#c3cdbc;border-color:#b3baad}
+.ad-card[data-poor] em{color:#9d2716}
+.ad-card i{display:none}
+.ad-card[data-cd] i{position:absolute;inset:0;display:grid;place-items:center;background:#163741b5;
+ color:white;font-size:1.45em;font-style:normal;text-shadow:0 1px 2px #102e36}
+.ad-modal{
+ place-self:center;width:min(96%,552px);max-height:100%;display:grid;text-align:center;
+ padding:clamp(10px,4vmin,28px);gap:clamp(10px,3vmin,21px);
+ color:#50301e;background:linear-gradient(#fff8db,#ffedb5);
+ border:4px solid #f5b34a;border-radius:25px;box-shadow:0 5px 0 #9a572e,inset 0 0 0 3px #fffcdb;
+ font-size:clamp(14px,4vmin,19px);line-height:1.48
+}
+.ad-modal h2{margin:0;font-size:clamp(19px,5.4vmin,30px);line-height:1.25;color:#165147}
+.ad-modal p{margin:0;line-height:1.45}
+.ad-rules,.ad-result{display:grid;gap:clamp(6px,2.2vmin,16px)}
+.ad-rules b,.ad-result strong{color:#17645b}
+.ad-rules strong{color:#944322}
+.ad-actions{display:flex;justify-content:center;gap:clamp(4px,1.8vmin,14px)}
+.ad-actions button{flex:1;max-width:200px;font-size:clamp(14px,4vmin,19px)}
+.ad-score{display:grid;grid-template-columns:.65fr 1fr 1fr 1fr;color:white;background:var(--band);
+ padding:9px 2px;border-radius:12px;font-size:1.05em;font-weight:800}
+.ad-score b{color:var(--accent)}
+@supports not (container-type:size){
+ .ad-card b{display:none}
+ .ad-hud{font-size:14px}
+ .ad-hud>b{padding:2px 4px}
+ .ad-tray button{flex-direction:column;gap:0;font-size:11px}
+ .ad-tray canvas,.ad-tray svg{height:60%;width:90%}
+}
+@media (max-height:360px){
+ .ad-modal{padding:6px 12px;gap:6px;font-size:13px;border-width:3px;border-radius:16px}
+ .ad-rules,.ad-result{gap:3px}
+ .ad-score{padding:4px}
+}
+@container (max-width: 415px){
+ .ad-card b{display:none}
+ .ad-tray canvas{width:53%}
+ .ad-hud{font-size:clamp(13px,4.7cqw,19px)}
+}
+@container (max-width: 305px){
+ .ad-tray button{flex-direction:column;gap:0;font-size:11px}
+ .ad-tray canvas,.ad-tray svg{height:60%;width:90%}
+ .ad-hud>b{padding:2px 4px}
+ .ad-gold,.ad-life{gap:1px}
+}
+@container (max-height: 270px){
+ .ad-tray{gap:2px;padding:2px}
+}
+/* Fit the four large planting targets and two rows of cards even when
+   the device reserves both a tall notch and a gesture bar. */
+@media (orientation:portrait) and (max-height:642px){
+ .ad-lane{grid-template-rows:44px minmax(44px,1fr) 90px}
+ .ad-tray{gap:2px;padding:0 2px}
+ .ad-hud{font-size:14px}
+ .ad-card b{display:none}
+}
+@media (orientation:landscape) and (max-height:330px){
+ .ad-lane{grid-template-rows:44px minmax(44px,1fr) 98px}
+ .ad-tray{gap:3px;padding:3px}
+}
+@media (min-width:950px) and (min-height:700px){
+ .ad-tray button{flex-direction:column;gap:0}
+ .ad-tray canvas,.ad-tray svg{height:58%;width:85%}
+ .ad-tray span{display:flex;flex-wrap:wrap;justify-content:center;column-gap:4px}
+ .ad-tray b{font-size:13px}
+}
+

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>萌芽保卫战 · 技能盲听</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(12px,4vw,36px);color:#153f35;background:#eff5e8;font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto}
+h1{font-size:clamp(25px,5vw,36px);margin:4px 0 12px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{color:#526d5e;font-size:14px}
+section{padding:clamp(12px,3vw,24px);border-radius:20px;background:#fffefa;box-shadow:0 4px 16px #3e63360c;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+label{font-size:14px;font-weight:600}
+button,select{display:block;font:inherit;color:inherit;min-width:0;border:1px solid #bbd1bd;border-radius:12px;min-height:44px;cursor:pointer;background:#fffefa;padding:8px 10px}
+select{width:100%;margin-top:4px;font-size:16px}
+button:hover:enabled{border-color:#307658}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #ed9c44;outline-offset:2px}
+.play{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.play button{font-weight:700;padding:15px 4px;border:0;background:#d6edc3}
+#x{background:#ffd897}
+.play button[data-on]{box-shadow:inset 0 0 0 3px #246646}
+.dark{background:#163f36;color:white}
+.dark p{color:#d6e5cd;margin:0 0 14px}
+.dark button{background:#fffefa;color:#153f35;border:0;font-weight:600;flex:1}
+.dark button:last-child{background:#d6edc3}
+#status{display:block;min-height:27px;margin-top:14px;color:#ffda9e}
+#volume{accent-color:#205636;width:min(28vw,175px)}
+#stop{min-width:76px}
+small{color:#506958;display:block}
+footer{margin-top:16px}
+@media(max-width:580px){.grid{grid-template-columns:minmax(0,1fr);gap:9px}.dark button:last-child{flex-basis:100%}}
+</style>
+<main>
+<header><strong>萌芽保卫战　@@VERSION@@</strong><span>734 段离线录音</span></header>
+<h1>听一听，X 是哪一招？</h1>
+<section>
+  <div class="grid">
+    <label>声音类别<select id="bank"></select></label>
+    <label>频谱最接近的组合<select id="preset"></select></label>
+    <label>样本 A<select id="left"></select></label>
+    <label>样本 B<select id="right"></select></label>
+  </div>
+  <label>试听片段<select id="phase"></select></label>
+  <p class="play"><button id="a">▶ A</button><button id="b">▶ B</button><button id="x">▶ X</button></p>
+  <div class="row">
+    <label class="row">音量<input type="range" min="0" max="100" value="48" id="volume"><span id="level">48%</span></label>
+    <button id="stop">停止</button>
+  </div>
+</section>
+<section class="dark">
+  <p>依次试听 A、B 和随机选出的 X。可以反复听，直到你能判断 X 和哪一个相同。</p>
+  <div class="row">
+    <button id="chooseA">X 是 A</button><button id="chooseB">X 是 B</button><button id="next">再抽一次</button>
+  </div>
+  <output id="status" aria-live="polite"></output>
+</section>
+<small>「分段均值」按各段频谱相似度的平均值配对，可切换片段单听。植物整招采用冒险模式 1 倍速的施法节奏。录音保留原始相对音量，实际听感还需在游戏中用手机确认。</small>
+<footer><small>本页不保存或上传结果。</small><button id="reset">清零成绩</button></footer>
+</main>
+<script>
+'use strict';
+const {banks,names,picks,audio} = @@DATA@@;
+const el = id=>document.getElementById(id);
+const bank=el('bank'), preset=el('preset'), left=el('left'), right=el('right'), phase=el('phase');
+const player = new Audio();
+const buttons = [el('a'),el('b'),el('x')];
+let answer,heard,finished,turn=0,correct=0,total=0;
+function show(message){
+  el('status').textContent = message+'　答对 '+correct+' / '+total;
+}
+function stop(){
+  turn++;
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  buttons.forEach(button=>button.removeAttribute('data-on'));
+}
+function refresh(){
+  el('chooseA').disabled=el('chooseB').disabled=finished||heard.size<3;
+}
+function draw(){
+  stop();
+  answer=Math.random()<.5?0:1;
+  heard=new Set();
+  finished=false;
+  refresh();
+  show('请先听三个样本。');
+}
+async function play(index){
+  stop();
+  if(document.hidden)return;
+  const id=[left.value,right.value][index===2?answer:index];
+  const file=banks[bank.value].voices.find(v=>v.id===id).files[phase.value];
+  const current=turn;
+  player.src='data:audio/wav;base64,'+audio[file];
+  try{
+    await player.play();
+    if(turn!==current)return;
+    buttons[index].setAttribute('data-on','');
+    if(finished)return;
+    heard.add(index);
+    refresh();
+    show(heard.size===3?'可以作答。':'已听 '+heard.size+' / 3');
+  }catch(error){
+    if(turn===current)show('未能播放，请检查浏览器的音频权限。');
+  }
+}
+function choose(index){
+  if(finished||heard.size<3)return;
+  finished=true;
+  total++;
+  if(index===answer)correct++;
+  refresh();
+  show((index===answer?'答对了！':'这次没听出。')+' X 是 '+(answer===0?'A':'B')+'。');
+}
+function setup([key,a,b,p]){
+  bank.value=key;
+  const {voices,phases}=banks[key];
+  for(const select of [left,right]){
+    select.replaceChildren(...voices.map(v=>new Option(v.label,v.id)));
+  }
+  left.value=a??voices[0].id;
+  right.value=b??voices[1].id;
+  phase.replaceChildren(...phases.map(value=>new Option(names[value],value)));
+  phase.value=p??phases[0];
+  draw();
+}
+for(const [key,group] of Object.entries(banks))bank.add(new Option(group.title,key));
+preset.add(new Option('自选组合',''));
+picks.forEach((pick,i)=>preset.add(new Option(pick[4],String(i))));
+preset.onchange=()=>{if(preset.value!=='')setup(picks[preset.value])};
+bank.onchange=()=>{preset.value='';setup([bank.value])};
+for(const select of [left,right,phase])select.onchange=()=>{
+  preset.value='';
+  if(left.value===right.value){
+    const other=select===left?right:left;
+    other.selectedIndex=(other.selectedIndex+1)%other.options.length;
+  }
+  draw();
+};
+buttons.forEach((button,i)=>button.onclick=()=>play(i));
+player.onended=()=>buttons.forEach(button=>button.removeAttribute('data-on'));
+el('chooseA').onclick=()=>choose(0);
+el('chooseB').onclick=()=>choose(1);
+el('next').onclick=draw;
+el('stop').onclick=stop;
+el('reset').onclick=()=>{correct=total=0;draw()};
+el('volume').oninput=()=>{
+  const value=Number(el('volume').value);
+  el('level').textContent=value+'%';
+  player.volume=value/100;
+  buttons.forEach(button=>button.disabled=!value);
+  if(!value)stop();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('pagehide',stop);
+el('volume').oninput();
+preset.value='0';
+setup(picks[0]);
+</script>
+</html>

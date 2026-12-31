@@ -2,22 +2,28 @@
 const Study = (() => {
   'use strict';
   const subjects = Object.freeze({cn: '语文', math: '数学', en: '英语'});
-  const sources = ['practice', 'ultimate', 'revive', 'unlock', 'review', 'skill'];
+  const sources = ['practice', 'ultimate', 'revive', 'unlock', 'review', 'skill', 'random'];
   const catalog = new Map();
   const questions = new Map();
+  const legacyMath = new Map();
 
 
   // A row contains the prompt, correct option, two distractors, then a teaching note.
-  function group(subject, difficulty, code, topic, rows) {
+  function group(subject, difficulty, code, topic, rows, ranks) {
     const key = subject + difficulty;
     if (!catalog.has(key)) catalog.set(key, []);
     const pool = catalog.get(key);
 
-    rows.forEach(([prompt, good, a, b, explanation], i) => {
+    rows.forEach(([prompt, good, a, b, explanation, step], i) => {
       const id = key + '-' + code + '-' + i;
       const choices = [good, a, b].map(String);
       if (questions.has(id) || new Set(choices).size !== 3) throw Error('题库内容重复 ' + id);
       const q = {id, subject, difficulty, topic, prompt, choices, answer: 0, explanation};
+      if(ranks){
+        legacyMath.set(id,choices);
+        q.choices=mathChoices(choices[0],ranks[i],step);
+        q.version=2;
+      }
       questions.set(id, q);
       pool.push(q);
     });
@@ -301,58 +307,71 @@ const Study = (() => {
     ['short','shorter','shortest','more shorter','一般在词尾加 er，不需要再加 more。']
   ].map(([word,...rest])=>['“'+word+'”的比较级是什么？',...rest]));
 
-  const rows = (n, fn) => Array.from({length:n}, (_,i) => fn(i));
-  const math = (level, code, topic, n, makeRow) => group('math', level, code, topic, rows(n, makeRow));
-  math(1, 'sum', '加法', 40, i => {
+  // L/M/H specify whether the answer is lowest, middle or highest, independent
+  // of the shuffled button order. Keep these fixed for version 2 saved answers.
+  function mathChoices(correct,rank,step=1){
+    const [n,d]=correct.split('/');
+    const offsets={L:[1,2],M:[1,-1],H:[-1,-2]}[rank];
+    return [correct,...offsets.map(k=>String(Number(n)+step*k)+(d?'/'+d:''))];
+  }
+  // Rows retain the two original wrong answers for old notebooks. The optional
+  // final value controls the distance between choices (e.g. one multiple).
+  function math(level,code,topic,ranks,makeRow){
+    group('math',level,code,topic,Array.from(ranks,(_,i)=>makeRow(i)),ranks);
+  }
+  math(1, 'sum', '加法', 'HLHMLHMLLMHHMLHMMHLLLHLHHMMLMMHLMLLMHMLH', i => {
     const a = 2+i%8, b = 1+Math.floor(i/8)*2, n = a+b;
     return [a+' + '+b+' = ？',n,n+1,n-1,'从 '+a+' 开始，往后数 '+b+' 个数，得到 '+n+'。'];
   });
-  math(1, 'sub', '减法', 40, i => {
+  math(1, 'sub', '减法', 'LLLMMMHLMHHHLLLMLLMMHLMHMHHHHLMMMHLMHHLM', i => {
     const n = 1+i%8, b = 2+Math.floor(i/8)*2, a = n+b;
     return [a+' − '+b+' = ？',n,n+1,n-1,'用加法验算，'+n+' + '+b+' = '+a+'。'];
   });
-  math(1, 'tens', '数位', 24, i => {
+  math(1, 'tens', '数位', 'LHLLMLMHMMLLMMHHLMHHMLHH', i => {
     const a = 2+i%8, b = Math.floor(i/8)*3, n = 10*a+b;
     return [n+' 里面有几个十？',a,a+1,a-1,n+' = '+a+' × 10 + '+b+'，十位数字是 '+a+'。'];
   });
-  math(1, 'word', '应用题', 24, i => {
+  math(1, 'word', '应用题', 'MMMHHMHHHMLHMLLLLLHMLHLM', i => {
     const a = 5+i%8, b = 1+Math.floor(i/8), n = a-b;
     return ['树上有 '+a+' 只鸟，飞走 '+b+' 只，还剩几只？',n,a+b,n+1,
       '鸟飞走了，用减法计算，'+a+' − '+b+' = '+n+'（只）。'];
   });
-  for(const op of ['mul','div']) math(2,op,op==='mul'?'乘法':'除法',64,i=>{
+  for(const op of ['mul','div']) math(2,op,op==='mul'?'乘法':'除法',op==='mul'?
+    'MMLMLLLLHLHLLMMHLHMMLLMLHMMHMLLLMLHLLMLHLMMLHHHMHHHMMMMMHHHHHHHH':
+    'MMMMLLLLHHMLLLMLHLLHMLMMLMMHMHLHMMHLLLMLLLLMLMHMHHMMHMMHHHHHHHHH',i=>{
     const a=2+i%8, b=2+Math.floor(i/8), n=a*b;
     if(op==='mul') return [a+' × '+b+' = ？',n,n+a,n-a,
-      a+' 个 '+b+' 相加，得到 '+n+'。可以用 '+n+' ÷ '+b+' = '+a+' 验算。'];
+      a+' 个 '+b+' 相加，得到 '+n+'。可以用 '+n+' ÷ '+b+' = '+a+' 验算。',a];
     return [n+' ÷ '+a+' = ？',b,b+1,b-1,'想一想，'+a+' 乘几等于 '+n+'？因为 '+a+' × '+b+' = '+n+'，所以商是 '+b+'。'];
   });
-  for(const op of ['area','perimeter']) math(2,op,op==='area'?'面积':'周长',28,i=>{
+  for(const op of ['area','perimeter']) math(2,op,op==='area'?'面积':'周长',op==='area'?
+    'LHLMMHLMLMHHLLHMHLHLMLMHMLMH':'HHLMLMLHMMHHLLLLMLHHMMHHLMMH',i=>{
     const a=7+i%7, b=2+Math.floor(i/7);
     const prompt='长方形长 '+a+' 厘米，宽 '+b+' 厘米，';
     if(op==='area') return [prompt+'面积是多少平方厘米？',a*b,a*b+a,a*b-b,
-      '面积 = 长 × 宽 = '+a+' × '+b+' = '+a*b+'（平方厘米）。'];
+      '面积 = 长 × 宽 = '+a+' × '+b+' = '+a*b+'（平方厘米）。',b];
     return [prompt+'周长是多少厘米？',2*(a+b),a+b,2*a+b,
-      '周长 =（长 + 宽）× 2 =（'+a+' + '+b+'）× 2 = '+2*(a+b)+'（厘米）。'];
+      '周长 =（长 + 宽）× 2 =（'+a+' + '+b+'）× 2 = '+2*(a+b)+'（厘米）。',2];
   });
-  math(3,'frac','分数',40,i=>{
+  math(3,'frac','分数','LHMHHMHMLLHLMLLMMLHMMMHMHHLLHLLHLLMLMHMH',i=>{
     const a=1+i%5, b=1+Math.floor(i/5)%4, d=i<20?11:13;
     return [a+'/'+d+' + '+b+'/'+d+' = ？',(a+b)+'/'+d,(a+b)+'/'+(2*d),(a+b+1)+'/'+d,
       '同分母分数相加，分母 '+d+' 不变，分子相加得 '+(a+b)+'。'];
   });
-  math(3,'pct','百分数',40,i=>{
+  math(3,'pct','百分数','LMLMMMMLLLHHHMMMHHMMLLLHHLHLMHHMMHMHHLLL',i=>{
     const a=(2+i%8)*20,b=[10,15,25,40,75][Math.floor(i/8)],n=a*b/100;
     return [a+' 的 '+b+'% 是多少？',n,n+2,n-1,
-      '求一个数的百分之几，用乘法。'+a+' × '+b+' ÷ 100 = '+n+'。'];
+      '求一个数的百分之几，用乘法。'+a+' × '+b+' ÷ 100 = '+n+'。',a/20];
   });
-  math(3,'eq','简易方程',40,i=>{
+  math(3,'eq','简易方程','HHMHLMMLHMLMLHLHMLHMHMLHMHMHMLHLHLHLLLMM',i=>{
     const a=2+i%8,b=3+Math.floor(i/8),x=a+b,n=a*x+b;
     return [a+'x + '+b+' = '+n+'，x 等于多少？',x,x+1,x-1,
       '两边先减去 '+b+'，再除以 '+a+'。x =（'+n+' − '+b+'）÷ '+a+' = '+x+'。'];
   });
-  math(3,'vol','体积',24,i=>{
+  math(3,'vol','体积','MHLLLHHMHMLMLHMHMLLLMHHM',i=>{
     const a=4+i%6,b=3+Math.floor(i/6),h=2,n=a*b*h;
     return ['长方体长 '+a+'、宽 '+b+'、高 2 厘米，体积是多少立方厘米？',n,n+a,a*b,
-      '体积 = 长 × 宽 × 高 = '+a+' × '+b+' × 2 = '+n+'（立方厘米）。'];
+      '体积 = 长 × 宽 × 高 = '+a+' × '+b+' × 2 = '+n+'（立方厘米）。',2*b];
   });
 
   const family=new Map();
@@ -368,13 +387,18 @@ const Study = (() => {
   function matching(subject,grade){
     return [...family.values()].filter(q=>q.subject===subject&&q.grade===grade);
   }
+  function choose(pool,recent=[]){
+    // Keep one candidate. Other subjects, grades and repeated reviews do not
+    // displace the last distinct question from this pool.
+    if(pool.length===1)return review(pool[0].id);
+    const ids=new Set(pool.map(q=>q.id));
+    for(let i=recent.length-1;i>=0&&ids.size>1;i--)ids.delete(recent[i]);
+    return review([...ids][Math.floor(Math.random()*ids.size)]);
+  }
   function drawFor(subject,grade,recent,prefer){
     const pool=prefer?matching(subject,grade):[];
     if(!pool.length)return draw(subject,Math.ceil(grade/2),recent);
-    if(pool.length===1)return review(pool[0].id);
-    const avoid=new Set(recent.slice(1-pool.length));
-    const candidates=pool.filter(q=>!avoid.has(q.id));
-    return review(candidates[Math.floor(Math.random()*candidates.length)].id);
+    return choose(pool,recent);
   }
   function size(subject, difficulty) {
     return catalog.get(subject + difficulty)?.length || 0;
@@ -382,20 +406,22 @@ const Study = (() => {
   function draw(subject, difficulty, recentIds = []) {
     const pool = catalog.get(subject + difficulty);
     if (!pool) throw new RangeError('请选择语文、数学或英语，以及 1、2、3 中的一个年段');
-    const avoid = new Set(recentIds.slice(1-pool.length));
-    const available = pool.filter(q => !avoid.has(q.id));
-    return review(available[Math.floor(Math.random()*available.length)].id);
+    return choose(pool,recentIds);
   }
   function day(ms){
     const date=new Date(ms);
     return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
   }
   function empty(){return {log:[],wrong:new Map()}}
+  function question(id,version){
+    const q=questions.get(id);
+    return version===1&&legacyMath.has(id)?{...q,choices:legacyMath.get(id),version:1}:q;
+  }
   function apply(data,row){
-    const [now,id,answer,source]=row;
+    const [now,id,answer,source,version=1]=row;
     const entry=data.wrong.get(id);
     if(answer!==0&&questions.has(id)){
-      data.wrong.set(id,{id,wrongIndex:answer,count:(entry?.count||0)+1,mastered:false,lastAt:now});
+      data.wrong.set(id,{id,version,wrongIndex:answer,count:(entry?.count||0)+1,mastered:false,lastAt:now});
     }else if(entry&&source==='review'){
       entry.mastered=true;entry.lastAt=now;
     }
@@ -405,24 +431,29 @@ const Study = (() => {
     const data=empty();
     if(Array.isArray(raw?.log))for(const r of raw.log){
       if(Array.isArray(r)&&Number.isSafeInteger(r[0])&&r[0]>0&&r[0]<8640000000000000&&
-        (questions.has(r[1])||archived(r[1]))&&[0,1,2].includes(r[2])&&sources.includes(r[3]))apply(data,r.slice(0,4));
+        (questions.has(r[1])||archived(r[1]))&&[0,1,2].includes(r[2])&&sources.includes(r[3])){
+        apply(data,r.slice(0,r[4]===2&&legacyMath.has(r[1])?5:4));
+      }
     }
     return data;
   }
   function record(data,q,index,source,now=Date.now()){
-    const key=questions.get(q.id);
+    const key=question(q.id,q.version);
     if(!key||!sources.includes(source)||![0,1,2].includes(index))throw new RangeError('无效答题记录');
     const answer=key.choices.indexOf(q.choices[index]);
     if(answer<0)throw new RangeError('选项不存在');
-    apply(data,[now,q.id,answer,source]);
+    const row=[now,q.id,answer,source];
+    // Only wrong indices depend on the version. Unmarked rows predate version 2.
+    if(answer!==0&&key.version===2)row.push(2);
+    apply(data,row);
     return answer===0;
   }
   function mistakes(data,includeMastered=false){
     return [...data.wrong.values()].filter(m=>includeMastered||!m.mastered)
-      .sort((a,b)=>b.lastAt-a.lastAt).map(m=>({...m,q:questions.get(m.id)}));
+      .sort((a,b)=>b.lastAt-a.lastAt).map(m=>({...m,q:question(m.id,m.version)}));
   }
-  function review(id){
-    const q=questions.get(id);
+  function review(id,data){
+    const q=question(id,data?.wrong.get(id)?.version);
     if(!q)return null;
     const choices=q.choices.slice();
     for(let i=2;i>0;i--){
@@ -452,7 +483,9 @@ const Study = (() => {
       topics:[...topics.values()].sort((a,b)=>(a.correct/a.total-b.correct/b.total)||b.total-a.total),
       daily:[...daily.values()].sort((a,b)=>a.date.localeCompare(b.date))};
   }
-  return {subjects,setBank,matching,drawFor,draw,size,empty,restore,record,review,mistakes,report,day};
+  const api={subjects,setBank,matching,drawFor,draw,size,empty,restore,record,review,mistakes,report,day};
+  // Register all IDs before Profile.load() validates the saved answer log.
+  return typeof QuestionBank==='undefined'?api:QuestionBank.extend(api,questions,sources);
 })();
 if(typeof module!=='undefined')module.exports=Study;
 

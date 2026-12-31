@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萌芽保卫战 · 美术签核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3ec;color:#183d35;font:16px/1.65 "Microsoft YaHei UI",sans-serif}
+main{max-width:1160px;margin:auto;padding:16px}
+header,nav,.form,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav{position:sticky;top:0;background:#eef3eced;padding:10px 0;z-index:1}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,4vw,36px)}h2{font-size:22px}
+article{margin:12px 0 24px;background:#fff;border:1px solid #dce6dd;padding:clamp(12px,2vw,24px);border-radius:18px;scroll-margin-top:80px}
+article[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:14px 0}
+figure{text-align:center;min-width:0}img{display:block;width:100%;height:156px;object-fit:contain;border-radius:12px;background:#eaf0ee}
+.cut{background:#25483f}.small,figcaption,small{font-size:14px;color:#41665b}
+select,button,input{font:inherit;padding:8px 12px;border:1px solid #92ac9f;max-width:100%;background:white;border-radius:10px;color:#183d35}
+input{flex:1 1 260px;min-width:0}
+button{background:#205742;color:white;cursor:pointer}a{color:#126549;text-underline-offset:3px}
+button:hover{background:#113d2c}
+:focus-visible{outline:3px solid #d68626;outline-offset:3px}
+.form{border-top:1px solid #dce6dd;padding-top:14px;margin-top:14px}
+#warning{color:#8d4015}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}img{height:116px}nav{position:static}}
+</style>
+<main>
+<header><div><small id="version"></small><h1>萌芽保卫战 · 美术签核</h1></div>
+<div><a href="overview.jpg">查看对照总图</a>　<a href="summary.md">技术自检表</a></div></header>
+<p>点击实战截图查看完整场景。先比较原稿和游戏贴图，再检查两种浏览器里的实际显示。手机上的动态效果需另行确认。</p>
+<p class="small">判定和备注仅保存在当前浏览器。关闭前请导出记录。</p>
+<p id="warning" role="alert"></p>
+<nav>
+<select id="filter" aria-label="查看范围">
+<option value="all">全部项目</option><option value="todo">尚未判定</option><option value="check">需调整</option>
+</select>
+<span id="status" role="status"></span>
+<button id="export">导出判定</button>
+</nav>
+<details><summary>自检读数说明</summary>
+<p>21 张前景已去底，另 3 张为完整背景。柔边计数采用透明度 16 至 239。每张图都从 JPEG 重建，并核对网页内嵌的 WebP。</p>
+<p>角色实战图中的显隐差表示在投影框内隐藏角色后，最大 RGB 通道差超过 24 的像素比例。恢复后均无超限差异。其余画面统计投影框灰度标准差。截图显示范围适当扩展，尺寸读数为投影框的 CSS 像素。</p>
+</details>
+<div id="list"></div>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {cards,build}=JSON.parse($('data').textContent);
+const storageKey='sprout.art.rc.'+build;
+const warning=()=>$('warning').textContent='浏览器无法本地保存，务必在关闭前导出判定。';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{warning()}
+$('version').textContent='本机离线截图　/　'+build.slice(0,12);
+const rows=cards.map(c=>({name:c.key,verdict:saved[c.key]?.verdict||'',note:saved[c.key]?.note||''}));
+function update(){
+ const selected=$('filter').value;
+ const articles=document.querySelectorAll('article');
+ rows.forEach((row,i)=>articles[i].hidden=selected==='todo'?Boolean(row.verdict):selected==='check'&&row.verdict!=='需调整');
+ $('status').textContent='已判定 '+rows.filter(r=>r.verdict).length+' / 24';
+}
+function store(){
+ try{localStorage.setItem(storageKey,JSON.stringify(Object.fromEntries(rows.map(r=>[r.name,r]))))}catch{warning()}
+ update();
+}
+function figure(src,href,title,detail,style=''){
+ return '<figure><a target="_blank" rel="noopener" href="'+href+'"><img class="'+style+'" src="'+src+'" alt="'+title+'"></a>'+
+        '<figcaption>'+title+'<br>'+detail+'</figcaption></figure>';
+}
+cards.forEach((card,i)=>{
+ const item=document.createElement('article'), row=rows[i];
+ const name=String(card.number).padStart(2,'0')+'　'+card.title;
+ const pictures=[
+  figure(card.original,card.original,'原稿','JPEG'),
+  figure(card.webp,card.webp,'游戏贴图',card.size.join(' × '),'cut')
+ ];
+ for(const [browser,samples] of Object.entries(card.samples)){
+  for(const s of samples){
+   const label=(browser==='chromium'?'Edge':'WebKit')+' · '+s.label;
+   pictures.push(figure(s.crop,s.full,label,s.width+' × '+s.height+'<br>'+s.reading));
+  }
+ }
+ item.innerHTML='<div class="line"><h2>'+name+'</h2><small>'+card.technique+'</small></div>'+
+  '<div class="grid">'+pictures.join('')+'</div><p>'+card.hint+'</p>'+
+  '<div class="form"><label>真人判定　<select><option value="">待填写</option><option>通过</option><option>需调整</option></select></label>'+
+  '<input type="text" placeholder="备注或调整意见"></div>';
+ const verdict=item.querySelector('select'),note=item.querySelector('input');
+ verdict.value=row.verdict;note.value=row.note;note.setAttribute('aria-label',card.title+'备注');
+ verdict.onchange=()=>{row.verdict=verdict.value;store()};
+ note.oninput=()=>{row.note=note.value;store()};
+ $('list').append(item);
+});
+$('filter').onchange=update;
+$('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.download='萌芽保卫战-美术签核-'+build.slice(0,12)+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({build,rows},null,2)],{type:'application/json'}));
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+update();
+</script>
+</html>

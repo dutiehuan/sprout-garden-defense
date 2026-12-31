@@ -22,3 +22,12 @@ dist/萌芽保卫战/
 dist/萌芽保卫战-安装版-x64.exe
 
 # Keep the mobile APK and build metadata under dist/mobile for repository/release upload.
+
+# Internal handoff notes and local artifacts (open-source release)
+HANDOFF*.md
+*.bak
+s.rank
+assets-art/
+参考图-多人防御战/
+dist/mobile/*.ipa
+dist/mobile/*.apk

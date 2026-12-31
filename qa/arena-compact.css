@@ -1,0 +1,32 @@
+/* Short four-player screens need one column per seat. Reserve space for
+   the full stats, a wrapped question and three touch targets below it. */
+@media (min-height:400px) and (max-height:550px) and (max-aspect-ratio:6/5),
+       (min-height:400px) and (max-height:550px) and (max-width:440px){
+ .people-defense-screen[data-players="4"]{
+  --gap:2px;--edge:4px;
+  --arena:min(44%,100% - 205px - (var(--safe-top) + var(--safe-bottom)) * .5);
+ }
+ [data-players="4"] .people-answer-zones{grid-template-columns:repeat(4,minmax(0,1fr))}
+ [data-players="4"] .people-player-zone{
+  --pad:2px;grid-template-rows:auto minmax(0,1fr) minmax(70px,1.85fr);
+ }
+ [data-players="4"] .pd-info{grid-template-columns:auto minmax(0,1fr);column-gap:1px;row-gap:2px}
+ [data-players="4"] .pd-info>span{gap:1px;letter-spacing:-.3px}
+ [data-players="4"] .pd-health b{word-spacing:-2px;line-height:1.5}
+ [data-players="4"] .pd-id{min-width:1.65em}
+ [data-players="4"] .people-answer-zone h2{line-height:1.1}
+ [data-players="4"] .pd-hud{font-size:14px}
+ [data-players="4"] .pd-title{font-size:13px}
+ [data-players="4"] .people-boss-stage{
+  bottom:2px;height:min(78%,calc((100% - var(--safe-top) - 40px) * .92));
+ }
+}
+/* The first layout after changing only the safe area can still have the old
+   ResizeObserver reading. Reserve space for the current HUD immediately. */
+@media(max-height:399px) and (max-width:440px),
+      (min-height:551px) and (max-aspect-ratio:6/5){
+ [data-players="4"] .people-boss-stage{
+  --live-hud:calc(var(--safe-top) + var(--gap) + clamp(34px,8.84vmin,56px));
+  height:min(78%,68vw,calc((95% - max(var(--hud-height,42px),var(--live-hud))) * .92));
+ }
+}

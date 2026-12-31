@@ -1,15 +1,31 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{font:16px/1.55 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:#543417;--ink:#5a321b;--leaf:#387530;--honey:#f5be58;--paper:#fff6d9}
 body,html{width:100%;height:100%;margin:0;overflow:hidden;background:#538f44}
-body{user-select:none;-webkit-user-select:none}
+body{user-select:none;-webkit-user-select:none;height:100dvh}
+:root{
+ --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+ --safe-x:max(var(--safe-left),var(--safe-right));
+ --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
+}
+#garden-safe{position:fixed;inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);pointer-events:none}
+/* A cutout can swap sides without resizing the usable rectangle. Expose
+   its origin as a size so ResizeObserver also sees late inset changes. */
+#garden-safe span{display:block;width:var(--safe-left);height:var(--safe-top)}
+
 #game{display:block;width:100%;height:100%;outline:none;touch-action:none}
 #a11y{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
 dialog{width:min(93vw,690px);max-width:none;max-height:93dvh;margin:auto;padding:0;border:4px solid #593119;border-radius:30px;background:linear-gradient(#ffcf73,#bc6929);color:var(--ink);overflow:hidden;box-shadow:inset 0 2px #fff4a8,0 6px #6d3516,0 14px 48px #13260e75;animation:open .18s ease-out}
+dialog:not(:is([data-panel=home],[data-panel=result],[data-panel=unit],[data-panel=pause])){
+ --sheet-h:min(93dvh,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 14px));
+ inset:var(--safe-top) 0 var(--safe-bottom);max-width:calc(100vw - 2 * var(--safe-x) - 12px);max-height:var(--sheet-h);
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+dialog .inside{max-height:calc(var(--sheet-h,93dvh) - 24px)}
 dialog::backdrop{background:#092721a6;backdrop-filter:blur(3px)}
 @keyframes open{from{opacity:.5;transform:translateY(10px) scale(.98)}}
 dialog[data-panel=school],dialog[data-panel=map],dialog[data-panel=report],dialog[data-panel=book]{width:min(94vw,808px)}
 dialog[data-panel=result],dialog[data-panel=pause]{width:min(93vw,580px)}
-.inside{margin:8px;border-radius:20px;max-height:calc(93dvh - 24px);background:linear-gradient(#fff9e7,#ffedbd);border:2px solid #92541d;box-shadow:inset 0 0 0 3px #fffbd9;display:flex;flex-direction:column;overflow:hidden}
+.inside{margin:8px;border-radius:20px;background:linear-gradient(#fff9e7,#ffedbd);border:2px solid #92541d;box-shadow:inset 0 0 0 3px #fffbd9;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;align-items:center;gap:10px;padding:9px 18px;border-bottom:2px solid #dfa960;background:linear-gradient(110deg,#ffdc85,#ffe9a8 58%,#ffd377);flex:none;position:relative}
 header canvas{height:64px;width:64px;filter:drop-shadow(0 3px 0 #873a2020)}
 h1,h2,p{margin:0}
@@ -37,6 +53,18 @@ button.close{font-size:26px;line-height:1;min-width:42px;padding:5px 8px 8px;bac
 .warning{background:#ffe1c8;color:#9e3614;padding:8px 12px;border-radius:12px;margin:10px 0}
 .filters{gap:7px;margin-bottom:12px}
 .filters button{border-radius:12px;font-size:15px;padding:6px 14px}
+.audio-settings{display:grid;gap:12px}
+.audio-settings .filters{margin:0}
+.audio-settings .filters b{width:auto}
+.channel,.audio-volume{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-width:0}
+.audio-volume{flex:1 1 180px;gap:6px}
+.audio-volume input{accent-color:#448531;min-width:0;width:0;flex:1;min-height:30px;margin:0;touch-action:pan-y}
+.audio-volume output{width:44px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .audio-settings{gap:10px}
+ .channel{gap:2px;border-block-start:1px solid #edca87;padding-block-start:8px}
+ .channel .filters{width:100%}
+}
 .sheet,.metric,.explain,.entry,.hint{background:#fffbed;border:1.5px solid #edca87;border-radius:16px;padding:13px 16px}
 .sheet{margin-top:12px}
 .hint{margin-top:15px;background:#fff6d6;font-size:15px}
@@ -75,6 +103,13 @@ button.close{font-size:26px;line-height:1;min-width:42px;padding:5px 8px 8px;bac
 .explain{margin-top:17px;background:#fffbdf}
 .explain h2{margin:0;color:#286f39}
 .explain p{margin:5px 0}
+[data-panel=quiz] .inside>.foot{
+ flex:none;margin:0;padding:9px 6px 13px;border-top:2px solid #e0ac61;background:linear-gradient(#ffedb3,#ffda8e)
+}
+@media(max-height:520px){
+ [data-panel=quiz] .inside>.foot{padding-block:5px 9px}
+ [data-panel=quiz] .inside>.foot button{padding-block:4px;min-height:36px}
+}
 .entry{margin-top:13px}
 .entry summary{cursor:pointer;font-weight:700}
 .entry .row{margin-bottom:6px}
@@ -129,10 +164,81 @@ button.close{font-size:26px;line-height:1;min-width:42px;padding:5px 8px 8px;bac
 }
 @media(prefers-reduced-motion:reduce){dialog{animation:none}button{transition:none}}
 
+/* The status strip stays visible during both the question and its feedback. */
+.quiz-meta{display:flex;align-items:center;gap:10px}
+.quiz-question,.quiz-feedback,.choice{overflow-wrap:anywhere}
+@media(orientation:portrait){
+ [data-panel=quiz] header{flex-wrap:wrap}
+ .quiz-meta{order:1;flex:1 0 100%;justify-content:space-between;gap:3px}
+ .quiz-meta>*{font-size:clamp(11px,3.6vw,14px)}
+ .quiz-question{margin-bottom:12px}
+}
+@media(orientation:landscape){
+ dialog[data-panel=quiz]{
+  --gap:clamp(4px,1.7dvh,14px);
+  width:min(98vw,980px);height:min(var(--sheet-h),530px);
+  border-width:3px;border-radius:20px
+ }
+ [data-panel=quiz] .inside{margin:4px;max-height:none;height:calc(100% - 8px);border-radius:14px}
+ [data-panel=quiz] header{gap:var(--gap);padding:2px calc(var(--gap) + 3px)}
+ [data-panel=quiz] header canvas{height:clamp(32px,11dvh,64px);width:auto}
+ [data-panel=quiz] h1{font-size:clamp(16px,5.5dvh,28px);white-space:nowrap}
+ [data-panel=quiz] .close{min-width:36px;min-height:36px;padding:0 3px 3px;box-shadow:0 2px #bd803d}
+ .quiz-meta{gap:var(--gap)}
+ .quiz-meta>*{font-size:clamp(11px,min(2.3vw,4.1dvh),16px);white-space:nowrap}
+ .quiz-meta .tag{padding:2px 5px}
+ [data-panel=quiz] .content{
+  display:flex;flex:1;flex-direction:column;gap:calc(var(--gap) + 3px);
+  min-height:0;overflow:visible;touch-action:none;
+  padding:var(--gap) calc(var(--gap) + 3px) calc(var(--gap) + 4px);
+  font-size:var(--quiz-type,clamp(12px,min(2.65vw,4.2dvh),18px));line-height:1.32
+ }
+ [data-panel=quiz] .warning{margin:0;padding:1px 5px;font-size:clamp(11px,3.8dvh,14px)}
+ .quiz-stage{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:calc(var(--gap) + 2px);flex:1 0 auto}
+ .quiz-question{display:flex;flex-direction:column;justify-content:center;gap:var(--gap)}
+ .quiz-question p{margin:0;line-height:1.3}
+ .quiz-question .prompt{font-size:1.42em}
+ .quiz-question .dim{font-size:.92em}
+ .quiz-question .hint{font-size:inherit;margin:0;padding:var(--gap);border-radius:10px}
+ [data-panel=quiz] .choices{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:calc(var(--gap) + 2px)}
+ [data-panel=quiz] .choice{min-width:0;min-height:34px;gap:var(--gap);padding:2px var(--gap);font-size:1.25em;border-radius:11px}
+ [data-panel=quiz] .choice span{min-width:1.65em;height:1.65em;font-size:.85em;border-radius:8px}
+ [data-panel=quiz] .choice i{font-size:.77em;flex:none}
+ .quiz-feedback{display:flex;align-items:center;gap:var(--gap);flex:none}
+ .quiz-feedback .explain{padding:var(--gap);margin:0;flex:1;min-width:0;border-radius:10px}
+ .quiz-feedback .explain h2,.quiz-feedback .explain p{font-size:1em;line-height:1.32;display:inline;margin:0}
+ .quiz-feedback .foot{margin:0;gap:var(--gap);flex:none}
+ .quiz-feedback button{min-width:0;min-height:36px;padding:3px .75em;font-size:clamp(13px,4.35dvh,18px)}
+}
+@media(orientation:landscape) and (max-width:640px){
+ [data-panel=quiz] header canvas{display:none}
+ .quiz-meta{flex-direction:column;gap:0;line-height:1.25}
+}
+@media(orientation:landscape) and (max-height:320px){
+ dialog[data-panel=quiz]{--gap:3px;--sheet-h:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 8px)}
+ [data-panel=quiz] .inside{margin:2px;height:calc(100% - 4px)}
+ .quiz-question .prompt{font-size:1.32em}
+ .quiz-question .hint{line-height:1.23}
+ .quiz-feedback button{padding-inline:5px}
+}
+@media(orientation:landscape) and (max-height:280px){
+ [data-panel=quiz] .content{gap:4px;padding-block:2px 4px}
+ [data-panel=quiz] .warning{line-height:1.2}
+ [data-panel=quiz] .choice{min-height:30px;line-height:1.2;padding-block:0}
+ .quiz-feedback button{min-height:32px}
+}
+@media(orientation:landscape) and (max-height:270px){
+ [data-panel=quiz] header{padding-block:0}
+ [data-panel=quiz] .close{font-size:21px;min-height:30px;padding-block:0}
+ [data-panel=quiz] .choice{min-height:26px}
+ [data-panel=quiz] .choices{gap:4px}
+}
+
 /* Seed packets and the two pages of the field guide. */
 dialog:is([data-panel=lineup],[data-panel=atlas]){width:min(96vw,980px)}
 dialog[data-panel=lineup] .content{padding:14px 20px 18px}
-dialog[data-panel=lineup] .content:has(+.deploy .deck-note){padding-bottom:37px}
+dialog[data-panel=lineup] .content:has(+.deploy .deck-note:not(:empty)){padding-bottom:37px}
+.deck-note:empty{display:none}
 dialog:is([data-panel=lineup],[data-panel=atlas]) header{padding:5px 18px}
 dialog:is([data-panel=lineup],[data-panel=atlas]) header canvas{width:55px;height:55px}
 .quick-nav,.deploy-actions,.selection,.tray,.scout,.scout-list{display:flex;align-items:center;gap:9px}
@@ -176,16 +282,18 @@ dialog:is([data-panel=lineup],[data-panel=atlas]) header canvas{width:55px;heigh
 .artwell em{position:absolute;inset:0;display:grid;place-items:center;font:900 31px Georgia,serif;color:#fff0aa;text-shadow:0 2px #513888}
 .deploy{padding:12px 18px 14px;border-top:2px solid #e0ac61;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(#ffedb3,#ffda8e);flex:none}
 .tray{gap:5px}
-.tray-card,.tray span{width:clamp(33px,4.7vw,49px);aspect-ratio:1;padding:0;border:1.5px solid #9c733b;border-radius:10px;box-shadow:0 2px #a67039;display:grid;place-items:center}
-.tray span{border:1.5px dashed #ac7036;background:#cd88351a;color:#915f26;box-shadow:none;font-size:14px}
+.tray-card{width:clamp(33px,4.7vw,49px);aspect-ratio:1;padding:0;border:1.5px solid #9c733b;border-radius:10px;box-shadow:0 2px #a67039;display:grid;place-items:center}
+.tray-card:disabled{border:1.5px dashed #ac7036;background:#cd88351a;color:#915f26;box-shadow:none;font-size:14px}
 .deploy-actions .primary{font-size:18px;padding:8px 23px}
 .deploy-actions .primary:disabled{filter:grayscale(1);opacity:.7}
 .specimen{display:flex;align-items:center;padding:12px 18px;gap:22px;border-radius:19px;background:linear-gradient(115deg,#e9f7b7,#fafce4);border:2px solid #afc672;margin-bottom:16px}
 .specimen .tag{background:#fffff0aa;border:1px solid #9b6c4244}
 .foe-sample,.rare-sample{background:linear-gradient(135deg,#ded3ff,#fff4fc);border-color:#ba9cda}
 .sample-art{width:32%;flex:none;background:radial-gradient(ellipse at 50% 82%,#59403027 0 17%,transparent 20%)}
+.unit-art{max-width:100%}
 .prize{display:flex;align-items:center;justify-content:center;gap:17px;width:100%;text-align:left;background:linear-gradient(110deg,#d2f990,#fff5b4);border-color:#869338;padding:4px 13px;margin:10px 0 16px}
 .prize canvas{width:68px}
+.prize-medal{width:1.12em;height:1.12em;vertical-align:-.18em;margin-right:.24em;filter:drop-shadow(0 1px .55px #713607cd)}
 .prize b{display:block;font-size:18px}
 .prize strong{font-size:14px;margin-left:auto}
 .region{margin-top:10px;color:#46672c}
@@ -221,7 +329,7 @@ dialog:is([data-panel=lineup],[data-panel=atlas]) header canvas{width:55px;heigh
  .info{width:22px;height:22px}
  .selection{font-size:13px;gap:6px}
  .tray{gap:3px}
- .tray-card,.tray span{width:clamp(23px,8.6vw,38px);border-radius:7px}
+ .tray-card{width:clamp(23px,8.6vw,38px);border-radius:7px}
  .deploy{flex-direction:column;gap:8px;padding:7px 3px 10px}
  .deploy-actions button,.deploy-actions .primary{padding:6px 20px}
  .specimen{gap:10px;padding:10px}
@@ -235,6 +343,144 @@ dialog:is([data-panel=lineup],[data-panel=atlas]) header canvas{width:55px;heigh
  dialog:is([data-panel=lineup],[data-panel=atlas]) header canvas{height:34px;width:34px}
  dialog:is([data-panel=lineup],[data-panel=atlas]) header{padding:4px 10px}
  .deploy{padding:6px 9px 9px}
- .tray-card,.tray span{width:28px}
+ .tray-card{width:28px}
  .deploy-actions button,.deploy-actions .primary{padding:5px 10px;font-size:14px}
+}
+
+/* In short landscape views the selected cards and actions share one row,
+   leaving enough scrollable height to expose a whole plant card. */
+@media (orientation:landscape) and (max-height:420px){
+ .deploy{flex-flow:row wrap;gap:6px;padding:4px 3px 7px}
+ .selection{flex-direction:column;gap:2px;font-size:12px;line-height:1.25}
+ .tray{gap:3px}
+ .tray-card{width:clamp(24px,4.5vw,33px)}
+ .deploy-actions{gap:6px}
+ .deploy-actions button,.deploy-actions .primary{font-size:14px;padding:5px 6px}
+}
+@media (orientation:landscape) and (max-height:310px){
+ [data-panel=lineup] .artwell{width:48px}
+ [data-panel=lineup] .packet{padding-block:3px 4px}
+}
+
+/* Keep the two compact sheets clear of camera cutouts and the home indicator. */
+dialog:is([data-panel=result],[data-panel=unit]){
+ --safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+ --safe-top:env(safe-area-inset-top,0px);
+ --safe-bottom:env(safe-area-inset-bottom,0px);
+ /* Match the scale to the usable height when system bars stay visible. */
+ --usable-h:calc(100dvh - var(--safe-top) - var(--safe-bottom));
+ --available:calc(var(--usable-h) - 16px);
+ inset:var(--safe-top) 0 var(--safe-bottom);
+ max-width:calc(100vw - 2 * var(--safe-x) - 16px);
+ max-height:var(--available);
+ -webkit-text-size-adjust:100%;
+}
+dialog:is([data-panel=result],[data-panel=unit]) .inside{max-height:calc(var(--available) - 24px)}
+dialog[data-panel=unit]{width:min(95vw,580px)}
+dialog[data-panel=unit] .content{padding:14px 16px 17px}
+.unit-detail,.unit-facts,.unit-guidance{display:grid;gap:10px}
+.unit-detail .specimen,.unit-guidance .hint,.unit-guidance .foot{margin:0}
+.unit-detail .sample-art{width:min(30%,140px)}
+.unit-detail .specimen p{margin:5px 0 0;line-height:1.45}
+.unit-detail .metric{padding:6px 2px}
+.unit-detail .metric b{margin:2px 0}
+.unit-guidance .hint{padding:10px 13px}
+@media (max-width:620px), (max-height:640px), (orientation:landscape) and (max-width:1100px){
+ dialog:is([data-panel=result],[data-panel=unit]){
+  --space:clamp(6px,calc(var(--usable-h) * .02),10px);
+  --copy:clamp(12px,min(2.2vw,calc(var(--usable-h) * .038)),16px);
+  border-width:3px;border-radius:22px;
+ }
+ dialog:is([data-panel=result],[data-panel=unit]) .inside{margin:4px;border-radius:15px;max-height:calc(var(--available) - 14px)}
+ dialog:is([data-panel=result],[data-panel=unit]) header{padding:3px 12px;gap:7px}
+ dialog:is([data-panel=result],[data-panel=unit]) header canvas{width:clamp(34px,calc(var(--usable-h) * .11),52px);height:auto}
+ dialog:is([data-panel=result],[data-panel=unit]) h1{font-size:clamp(19px,calc(var(--usable-h) * .058),26px)}
+ dialog:is([data-panel=result],[data-panel=unit]) .content{padding:var(--space) 10px calc(var(--space) + 4px)}
+ dialog:is([data-panel=result],[data-panel=unit]) .warning{margin:0 0 4px;padding:3px 6px;font-size:12px}
+ :is(.unit-detail,.result-overview) .three{gap:5px}
+ :is(.unit-detail,.result-overview) .metric{padding:4px 1px;border-radius:12px;line-height:1.2}
+ :is(.unit-detail,.result-overview) .metric b{font-size:clamp(15px,calc(var(--usable-h) * .048),21px);margin:0 0 2px}
+ :is(.unit-detail,.result-overview) .metric span{display:block;font-size:clamp(12px,calc(var(--usable-h) * .035),14px)}
+ dialog[data-panel=unit] .locked-art{width:min(calc(var(--usable-h) * .3),130px)}
+ dialog[data-panel=unit] .foot{margin-top:0}
+ dialog[data-panel=unit] .foot button{min-height:38px;line-height:1.2;padding:7px 14px}
+ .unit-detail,.unit-facts,.unit-guidance{gap:var(--space)}
+ .unit-detail{font-size:clamp(13px,calc(var(--usable-h) * .0235),15px)}
+ .unit-detail .specimen{padding:7px 9px;gap:8px;line-height:1.35}
+ .unit-detail .specimen p{line-height:1.38;margin-top:4px}
+ .unit-detail .tag{padding:2px 7px;font-size:inherit}
+ .unit-detail small{font-size:max(12px,.9em)}
+ .unit-guidance .hint{font-size:inherit;line-height:1.4;padding:6px 9px}
+}
+/* On narrow phones the two reward cards and both rows of actions must fit
+   together. Give the longer unlock action its own share of the first row. */
+@media (orientation:portrait) and (max-height:850px){
+ dialog[data-panel=result]{--gap:clamp(6px,calc(var(--usable-h) * .013),10px);font-size:clamp(13px,calc(var(--usable-h) * .0245),16px)}
+ .result-overview p{margin:4px 0;line-height:1.3}
+ .result-overview .starline{font-size:clamp(26px,calc(var(--usable-h) * .055),40px);line-height:1.2;letter-spacing:5px;text-shadow:0 2px #d8852c}
+ .result-rewards,.result-actions,.result-actions .foot{display:grid;gap:var(--gap)}
+ .result-rewards,.result-actions{margin-top:calc(var(--gap) + 2px)}
+ .result-rewards .prize{margin:0;padding:3px 6px;line-height:1.3;gap:6px}
+ .result-rewards .prize canvas{width:clamp(36px,calc(var(--usable-h) * .08),58px);flex:none}
+ .result-rewards .prize b{font-size:1.05em}
+ .result-rewards .prize :is(small,strong){font-size:max(12px,.88em)}
+ .result-rewards .prize strong{flex:none}
+ .result-rewards .hint{margin:0;font-size:inherit;line-height:1.3;padding:5px;text-align:center}
+ .result-actions .foot{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0}
+ .result-actions .foot:has(:nth-child(3).primary){grid-template-columns:1fr 1fr 1.5fr}
+ .result-actions .foot button{min-width:0;min-height:clamp(36px,calc(var(--usable-h) * .07),50px);font-size:clamp(13px,4vw,16px);padding:4px 1px;line-height:1.25;border-radius:12px}
+}
+@media (orientation:portrait) and (max-height:540px){
+ .result-overview .starline{display:inline-block;vertical-align:middle;margin-left:8px;font-size:22px;letter-spacing:2px}
+ [data-panel=result] .result-overview p{margin:2px 0}
+ [data-panel=result] header canvas{width:34px}
+ .result-rewards .prize{padding-block:1px}
+ .unit-detail,.unit-facts,.unit-guidance{gap:6px}
+ .unit-detail .sample-art{width:24%}
+ .unit-detail .specimen,.unit-guidance .hint{padding:5px 8px;line-height:1.34}
+}
+@media (orientation:landscape) and (max-height:640px), (orientation:landscape) and (max-width:1100px){
+ dialog:is([data-panel=result],[data-panel=unit]){width:min(96vw,880px);font-size:var(--copy)}
+ .unit-detail,.result-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vw,16px)}
+ .unit-detail{font-size:inherit}
+ .unit-facts{grid-template-rows:1fr auto}
+ .unit-detail .sample-art{width:min(30%,calc(var(--usable-h) * .31))}
+ .unit-guidance{align-content:center}
+ .unit-guidance .foot button{width:100%;font-size:max(14px,1em)}
+ .result-summary{align-items:center}
+ .result-overview:only-child{grid-column:1/-1}
+ .result-overview>b{font-size:1.18em}
+ .result-overview p{margin:4px 0;line-height:1.35}
+ .result-overview p:last-child{margin-bottom:0;color:var(--leaf);font-weight:bold}
+ .result-overview .starline{font-size:clamp(26px,calc(var(--usable-h) * .09),40px);line-height:1.25;letter-spacing:5px;text-shadow:0 2px #d8852c}
+ .result-rewards{display:grid;gap:var(--space)}
+ .result-rewards .prize{margin:0;gap:5px;padding:3px 7px;border-radius:13px;line-height:1.35}
+ .result-rewards .prize canvas{width:clamp(36px,calc(var(--usable-h) * .13),64px);flex:none}
+ .result-rewards .prize b{font-size:1.1em}
+ .result-rewards .prize :is(small,strong){font-size:max(12px,.9em)}
+ .result-rewards .hint{margin:0;font-size:inherit;line-height:1.35;padding:5px 8px;text-align:center}
+ .result-actions{display:flex;gap:var(--space);margin-top:calc(var(--space) + 4px)}
+ .result-actions .foot{display:contents}
+ .result-actions .foot button{flex:1 0 auto;min-width:0;min-height:clamp(38px,calc(var(--usable-h) * .115),48px);padding:5px 4px;border-radius:12px;line-height:1.25;font-size:clamp(12px,2.35vw,16px)}
+}
+@media (orientation:landscape) and (max-height:330px){
+ .result-overview p{margin:2px 0}
+ .result-actions{margin-top:7px}
+ .result-rewards .prize{padding:2px 5px}
+ .unit-guidance .hint{line-height:1.32;padding:5px 7px}
+}
+@media (orientation:landscape) and (max-height:295px){
+ .unit-detail .specimen{gap:5px;padding:4px 6px}
+ .unit-detail .sample-art{width:24%}
+ .unit-guidance{gap:4px}
+ .unit-guidance .hint{padding-block:3px}
+}
+@media (orientation:landscape) and (max-width:540px) and (max-height:330px){
+ /* Plant cards have two hints. Give them room to wrap without narrowing
+    the longer enemy descriptions or shrinking the return button. */
+ .unit-detail:has(.unit-guidance .hint + .hint){
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+ }
+ .unit-guidance{gap:4px}
+ .unit-guidance .hint{padding:3px 5px}
 }

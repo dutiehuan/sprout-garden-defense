@@ -1,18 +1,29 @@
 const {app,BrowserWindow}=require('electron');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'),tmp=path.join(root,'.build');
+const root=path.resolve(__dirname,'..'),build=path.join(root,'.build');
+const tmp=process.env.GARDEN_UI_DIR?path.resolve(process.env.GARDEN_UI_DIR):build;
+assert.ok(tmp===build||tmp.startsWith(build+path.sep),'UI test output must stay inside .build');
 const entry=path.join(tmp,'test.html'),screens=path.join(tmp,'screens');
 fs.mkdirSync(screens,{recursive:true});
+const logFile=path.join(tmp,'ui.log');
+fs.writeFileSync(logFile,'');
+const log=(...args)=>fs.appendFileSync(logFile,args.join(' ')+'\n');
 app.setPath('userData',fs.mkdtempSync(path.join(tmp,'ui-')));
+// Offscreen captures must also work when Windows loses its GPU surface during a resize.
+app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('force-device-scale-factor','1');
 const run=async()=>{
- const target=path.join(root,'萌芽保卫战.html');
+ const target=process.env.GARDEN_UI_ENTRY||path.join(root,'萌芽保卫战.html');
  const original=fs.readFileSync(target,'utf8');
  fs.writeFileSync(entry,original.replace('reset(profile.last,profile.deck);',`
    window.g={
     get state(){return [game.phase,panel,game.level.id,game.kills,game.casts,game.revived,game.pick,profile.data.log.length]},
     clear(){inGarden=false;localStorage.clear()},
-    get timer(){return game.time},get ticket(){return game.ticket},get gold(){return game.gold},get armed(){return game.armCherry},
+    get timer(){return game.time},get ticket(){return game.ticket},get gold(){return game.gold},
+    get aiming(){return game.aiming},get charging(){return manualCaster()?.t},
+    randomQuiz(){game.questionWait=.001;tick(1/60)},
+    get retry(){return game.rules.retry},
+    finishRetry(){for(let i=0;i<300&&game.rules.retry>0;i++)tick(1/60);return game.rules.retry},
     get deck(){return game.deck.slice()},
     get cards(){return [...profile.cards]},
     get prize(){return game.prizes[0]},
@@ -34,20 +45,29 @@ const run=async()=>{
  const w=new BrowserWindow({width:1200,height:720,useContentSize:true,show:false,frame:false,
  webPreferences:{contextIsolation:true,sandbox:true,nodeIntegration:false,backgroundThrottling:false,offscreen:true}});
  const wc=w.webContents;
- wc.on('console-message',event=>{if(event.level==='error'){console.log(event.message,event.lineNumber);errors.push(event.message)}});
+ wc.on('console-message',event=>{if(event.level==='error'){log(event.message,event.lineNumber);errors.push(event.message)}});
  wc.on('render-process-gone',(_,details)=>{throw Error(JSON.stringify(details))});
  const js=code=>wc.executeJavaScript(code,true);
  const state=()=>js('g.state');
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const shot=async(name)=>{
-  await wait(260);wc.invalidate();await wait(90);
-  const pic=await wc.capturePage();
-  if(await js("document.getElementById('sheet').open")){
+  await wait(260);
+  const open=await js("document.getElementById('sheet').open");
+  if(open){
    const visible=await js("document.querySelector('.content').getBoundingClientRect().height");
    assert.ok(visible>50,'面板未渲染 '+name);
-   const pixels=pic.toBitmap();
-   assert.ok(name.startsWith('menu')||pixels[1]<170,'面板背景未出现 '+name+' '+pixels.slice(0,4).toString('hex'));
   }
+  // Offscreen rendering can return the previous menu frame briefly after a resize.
+  let pic,pixels;
+  for(let attempt=0;attempt<10;attempt++){
+   wc.invalidate();await wait(90);
+   pic=await wc.capturePage();
+   if(!open||name.startsWith('menu'))break;
+   pixels=pic.toBitmap();
+   if(pixels[1]<170)break;
+  }
+  if(open&&!name.startsWith('menu'))
+   assert.ok(pixels[1]<170,'面板背景未出现 '+name+' '+pixels.slice(0,4).toString('hex'));
   fs.writeFileSync(path.join(screens,name+'.png'),pic.toPNG());
   const overflow=await js("document.querySelector('dialog').open?[...document.querySelectorAll('.content, .inside, header, .deploy, button')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,25)):[]");
   assert.deepEqual(overflow,[],'横向溢出 '+name+' '+overflow);
@@ -69,10 +89,39 @@ const run=async()=>{
  const panelIs=async kind=>assert.equal((await state())[1],kind);
  const begin=async()=>{await click('开始游戏');await tap('.waypoint.current')};
  await w.loadFile(target);
+ const {productName}=require('../desktop/package.json');
+ assert.equal(wc.getTitle(),productName);
+ assert.equal(w.getTitle(),productName);
+ assert.equal(await js("document.querySelector('#panel-title').textContent"),productName);
  await shot('menu');
  assert.ok(await js("document.querySelector('.menu-item.green').disabled"));
  await click('设置');await click('两倍速');await click('正常');await click('返回');
- await click('退出');await click('返回');
+ await click('退出');
+ assert.ok(await js("sheet.textContent").then(text=>text.includes('《'+productName+'》')));
+ await click('返回');
+ log('PASS Electron 网页标题、窗口标题、主菜单与退出确认名称一致');
+ await click('多人防御战');
+ assert.ok(await js('sheet.querySelector("[data-start-boss]").disabled'));
+ await tap('button.close');
+ await js("localStorage.setItem('sprout.garden.v2',JSON.stringify({best:[3]}))");
+ await w.loadFile(target);
+ await click('多人防御战');
+ await tap('[data-start-boss]');
+ await js('('+require('./people-deploy.cjs').toString()+')()');
+ assert.equal(await js('sheet.open'),false);
+ assert.equal(await js("document.querySelectorAll('.people-player-zone').length"),2);
+ await tap('.people-choice');
+ assert.equal(await js("document.querySelectorAll('.pd-right').length"),1);
+ await key('Escape');
+ assert.ok(await js("!!document.querySelector('.pd-intermission')"));
+ await tap('[data-action=switch]');
+ await js('('+require('./people-deploy.cjs').toString()+')()');
+ assert.equal(await js("document.querySelectorAll('.people-player-zone').length"),4);
+ await shot('people-desktop');
+ await tap('[data-action=home]');
+ assert.ok(await js("sheet.open&&sheet.dataset.panel==='home'&&!document.querySelector('.people-defense-screen')"));
+ await js('localStorage.clear()');await w.loadFile(target);
+ log('PASS Electron 双人答题、Esc 暂停、切换四人、回到主菜单');
  for(const [x,y] of [[390,844],[850,570],[1200,720]]){
   w.setContentSize(x,y);await shot('menu'+x);await click('开始游戏');await shot('world'+x);
   assert.equal(await js("sheet.querySelectorAll('.waypoint:disabled').length"),4);
@@ -143,13 +192,23 @@ const run=async()=>{
  })()`);
  for(let i=0;i<50&&!await js("document.querySelector('textarea').value");i++)await wait(20);
  await click('确认导入');await click('设置');await click('六年级');await click('英语');await click('返回');await click('返回');
- await begin();await deploy();await key(' ');await key('s');await click('答题预约');
+ await begin();await deploy();await key(' ');assert.equal(await js('g.ticket'),0);
+ await js('g.randomQuiz()');await panelIs('quiz');
  assert.equal(await js("document.querySelector('.prompt').textContent"),'Pick the fruit');
- await pick(false);await next();await pick(true);await next();await click('预约下次');
- assert.equal(await js('g.armed'),true);await key('p');await click('主菜单');await w.loadFile(entry);await click('继续');
- await panelIs('pause');assert.equal(await js('g.ticket'),1);assert.equal(await js('g.armed'),true);
- await click('继续游戏');await key('5');await pointer(984,188);
- assert.equal(await js('g.ticket'),0);assert.equal(await js('g.armed'),false);
+ await pick(false);assert.equal(await js('g.retry'),5);await next();await panelIs('');
+ await key('s');await key('q');await panelIs('');assert.equal(await js('g.ticket'),0);
+ assert.equal(await js('g.finishRetry()'),0);
+ await key('s');await panelIs('quiz');await pick(true);await next();
+ assert.deepEqual(await js('g.data.data.log.map(r=>r[3])'),['random','skill']);
+ assert.equal(await js('g.aiming'),false);await key('s');await panelIs('game-stock');
+ await tap('[data-gs-use]');assert.equal(await js('g.aiming'),true);
+ await key('p');await click('主菜单');await w.loadFile(entry);await click('继续');
+ await panelIs('pause');assert.equal(await js('g.ticket'),1);assert.equal(await js('g.aiming'),false);
+ await click('继续游戏');await key('5');await pointer(984,188);await key('s');
+ await panelIs('game-stock');await tap('[data-gs-use]');await pointer(984,188);
+ assert.equal(await js('g.ticket'),1);assert.equal(await js('g.charging'),4);
+ for(let i=0;i<40&&await js('g.ticket');i++)await wait(50);
+ assert.equal(await js('g.ticket'),0);
  await js('g.clear()');await w.loadFile(entry);await begin();
  await panelIs('lineup');
  await tap('.packet[data-unit="4"]');await click('图鉴');await click('返回');
@@ -160,7 +219,7 @@ const run=async()=>{
  await pointer(876,675);await click('推荐阵容');await tap('[data-deploy]');await click('重新布阵');
  assert.deepEqual(await js('g.deck'),[0,1,2,3,4]);
  await js("g.clear()");await w.loadFile(entry);await begin();await deploy();
- assert.deepEqual(await state(),['ready','',1,0,2,false,null,0]);
+ assert.deepEqual(await state(),['ready','',1,0,0,false,null,0]);
  await key('6');await panelIs('lineup');await click('回到草坪');
  const shovel=async()=>js(`new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
    resolve(getComputedStyle(document.querySelector('#game')).cursor.includes('svg'));
@@ -190,15 +249,25 @@ const run=async()=>{
  await key(' ');await key('i');await panelIs('atlas');
  const paused=await js('g.timer');await click('向日葵');await shot('paused-guide');assert.equal(await js('g.timer'),paused);
  await click('返回');await click('返回');
- await key('s');await panelIs('skill');await shot('skills');await click('向日葵');await pick(false);assert.equal(await js('g.ticket'),0);await next();
- const gold=await js('g.gold');await pick(true);assert.equal(await js('g.ticket'),1);await next();
- await click('回到战场');await key('s');await click('向日葵');assert.equal(await js('g.ticket'),0);assert.equal(await js('g.gold'),gold+50);
- await key('q');
+ assert.equal(await js('g.ticket'),0);await key('s');await panelIs('quiz');
+ await pick(true);assert.equal(await js('g.retry'),2);await click('选择植物');
+ await panelIs('');await shot('skills');assert.equal(await js('g.ticket'),1);
+ const gold=await js('g.gold');
+ assert.equal(await js('g.aiming'),true);await pointer(330,286);assert.equal(await js('g.charging'),0);
+ assert.equal(await js('g.gold'),gold);
+ for(let i=0;i<40&&await js('g.ticket');i++)await wait(50);
+ assert.equal(await js('g.ticket'),0);assert.equal(await js('g.gold'),gold+50);
+ assert.equal(await js('g.finishRetry()'),0);await key('q');await panelIs('quiz');
  const t=await js('g.timer');await shot('ultimate');assert.equal(await js('g.timer'),t);
- await pick(true);await next();
- assert.deepEqual((await state()).slice(0,5),['play','',1,3,1]);
+ for(let i=1;i<=3;i++){
+  await pick(true);assert.equal((await state())[4],Number(i===3));
+  await next();await panelIs(i===3?'':'quiz');
+ }
+ assert.deepEqual((await state()).slice(0,5),['play','',1,0,1]);
+ await key('q');await panelIs('game-stock');await tap('[data-gs-use]');
+ assert.deepEqual((await state()).slice(0,5),['play','',1,3,0]);
  await js('g.lose()');await shot('lost');await click('答题复活');await pick(false);await next();await pick(true);await next();
- assert.deepEqual((await state()).slice(0,6),['play','',1,4,1,true]);
+ assert.deepEqual((await state()).slice(0,6),['play','',1,4,0,true]);
  await js('g.win()');await shot('won');
  const prize=await js('g.prize');assert.equal(prize,5);
  const cards=await js('g.cards');await click('查看资料');await click('返回');
@@ -211,7 +280,9 @@ const run=async()=>{
  await key('6');assert.equal((await state())[6],prize);
  await w.loadFile(entry);
  await click('继续');assert.equal(await js('g.deck[5]'),prize);
- assert.equal((await state())[2],2);assert.equal((await state())[7],12);
+ assert.equal((await state())[2],2);assert.equal((await state())[7],13);
+ assert.deepEqual(await js('g.data.data.log.slice(6).map(r=>r[3])'),
+  ['skill','ultimate','ultimate','ultimate','revive','revive','unlock']);
  await key('6');assert.equal((await state())[6],prize);
  await key(' ');await wait(240);await key(' ');await panelIs('pause');
  const timeSaved=await js('g.timer');await click('主菜单');await panelIs('home');await w.loadFile(entry);await click('继续');
@@ -252,12 +323,14 @@ const run=async()=>{
    break;
   }
   await click('答题开启');await pick(false);
-  await click('返回');assert.equal((await state())[2],id);
+  await click('稍后再答');assert.equal((await state())[2],id);
+  assert.deepEqual(await js('g.data.nextGate'),{id:id+1,need:1,right:0});
   if(id%5===0){
    await click('冒险地图');
    assert.equal(await js("document.querySelectorAll('.mist').length"),10-id/5);
-   await click('答题驱雾');await pick(true);await next();
+   await click('驱雾 · 还差 1 题');await pick(true);await next();
   }else{await click('答题开启');await pick(true);await next()}
+  assert.equal(await js('g.data.nextGate'),null);assert.equal(await js('g.data.open'),id+1);
  }
  await w.loadFile(entry);await begin();assert.equal((await state())[2],50);
  assert.equal(await js('g.cards.length'),53);
@@ -277,6 +350,6 @@ const run=async()=>{
  await panelIs('lineup');await deploy();
  assert.equal((await state())[0],'ready');
  assert.deepEqual(errors,[]);
- console.log('PASS Electron 选卡与换阵、锁定剪影、铲子指针、逐关奖励、首领、地形图拖动与定位、五十关与迷雾、家长题库、专属技能、学习与错题、复活、存档和跨尺寸检查');
+ log('PASS Electron 选卡与换阵、锁定剪影、铲子指针、逐关奖励、首领、地形图拖动与定位、五十关与迷雾、家长题库、专属技能、学习与错题、复活、存档和跨尺寸检查');
 };
-app.whenReady().then(run).then(()=>app.exit(0)).catch(e=>{console.error(e.stack);app.exit(1)});
+app.whenReady().then(run).then(()=>app.exit(0)).catch(e=>{log(e.stack);app.exit(1)});

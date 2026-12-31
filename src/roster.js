@@ -124,12 +124,42 @@ const signatures=[
  ['火山喷涌','band',{hit:115,burn:25}],
  ['万木复苏','garden',{heal:115,shield:3,gold:50}],
  ['星河倾泻','field',{hit:120,slow:4}]
-].map(([name,scope,fx])=>{
+].map(([name,scope,fx],id)=>{
  const area={self:'自身',first:'同排最靠近家园的敌人',row:'同排',near:'周围九格',band:'本行及相邻行',strong:'全场生命最高的敌人',field:'全场敌人',garden:'全场植物'}[scope];
  const words={hit:'伤害',gold:'阳光 +',heal:'恢复生命',shield:'免伤',freeze:'冻结',slow:'减速',push:'击退',burn:'灼烧 3 秒，每秒伤害',refresh:'全卡冷却缩短',mark:'易伤 50% 持续'};
  const text=area+' · '+Object.entries(fx).map(([k,n])=>words[k]+n+(['shield','freeze','slow','refresh','mark'].includes(k)?' 秒':k==='push'?' 像素':'')).join('，');
- return {name,scope,fx,text};
+ // The last part of a windup is the delivery itself. The impact deadline
+ // stays at 800 ms for every move, regardless of combat speed.
+ const flight=id===1?'burst':id===13?'arc':id===20?'straight':
+  id===4||id===22||id===55?'fuse':scope==='first'||scope==='strong'?'seek':
+  !fx.hit&&!fx.push&&!fx.slow&&!fx.mark&&!fx.burn&&!fx.freeze?'bloom':
+  scope==='field'?'rain':scope==='row'?'pierce':scope==='band'?'scatter':'pulse';
+ const duration={burst:.32,arc:.34,straight:.21,fuse:.34,seek:.3,bloom:.24,rain:.32,pierce:.25,scatter:.29,pulse:.24}[flight];
+ return {name,scope,fx,text,flight,duration};
 });
+// These ids are also used by saved games. Basic flight and signature delivery
+// are separate so a ranged plant can have a different move on a full charge.
+function basicFlight(id,s){
+ if(id===4)return 'fuse';
+ if(id===12)return 'pulse';
+ if(!s.shot)return null;
+ if(id===10||s.trait==='fan')return 'scatter';
+ if(id===5||s.trait==='pierce')return 'pierce';
+ if(id===13||id===35||id===43)return 'arc';
+ if(id===22||id===55)return 'fuse';
+ if(id===32||id===49)return 'burst';
+ if(id===24||id===26||id===36||id===48||id===53)return 'seek';
+ return 'straight';
+}
+function describeSeed(s,id){
+ const flight=basicFlight(id,s),signature=signatures[id];
+ const opening=flight==='burst'?'分两发连射，合计':
+  flight==='seek'?'追踪射击，原行清空可转向邻行，':
+  flight==='arc'?'抛射至预判落点，':
+  flight==='fuse'&&s.shot?'抛射落地 0.24 秒后引爆，':'';
+ const skill=opening?s.skill.replace('造成',opening+'造成'):s.skill;
+ return {...s,id,skill,flight,hidden:!!s.hidden||id>=50,signature,desc:s.name+' · '+skill,starter:id<5};
+}
 const seeds=[
  {name:'向日葵',role:'产光',cost:50,cd:4,hp:180,tint:'#ffecad',skill:'每 12 秒产出 25 阳光',tip:'种在后排。开战约 6 秒后就能收获第一颗阳光。'},
  {name:'豌豆弓手',role:'速射',cost:100,cd:4,hp:180,tint:'#d6f29e',skill:'每 1.18 秒发射一颗豌豆，造成 20 伤害',tip:'便宜又灵活，先给五行都配上弓手。',shot:1.18,damage:20},
@@ -145,7 +175,7 @@ const seeds=[
  {name:'雷光莲',role:'连锁',cost:225,cd:13,hp:200,tint:'#d6cbff',skill:'每 1.8 秒造成 48 伤害，再电击附近最多 2 个敌人，各 32 伤害',tip:'雷电能跨行跳跃，命中点两格内的敌人都可能被电到。',shot:1.8,damage:48,hidden:true},
  {name:'月霜菇',role:'霜环',cost:175,cd:11,hp:260,tint:'#c2ecff',skill:'每 2 秒用霜环攻击前方三行四格内的敌人，伤害 28，减速 2.6 秒',tip:'藏在前排盾卫后面，让霜环覆盖尽可能多的敌人。',pulse:true,hidden:true},
  ...cultivars
-].map((s,id)=>({...s,id,hidden:!!s.hidden||id>=50,signature:signatures[id],desc:s.name+' · '+s.skill,starter:id<5}));
+].map(describeSeed);
 // Each expedition introduces local enemies, a captain and a ruler.
 const expeditions=[
  ['#22ada3','潮贝兵','海藻医师','浪花骑手','珊瑚队长','深潮王'],
@@ -193,12 +223,12 @@ const foeStats=[
  {name:'路障僵灵',role:'轻甲',hp:280,speed:25,skill:'头顶的路障提供额外生命，生命降到 120 时脱落。',tip:'尽早在这一路布置第二位弓手。'},
  {name:'铁桶僵灵',role:'重甲',hp:540,speed:22,skill:'厚铁桶能吸收大量伤害，剩余 120 生命时铁桶脱落。',tip:'用坚果盾卫拖时间，或用爆炸快速击破。'},
  {name:'疾风僵灵',role:'冲刺',hp:160,speed:38,skill:'每 4 秒有 1.2 秒以 1.85 倍速度冲刺。',tip:'寒冰弓手和月霜菇的减速可以压制冲刺。'},
- {name:'荆冠领主',role:'精英',hp:1400,speed:18,skill:'半血后狂暴，移速提高一半，每口伤害升至 72。',tip:'保留一颗樱桃炸弹，在狂暴时快速收尾。'},
+ {name:'荆冠领主',role:'精英',hp:1400,speed:18,skill:'半血后蓄力 0.5 秒再狂暴，移速提高一半，每口伤害升至 72。',tip:'保留一颗樱桃炸弹，在狂暴时快速收尾。'},
  {name:'鼓点僵灵',role:'鼓舞',hp:240,speed:26,skill:'登场 3 秒后敲鼓，此后每 7 秒令同排僵灵加速 40%，持续 3 秒。',tip:'用穿透攻击优先处理躲在重甲后面的鼓手。'},
  {name:'苔甲僵灵',role:'再生',hp:360,speed:23,skill:'每 2 秒恢复 16 生命，受减速时无法恢复。',tip:'寒冰弓手配合高伤害植物能阻止它再生。'},
  {name:'岩盔队长',role:'小首领',rank:'mini',hp:520,speed:21,skill:'生命高于一半时，受到的弹丸直接伤害降低 40%。',tip:'刺栗反伤、范围攻击和必杀都能绕过岩盔。'},
  {name:'霜角队长',role:'小首领',rank:'mini',hp:660,speed:24,skill:'有抗寒体质，受到减速时仍保留 82% 的移速。',tip:'拦住它的脚步比单靠冰冻更有效。'},
- {name:'烬羽王',role:'最终首领',rank:'final',hp:1800,speed:18,skill:'首次降至半血时释放烈焰，每行最前方的植物受到 100 伤害。',tip:'五路都放上盾卫挡火，留下必杀应对后半场。'},
+ {name:'烬羽王',role:'最终首领',rank:'final',hp:1800,speed:18,skill:'首次半血后蓄力 0.9 秒，烈焰对各排前方植物造成 100 伤害。',tip:'五路都放上盾卫挡火，冻结可延缓施法，击倒可打断。'},
  {name:'永夜王',role:'最终首领',rank:'final',hp:2400,speed:17,skill:'登场 4 秒后吹响号角，此后每 12 秒使全场僵灵加速 40%，持续 6 秒。',tip:'备好群攻，号角响起后用答题必杀减速，再集中火力对付它。'},
  ...visitors
 ].map((f,id)=>({...f,id}));

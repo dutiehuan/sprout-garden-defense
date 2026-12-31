@@ -101,6 +101,9 @@ const Cartography=(()=>{
    }
    c.save();c.clip(coast);
    for(const m of Campaign.maps){
+    // Regions unlock in order. Stop after the last visible landscape so the
+    // seeded terrain stays identical wherever the opaque fog has lifted.
+    if(m.first>open)break;
     const i=m.index,{x,y}=anchor(i),[top,low,ridge]=palette[i];
     at(x,y);
     box(-1,-1,522,562,0,grad(0,560,top,low));
@@ -130,14 +133,14 @@ const Cartography=(()=>{
     c.setLineDash([5,10]);path(d,null,i+1<open?'#69942d':'#bc7b41',4);c.setLineDash([]);
    }
    for(const m of Campaign.maps){
+    if(m.first>open)break;
     const i=m.index,{x,y}=anchor(i),boss=points[m.last-1];
     const a=points[m.first],b=points[m.first+1];
     if(i===0)bridge(x+263,y+291,.72);
     if(i===1)bridge(x+332,y+320,.9);
     if(i>1)bridge((a.x+b.x)/2+(b.y-a.y)*.085,(a.y+b.y)/2-(b.x-a.x)*.085,Math.atan2(b.y-a.y,b.x-a.x));
     fortress(boss.x,boss.y-17,i);
-    if(m.first<=open)for(let id=m.first;id<=m.last;id++){
-     if(id<=open)continue;
+    for(let id=open+1;id<=m.last;id++){
      const p=points[id-1];
      disk(p.x,p.y,87,glow(p.x,p.y,87,'#eef6ffef','#d4e7fa00'));
     }
@@ -151,35 +154,68 @@ const Cartography=(()=>{
 })();
 function mapPanel(back=closePanel,index=Campaign.levels[profile.last-1].map.index){
  const {anchor,W,H,points}=Cartography;
- const redraw=()=>mapPanel(back,index);
+ // Keep one map only while a child panel is open. Returning from an unlock
+ // must rebuild the roads, fog and buttons using the new progress.
+ function returnToMap(){
+  const map=sheet.firstElementChild,actions=handlers,focus=document.activeElement;
+  const {scrollLeft,scrollTop,clientWidth,clientHeight}=viewport;
+  const {open,available}=profile,gateRight=profile.nextGate?.right;
+  observer.disconnect();
+  return ()=>{
+   if(profile.open!==open||profile.available!==available||profile.nextGate?.right!==gateRight)return mapPanel(back,index);
+   sheet.dataset.panel=panel='map';handlers=actions;escapePanel=back;
+   sheet.replaceChildren(map);
+   if(clientWidth===viewport.clientWidth&&clientHeight===viewport.clientHeight){
+    viewport.scrollLeft=scrollLeft;viewport.scrollTop=scrollTop;
+   }else position();
+   (map.contains(focus)?focus:viewport).focus({preventScroll:true});
+   observer.observe(viewport);
+  };
+ }
+ const select=id=>chooseLevel(id,returnToMap());
  const place=(x,y)=>`style="left:${100*x/W}%;top:${100*y/H}%"`;
  const starCount=profile.best.reduce((a,b)=>a+b,0);
  const next=Campaign.levels[profile.open],gate=next&&access(next.id)==='quiz';
- const label=m=>access(m.first)==='open'?m.name:access(m.first)==='quiz'?'答题驱雾':'迷雾笼罩';
+ const label=m=>access(m.first)==='open'?m.name:access(m.first)==='quiz'?GameSettingsCampaign.gateText(m.first):'迷雾笼罩';
  function province(m){
   const i=m.index,{x,y}=anchor(i),state=access(m.first),fog=state!=='open';
   const prompt=fog?'通过第 '+(m.first-1)+' 关后答题驱雾':m.name+' · 第 '+m.first+'–'+m.last+' 关';
-  const action=state==='locked'?null:state==='quiz'?()=>chooseLevel(m.first,redraw):()=>focusRegion(i);
+  const action=state==='locked'?null:state==='quiz'?()=>select(m.first):()=>focusRegion(i);
   return btn(`${fog?'<span class="mist" aria-hidden="true"></span>':''}<span>${i+1} · ${label(m)}</span>`,
    action,'province '+state,`data-map="${i}" ${place(x+260,y+(fog?277:74))} title="${prompt}"`);
  }
  function node(l){
   const {x,y}=points[l.id-1],state=access(l.id),stars=profile.best[l.id-1];
-  const status=stars?'★'.repeat(stars)+'☆'.repeat(3-stars):state==='quiz'?'答题解锁':state==='locked'?'未开启':l.id===profile.last?'当前关卡':'可挑战';
+  const status=stars?'★'.repeat(stars)+'☆'.repeat(3-stars):state==='quiz'?GameSettingsCampaign.gateText(l.id):state==='locked'?'未开启':l.id===profile.last?'当前关卡':'可挑战';
   const title='第 '+l.id+' 关 · '+l.name+' · '+status;
   const css='waypoint '+state+(l.id===profile.last?' current':'')+(stars?' done':'')+(l.id===l.map.last?' boss':'');
-  return btn(`<b>${l.id}</b><span class="map-caption">${state==='locked'?'未开启':state==='quiz'?'答题解锁':l.name}${stars?'<i>'+status+'</i>':''}</span>`,
-    state==='locked'?null:()=>chooseLevel(l.id,redraw),css,`data-level="${l.id}" title="${state==='locked'?'第 '+l.id+' 关未开启':title}" aria-label="${state==='locked'?'第 '+l.id+' 关未开启':title}" ${place(x,y)}`);
+  return btn(`<b>${l.id}</b><span class="map-caption">${state==='locked'?'未开启':state==='quiz'?status:l.name}${stars?'<i>'+status+'</i>':''}</span>`,
+    state==='locked'?null:()=>select(l.id),css,`data-level="${l.id}" title="${state==='locked'?'第 '+l.id+' 关未开启':title}" aria-label="${state==='locked'?'第 '+l.id+' 关未开启':title}" ${place(x,y)}`);
  }
- let viewport,board,overview=false;
+ let viewport,board,overview=false,lastWidth,lastHeight;
  function position(){
   const width=viewport.clientWidth,height=viewport.clientHeight;
-  const cw=overview?max(123,width/5):max(410,min(width*.69,max(455,height*1.62)));
-  const ch=overview?height/2:max(348,height);
+  lastWidth=width;lastHeight=height;
+  const cw=overview?max(152,width/5):max(410,min(width*.69,max(455,height*1.62)));
+  const ch=overview?max(180,height/2):max(348,height);
   board.style.width=cw*5+'px';board.style.height=ch*2+'px';
   const {x,y}=anchor(index);
-  viewport.scrollLeft=(x/520+.5)*cw-width/2;
-  viewport.scrollTop=overview?0:(y/560+.5)*ch-height/2;
+  let left=(x/520+.5)*cw-width/2,top=(y/560+.5)*ch-height/2;
+  // Center the province where possible, then reveal the selected marker and
+  // its entire caption (including stars). The terrain is independently pannable.
+  const region=Campaign.maps[index];
+  const id=profile.last>=region.first&&profile.last<=region.last?profile.last:region.first;
+  const node=board.querySelector('[data-level="'+id+'"]');
+  if(node){
+   const point=points[id-1],px=point.x/520*cw,py=point.y/560*ch;
+   const caption=node.querySelector('.map-caption');
+   const side=max(node.offsetWidth,caption.offsetWidth)/2+5;
+   const above=overview?18:46,below=overview?18:node.offsetHeight/2+caption.offsetHeight+10;
+   left=clamp(left,px+side-width,px-side);
+   top=clamp(top,py+below-height,py-above);
+  }
+  viewport.scrollLeft=left;
+  viewport.scrollTop=top;
  }
  function focusRegion(i,all=false){
   index=i;overview=all;
@@ -193,7 +229,7 @@ function mapPanel(back=closePanel,index=Campaign.levels[profile.last-1].map.inde
  }
  screen('map','世界地图',()=>`
   <div class="map-tools">
-   <div class="map-pager">${btn('‹',()=>focusRegion(index-1),'','data-prev aria-label="上一片区域"')}<b data-area></b>${btn('›',()=>focusRegion(index+1),'','data-follow aria-label="下一片区域"')}</div>
+   <div class="map-pager">${btn('',()=>focusRegion(index-1),'','data-prev aria-label="上一片区域"')}<b data-area></b>${btn('',()=>focusRegion(index+1),'','data-follow aria-label="下一片区域"')}</div>
    <div class="map-pager">${btn('定位',()=>focusRegion(Campaign.levels[profile.last-1].map.index))}${btn('全图',()=>focusRegion(index,!overview),'green','data-zoom')}</div>
   </div>
   <div class="terrain" tabindex="0" aria-label="可拖动探索的世界地图">
@@ -206,12 +242,15 @@ function mapPanel(back=closePanel,index=Campaign.levels[profile.last-1].map.inde
   <div class="map-bottom">
    <div><b>已守住 ${profile.best.filter(Boolean).length} / 50　★ ${starCount}</b>
     <small>拖动探索 · 点圆形关卡出发</small></div>
-   <div class="map-pager">${gate?btn(next.id===next.map.first?'答题驱雾':'答题开启第 '+next.id+' 关',()=>chooseLevel(next.id,redraw),'primary'):btn('花园图鉴',()=>atlas(redraw))}${btn('返回',back)}</div>
+   <div class="map-pager">${gate?btn(next.id===next.map.first?'驱雾 · '+GameSettingsCampaign.gateText(next.id):'答题开启第 '+next.id+' 关',()=>select(next.id),'primary'):btn('花园图鉴',()=>atlas(returnToMap()))}${btn('返回',back)}</div>
   </div>`,back,1);
  viewport=sheet.querySelector('.terrain');board=sheet.querySelector('.atlas-land');
  Cartography.paint(board.querySelector('canvas'),profile.open);
  focusRegion(index);
- const observer=new ResizeObserver(()=>{if(viewport.isConnected)position();else observer.disconnect()});
+ const observer=new ResizeObserver(()=>{
+  if(!viewport.isConnected)return observer.disconnect();
+  if(viewport.clientWidth!==lastWidth||viewport.clientHeight!==lastHeight)position();
+ });
  observer.observe(viewport);
  let drag=null,slid=false;
  viewport.addEventListener('pointerdown',e=>{

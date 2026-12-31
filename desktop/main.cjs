@@ -1,7 +1,8 @@
 'use strict';
 const path=require('node:path');
 const {app,BrowserWindow,Menu,session,dialog}=require('electron');
-app.setName('萌芽保卫战');
+const {productName}=require('./package.json');
+app.setName(productName);
 app.setAppUserModelId('garden.sprout.defense');
 const root=__dirname;
 let main;
@@ -21,7 +22,7 @@ if(!app.requestSingleInstanceLock()){
   session.defaultSession.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(_details,cb)=>cb({cancel:true}));
   main=new BrowserWindow({
     width:1280,height:768,useContentSize:true,minWidth:850,minHeight:570,
-    show:false,title:'萌芽保卫战 · 学习冒险',icon:path.join(root,'icon.ico'),
+    show:false,title:productName,icon:path.join(root,'icon.ico'),
     backgroundColor:'#548c43',
     webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true}
   });
@@ -34,7 +35,7 @@ if(!app.requestSingleInstanceLock()){
    }
   });
   main.once('ready-to-show',()=>main.show());
-  await main.loadFile(path.join(root,'萌芽保卫战.html'));
+  await main.loadFile(path.join(root,productName+'.html'));
  }).catch(err=>{
   dialog.showErrorBox('游戏未能启动','请完整解压游戏，或重新安装。\n'+err.message);app.quit();
  });

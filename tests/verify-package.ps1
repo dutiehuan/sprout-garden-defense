@@ -3,8 +3,18 @@ $root=Split-Path -Parent $PSScriptRoot
 $cache=Join-Path $root '.build'
 $portable=Join-Path $root 'dist\萌芽保卫战'
 $setup=Join-Path $root 'dist\萌芽保卫战-安装版-x64.exe'
-$version=(Get-Content -LiteralPath "$root\desktop\package.json" -Raw | ConvertFrom-Json).version
-if((Get-Item -LiteralPath $setup).VersionInfo.FileVersion -ne $version){throw "安装包版本不一致 $version"}
+$project=Get-Content -LiteralPath "$root\package.json" -Raw | ConvertFrom-Json
+$version=$project.version
+$product=$project.productName
+$exe=Join-Path $portable "$product.exe"
+foreach($path in @($setup,$exe)){
+ $info=(Get-Item -LiteralPath $path).VersionInfo
+ $description=if($path -eq $setup){"$product 安装程序"}else{$product}
+ if($info.FileVersion -ne $version){throw "版本不一致 $path"}
+ if($info.ProductName -cne $product -or $info.FileDescription -cne $description -or
+    $info.OriginalFilename -cne (Split-Path -Leaf $path)){throw "程序名称或文件说明不一致 $path"}
+}
+Write-Output "PASS $product 安装包和便携版产品名称、说明、原始文件名和版本一致"
 $verifyPath=Join-Path $cache ('verify-'+[guid]::NewGuid().ToString('N'))
 New-Item -Path $verifyPath -ItemType Directory | Out-Null
 $process=Start-Process -FilePath $setup -ArgumentList ('/EXTRACT="'+$verifyPath+'"') -WindowStyle Hidden -PassThru

@@ -1,12 +1,35 @@
 const subjectKeys=Object.keys(Study.subjects);
 const recent=profile.data.log.slice(-24).map(r=>r[1]);
+function settingOption(name,key,value,apply,redraw){
+ const chosen=profile[key]===value;
+ return btn(name,()=>{
+  const available=profile.available;
+  profile[key]=value;apply();
+  // Rebuild only if the storage warning appears or disappears.
+  if(save()!==available)return redraw();
+  for(const button of sheet.querySelectorAll('[data-setting="'+key+'"]')){
+   const selected=button.dataset.value===String(value);
+   button.classList.toggle('chosen',selected);
+   button.setAttribute('aria-pressed',selected);
+  }
+ },chosen?'chosen':'',`data-setting="${key}" data-value="${value}" aria-pressed="${chosen}"`);
+}
+function subjectCount(key){
+ const n=profile.prefer&&Study.matching(key,profile.grade).length;
+ return (n?'家长 '+n:'内置 '+Study.sizeFor(key,profile.grade))+' 题';
+}
 function studySettings(redraw){
- const setting=(key,value)=>()=>{profile[key]=value;profile.difficulty=Math.ceil(profile.grade/2);save();redraw()};
+ function update(){
+  profile.difficulty=Math.ceil(profile.grade/2);
+  sheet.querySelector('[data-ages]').textContent=gradeName(profile.grade);
+  for(const label of sheet.querySelectorAll('[data-subject-count]'))label.textContent=subjectCount(label.dataset.subjectCount);
+ }
+ const option=(name,key,value)=>settingOption(name,key,value,update,redraw);
  return `<div class="sheet">
-  <div class="filters"><b>练习年级</b>${[1,2,3,4,5,6].map(n=>btn(gradeName(n),setting('grade',n),profile.grade===n?'chosen':'')).join('')}</div>
-  <div class="filters"><b>战斗出题</b>${Object.entries(subjectNames).map(([k,v])=>btn(v,setting('subject',k),k===profile.subject?'chosen':'')).join('')}</div>
-  <div class="filters"><b>题目来源</b>${btn('家长题优先',setting('prefer',true),profile.prefer?'chosen':'')}${btn('仅内置',setting('prefer',false),profile.prefer?'':'chosen')}</div>
-  <small>设置自动保存。家长题按单个年级匹配，没有匹配题时使用内置${grades[profile.difficulty]}题目。</small>
+  <div class="filters"><b>练习年级</b>${[1,2,3,4,5,6].map(n=>option(gradeName(n),'grade',n)).join('')}</div>
+  <div class="filters"><b>战斗出题</b>${Object.entries(subjectNames).map(([k,v])=>option(v,'subject',k)).join('')}</div>
+  <div class="filters"><b>题目来源</b>${option('家长题优先','prefer',true)}${option('仅内置','prefer',false)}</div>
+  <small>设置自动保存。家长题按单个年级匹配，没有匹配题时使用内置<span data-ages>${gradeName(profile.grade)}</span>题目。</small>
  </div>`;
 }
 function school(back=closePanel){
@@ -19,24 +42,43 @@ function school(back=closePanel){
    ${studySettings(redraw)}
    <h2>选一科，练 5 题</h2>
    <div class="subjects">${subjectKeys.map((key,i)=>btn(
-    `<span class="symbol">${['字','＋','Aa'][i]}</span><span><strong>${Study.subjects[key]}</strong><small>${profile.prefer&&Study.matching(key,profile.grade).length?'家长 '+Study.matching(key,profile.grade).length:'内置 '+Study.size(key,profile.difficulty)} 题</small></span>`,
+    `<span class="symbol">${['字','＋','Aa'][i]}</span><span><strong>${Study.subjects[key]}</strong><small data-subject-count="${key}">${subjectCount(key)}</small></span>`,
     ()=>quiz({source:'practice',subject:key,back:redraw,round:1,score:0}))).join('')}</div>
    ${foot(btn(`错题本 · ${count}`,()=>book(redraw),'secondary'),btn('家长题库',()=>bankPanel(redraw)),btn('家长报告',()=>reportPanel(redraw),'green'),btn('返回',back))}
    <p class="dim center">学习记录和通关进度只保存在本机当前应用内。</p>`,back,6);
 }
 function book(back,subject='all',mastered=false,page=0){
  const list=Study.mistakes(profile.data,true).filter(m=>m.mastered===mastered&&(subject==='all'||m.q.subject===subject));
- const pages=Math.max(1,Math.ceil(list.length/6));
+ const pageSize=6,pages=Math.max(1,Math.ceil(list.length/pageSize));
  page=Math.min(page,pages-1);
- const redraw=()=>book(back,subject,mastered,page);
- const practice=items=>quiz({source:'review',ids:items.map(m=>m.q.id),round:1,score:0,back:redraw});
+ const visible=list.slice(page*pageSize,(page+1)*pageSize);
+ const batch=visible.slice(0,5);
+ function practice(items){
+  const pageNode=sheet.firstElementChild,content=pageNode.querySelector('.content'),actions=handlers;
+  const origin=items===batch?content.querySelector('.primary'):
+   content.querySelectorAll('.entry button')[visible.indexOf(items[0])];
+  const {scrollTop,clientWidth,clientHeight}=content;
+  const {available,data}=profile,count=data.log.length;
+  function returnToBook(){
+   // Even one answer can reorder the page or move a question to another tab.
+   if(profile.data!==data||data.log.length!==count||profile.available!==available)
+    return book(back,subject,mastered,page);
+   sheet.dataset.panel=panel='book';handlers=actions;escapePanel=back;
+   sheet.replaceChildren(pageNode);
+   content.scrollTop=scrollTop;
+   origin.focus({preventScroll:true});
+   if(content.clientWidth!==clientWidth||content.clientHeight!==clientHeight)
+    origin.scrollIntoView({block:'nearest'});
+  }
+  quiz({source:'review',ids:items.map(m=>m.q.id),round:1,score:0,back:returnToBook});
+ }
  screen('book','错题本',()=>`
    <div class="filters">${['待复习','已掌握'].map((t,i)=>btn(t,()=>book(back,subject,!!i),mastered===!!i?'chosen':'')).join('')}
    <span class="tag">${list.length} 道</span></div>
    <div class="filters">${Object.entries({all:'全部',...Study.subjects}).map(([k,v])=>btn(v,()=>book(back,k,mastered),subject===k?'chosen':'')).join('')}</div>
-   ${list.length?`<div class="split"><small>在这里重做答对后，题目会移到「已掌握」。</small>${btn('复习 '+min(5,list.length)+' 题',()=>practice(list.slice(0,5)),'primary')}</div>`:
+   ${list.length?`<div class="split"><small>在这里重做答对后，题目会移到「已掌握」。</small>${btn('复习 '+batch.length+' 题',()=>practice(batch),'primary')}</div>`:
       hint(mastered?'在错题本里重做答对的题会收在这里。':'没有待复习的错题，继续保持！')}
-   ${list.slice(page*6,page*6+6).map(m=>`<div class="entry">
+   ${visible.map(m=>`<div class="entry">
     <div class="split"><span class="tag">${Study.subjects[m.q.subject]} · ${m.q.topic}</span><small>${m.q.grade?gradeName(m.q.grade):grades[m.q.difficulty]}　错 ${m.count} 次</small>${btn('重做',()=>practice([m]))}</div>
     <p><b>${escapeHTML(m.q.prompt)}</b></p>
     <details><summary>查看答案和解析</summary>

@@ -1,0 +1,661 @@
+{
+  "sha256": "6afe83ab797dd9b7d4227ec1e2816544b38897c75ac8b29427b230229bd82b04",
+  "archiveSha256": {
+    ".build/rc351/close/check/engine-chromium/renderer.json": "5f3af7139e3fe8ad5f865b97319957cbc1027b454e048ce2bc70446ced51e406",
+    ".build/rc351/close/check/engine-chromium/engine.json": "bddb6ae1ff9f6e55e912b5f71355bcaae93036613a858651c5d9fa8de0510bac",
+    ".build/rc351/perf/dense/chromium.json": "c2990b7416ae969ff79c6cdcc21131632da62f82091eff8689eeb80e773a0065",
+    ".build/rc351/close/check/engine-webkit/renderer.json": "c0d79b2f37bb9b41c9c7ebc49b1b170a908f007fa55c00b8158a039e6b5ac7b3",
+    ".build/rc351/close/check/engine-webkit/engine.json": "29986a604740b2d39be4b604f30f56d428ad750a0a20c0ae94827bdcd61998e2",
+    ".build/rc351/perf/isolated/webkit.json": "41a940de8123e67c39fee8b3f6d5c9adb8eb04d3ec7c11d271734c4d88473f83",
+    ".build/rc340/engines/final/results.json": "8e052c53aef5e928f821f110cf406c2cf1993f06b98639359cfdc63352e790cf"
+  },
+  "renderer": {
+    "chromium": {
+      "frames": {
+        "home": 8,
+        "garden": 71,
+        "arena": 171
+      },
+      "lawnPixels": [
+        {
+          "width": 1688,
+          "height": 780,
+          "samples": 1832,
+          "identical": 1832
+        },
+        {
+          "width": 780,
+          "height": 1688,
+          "samples": 1832,
+          "identical": 1832
+        }
+      ],
+      "effects": {
+        "garden": {
+          "particles": 2,
+          "animation": 2,
+          "frames": [
+            0,
+            4
+          ],
+          "peakParticles": 12,
+          "changed": {
+            "particles": 74,
+            "animation": 17175
+          }
+        },
+        "arena": {
+          "particles": 171,
+          "animation": 21,
+          "frames": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            1
+          ],
+          "peakParticles": 36,
+          "changed": {
+            "particles": 583,
+            "animation": 23493
+          }
+        }
+      },
+      "faults": [
+        {
+          "mode": "immediate",
+          "initialized": false,
+          "warnings": [
+            "warning"
+          ],
+          "frames": {},
+          "labels": 8
+        },
+        {
+          "mode": "late",
+          "initialized": true,
+          "warnings": [
+            "warning"
+          ],
+          "frames": {},
+          "labels": 8
+        }
+      ]
+    },
+    "webkit": {
+      "frames": {
+        "home": 7,
+        "garden": 44,
+        "arena": 47
+      },
+      "lawnPixels": [
+        {
+          "width": 1688,
+          "height": 780,
+          "samples": 1832,
+          "identical": 1832
+        },
+        {
+          "width": 780,
+          "height": 1688,
+          "samples": 1832,
+          "identical": 1832
+        }
+      ],
+      "effects": {
+        "garden": {
+          "particles": 2,
+          "animation": 2,
+          "frames": [
+            0,
+            4
+          ],
+          "peakParticles": 12,
+          "changed": {
+            "particles": 81,
+            "animation": 17265
+          }
+        },
+        "arena": {
+          "particles": 47,
+          "animation": 8,
+          "frames": [
+            4,
+            10,
+            0,
+            3,
+            6,
+            7
+          ],
+          "peakParticles": 36,
+          "changed": {
+            "particles": 595,
+            "animation": 23489
+          }
+        }
+      },
+      "faults": [
+        {
+          "mode": "immediate",
+          "initialized": false,
+          "warnings": [
+            "warning"
+          ],
+          "frames": {},
+          "labels": 12
+        },
+        {
+          "mode": "late",
+          "initialized": true,
+          "warnings": [
+            "warning"
+          ],
+          "frames": {},
+          "labels": 12
+        }
+      ]
+    }
+  },
+  "perf": {
+    "chromium": [
+      {
+        "version": "3.4.0",
+        "draws": 240,
+        "intervals": 236,
+        "peakShots": 30,
+        "peakFX": 103,
+        "logicMs": {
+          "median": 0.5,
+          "p95": 1.8,
+          "max": 6.5
+        },
+        "drawMs": {
+          "median": 5.8,
+          "p95": 9.1,
+          "max": 19
+        },
+        "tickAndDrawMs": {
+          "median": 6.3,
+          "p95": 10.5,
+          "max": 21.9
+        },
+        "intervalMs": {
+          "median": 16.6,
+          "p95": 21.4,
+          "max": 314.2
+        },
+        "over50": 1,
+        "callbackHz": 55.25
+      },
+      {
+        "version": "3.5.1",
+        "draws": 240,
+        "intervals": 236,
+        "peakShots": 30,
+        "peakFX": 136,
+        "logicMs": {
+          "median": 0.8,
+          "p95": 2.9,
+          "max": 5.7
+        },
+        "drawMs": {
+          "median": 7,
+          "p95": 10,
+          "max": 21.3
+        },
+        "tickAndDrawMs": {
+          "median": 8,
+          "p95": 12.1,
+          "max": 25
+        },
+        "intervalMs": {
+          "median": 16.7,
+          "p95": 18.6,
+          "max": 102
+        },
+        "over50": 1,
+        "callbackHz": 57.38
+      }
+    ],
+    "webkit": [
+      {
+        "version": "3.4.0",
+        "draws": 240,
+        "intervals": 236,
+        "peakShots": 30,
+        "peakFX": 103,
+        "logicMs": {
+          "median": 0,
+          "p95": 1,
+          "max": 6
+        },
+        "drawMs": {
+          "median": 6,
+          "p95": 8,
+          "max": 76
+        },
+        "tickAndDrawMs": {
+          "median": 6,
+          "p95": 9,
+          "max": 79
+        },
+        "intervalMs": {
+          "median": 68,
+          "p95": 95,
+          "max": 135
+        },
+        "over50": 235,
+        "callbackHz": 14.18
+      },
+      {
+        "version": "3.5.1",
+        "draws": 240,
+        "intervals": 236,
+        "peakShots": 30,
+        "peakFX": 136,
+        "logicMs": {
+          "median": 1,
+          "p95": 3,
+          "max": 8
+        },
+        "drawMs": {
+          "median": 10,
+          "p95": 94,
+          "max": 113
+        },
+        "tickAndDrawMs": {
+          "median": 12,
+          "p95": 95,
+          "max": 114
+        },
+        "intervalMs": {
+          "median": 80,
+          "p95": 113,
+          "max": 136
+        },
+        "over50": 236,
+        "callbackHz": 12.26
+      }
+    ]
+  },
+  "trial": {
+    "base": "3.3.0",
+    "rounds": 3,
+    "frames": 72,
+    "pixi": "8.24.0",
+    "phaser": "4.3.0",
+    "summary": {
+      "chromium-canvas": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 37.5,
+          "p95": 41,
+          "p99": 41,
+          "max": 41
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 2.3,
+          "p95": 3.8,
+          "p99": 4.3,
+          "max": 4.6
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0.3,
+          "p95": 0.5,
+          "p99": 0.6,
+          "max": 0.7
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 16.6,
+          "p95": 17.2,
+          "p99": 17.4,
+          "max": 19.3
+        }
+      },
+      "chromium-kontra": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 43.7,
+          "p95": 48.6,
+          "p99": 48.6,
+          "max": 48.6
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 2.6,
+          "p95": 4.2,
+          "p99": 4.8,
+          "max": 4.9
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0.5,
+          "p95": 0.9,
+          "p99": 1,
+          "max": 1.1
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 16.6,
+          "p95": 17.2,
+          "p99": 19.2,
+          "max": 20
+        }
+      },
+      "chromium-pixi-2d": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 62,
+          "p95": 70.2,
+          "p99": 70.2,
+          "max": 70.2
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 2.2,
+          "p95": 4.1,
+          "p99": 4.4,
+          "max": 4.9
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0.5,
+          "p95": 0.9,
+          "p99": 1,
+          "max": 1.2
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 16.6,
+          "p95": 17.2,
+          "p99": 17.3,
+          "max": 18.8
+        }
+      },
+      "chromium-phaser-2d": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 62.8,
+          "p95": 63.3,
+          "p99": 63.3,
+          "max": 63.3
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 2.9,
+          "p95": 4.3,
+          "p99": 4.8,
+          "max": 5.5
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0.6,
+          "p95": 1,
+          "p99": 1.1,
+          "max": 1.1
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 16.6,
+          "p95": 17.2,
+          "p99": 17.3,
+          "max": 21.3
+        }
+      },
+      "chromium-pixi-gl": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 74.6,
+          "p95": 84.4,
+          "p99": 84.4,
+          "max": 84.4
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 2.2,
+          "p95": 3.8,
+          "p99": 4.5,
+          "max": 4.6
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0.2,
+          "p95": 0.4,
+          "p99": 0.4,
+          "max": 0.4
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 16.6,
+          "p95": 17.2,
+          "p99": 17.3,
+          "max": 17.4
+        }
+      },
+      "chromium-phaser-gl": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 86.5,
+          "p95": 90,
+          "p99": 90,
+          "max": 90
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 2.4,
+          "p95": 3.8,
+          "p99": 3.9,
+          "max": 4.3
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0.2,
+          "p95": 0.4,
+          "p99": 0.5,
+          "max": 0.6
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 16.6,
+          "p95": 17.2,
+          "p99": 17.3,
+          "max": 17.3
+        }
+      },
+      "webkit-canvas": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 248,
+          "p95": 268,
+          "p99": 268,
+          "max": 268
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 4,
+          "p95": 5,
+          "p99": 6,
+          "max": 7
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 77,
+          "p95": 90,
+          "p99": 102,
+          "max": 114
+        }
+      },
+      "webkit-kontra": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 230,
+          "p95": 308,
+          "p99": 308,
+          "max": 308
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 4,
+          "p95": 5,
+          "p99": 6,
+          "max": 7
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 81,
+          "p95": 93,
+          "p99": 104,
+          "max": 112
+        }
+      },
+      "webkit-pixi-2d": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 251,
+          "p95": 304,
+          "p99": 304,
+          "max": 304
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 4,
+          "p95": 5,
+          "p99": 6,
+          "max": 7
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 2
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 63,
+          "p95": 87,
+          "p99": 97,
+          "max": 104
+        }
+      },
+      "webkit-phaser-2d": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 203,
+          "p95": 245,
+          "p99": 245,
+          "max": 245
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 4,
+          "p95": 5,
+          "p99": 5,
+          "max": 6
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 65,
+          "p95": 80,
+          "p99": 84,
+          "max": 86
+        }
+      },
+      "webkit-pixi-gl": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 266,
+          "p95": 372,
+          "p99": 372,
+          "max": 372
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 4,
+          "p95": 5,
+          "p99": 6,
+          "max": 9
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 85,
+          "p95": 104,
+          "p99": 115,
+          "max": 134
+        }
+      },
+      "webkit-phaser-gl": {
+        "initFirstMs": {
+          "n": 3,
+          "p50": 266,
+          "p95": 364,
+          "p99": 364,
+          "max": 364
+        },
+        "frameMs": {
+          "n": 216,
+          "p50": 4,
+          "p95": 6,
+          "p99": 7,
+          "max": 8
+        },
+        "layerMs": {
+          "n": 216,
+          "p50": 0,
+          "p95": 1,
+          "p99": 1,
+          "max": 2
+        },
+        "callbackMs": {
+          "n": 213,
+          "p50": 89,
+          "p95": 112,
+          "p99": 118,
+          "max": 124
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+.gs-entry{
+ display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;
+ width:100%;min-height:52px;gap:1px 8px;padding:8px 14px;margin-bottom:12px;line-height:1.35
+}
+.gs-entry small{color:inherit;font-size:clamp(12px,3.3vw,14px)}
+.gs-entry span{grid-column:2;grid-row:1/3;font-size:28px;line-height:1}
+/* The dialog's content box measures the usable space after any camera cutout.
+   Tabs only appear when five touch rows will not fit in that space. */
+dialog#sheet[data-panel=game-settings]{
+ inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+ width:min(920px,calc(100vw - var(--safe-left) - var(--safe-right) - 8px));
+ height:min(616px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 10px));
+ max-height:none;max-width:none;border-width:3px;border-radius:22px;
+ container:gs / size;animation:none
+}
+#sheet[data-panel=game-settings] .inside{
+ height:calc(100% - 6px);max-height:none;border-radius:16px;margin:3px;
+ --gs-gap:clamp(5px,1.6cqmin,12px);--gs-space:clamp(5px,2cqmin,14px);
+ --gs-copy:clamp(13px,3.8cqmin,17px);--gs-detail:clamp(12px,3.35cqmin,15px)
+}
+#sheet[data-panel=game-settings] header{
+ gap:var(--gs-gap);padding:clamp(2px,1cqh,8px) var(--gs-space);
+ background:linear-gradient(105deg,#ffdc83,#fff2b4 52%,#ffdb82)
+}
+#sheet[data-panel=game-settings] header canvas{
+ width:clamp(42px,10cqh,60px);height:auto;aspect-ratio:1
+}
+#sheet[data-panel=game-settings] h1{font-size:clamp(18px,5cqmin,26px);white-space:nowrap}
+#sheet[data-panel=game-settings] .content{
+ padding:var(--gs-space);overflow:auto;outline:none;flex:1;min-height:0;touch-action:manipulation
+}
+#sheet[data-panel=game-settings] button{
+ min-height:44px;min-width:44px;line-height:1.2;transform:none;padding:0;
+ transition:filter .12s;box-shadow:inset 0 2px #fffef0aa,0 2px #93502159;
+ font-size:var(--gs-copy);white-space:nowrap
+}
+#sheet[data-panel=game-settings] button:focus-visible{outline-offset:-4px;outline-color:#0863a5}
+#sheet[data-panel=game-settings] button:active{filter:brightness(.95)}
+#sheet[data-panel=game-settings] button.close{font-size:25px;padding-bottom:3px}
+#sheet[data-panel=game-settings] :is(.gs-reset,.gs-tab){
+ font-size:var(--gs-detail);padding:0 .6em;border-radius:12px
+}
+.gs-tab{display:none}
+.gs-save{color:#2b6627;font-size:var(--gs-detail);font-weight:800;line-height:1.2}
+.gs-alert{color:#9f2d0d}
+.gs-board{
+ display:grid;grid-template-columns:1fr 1fr;gap:var(--gs-space);height:100%;
+ line-height:1.25;font-size:var(--gs-copy)
+}
+.gs-play,.gs-quiz{display:grid;gap:var(--gs-gap);min-width:0}
+.gs-play{grid-template-rows:1fr 1fr auto}
+.gs-quiz{grid-template-rows:repeat(3,1fr)}
+.gs-row{
+ display:grid;grid-template-rows:auto 1fr;gap:var(--gs-gap);border:1px solid #dfbf78;
+ border-radius:16px;padding:var(--gs-space);min-height:0;
+ background:linear-gradient(125deg,#fffff5,#fff8dd);box-shadow:0 2px #c5903726
+}
+.gs-label{display:flex;align-items:center;gap:.38em;white-space:nowrap}
+.gs-label svg{
+ width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.2;
+ stroke-linecap:round;stroke-linejoin:round;color:#347136
+}
+.gs-label span{font-size:var(--gs-detail);margin-left:auto;color:#744320}
+.gs-options{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--gs-gap)}
+#sheet[data-panel=game-settings] .gs-choice{
+ border-radius:clamp(10px,2.5cqmin,15px);border-color:#d19a4c;
+ background:linear-gradient(#fffdf7,#ffedb7);font-variant-numeric:tabular-nums
+}
+#sheet[data-panel=game-settings] button[aria-pressed=true]{
+ background:linear-gradient(#c4f57d,#83ce4b 76%,#74bf38);border-color:#3b7626;
+ color:#193c12;box-shadow:inset 0 2px #eaffb2,0 2px #467327
+}
+#sheet[data-panel=game-settings] .gs-choice[aria-pressed=true]::after{
+ content:"";position:absolute;right:5px;top:4px;width:7px;height:3px;
+ border:solid #315c1d;border-width:0 0 2px 2px;transform:rotate(-45deg)
+}
+.gs-scope{font-size:var(--gs-detail);color:#734019;text-align:center;align-self:center}
+.gs-scope b{display:block;color:#2b6627}
+@container gs (width < 750px){
+ #sheet[data-panel=game-settings] header canvas,.gs-label svg{display:none}
+ .gs-play .gs-label{display:grid;gap:2px}
+ .gs-play .gs-label span{margin:0}
+ .gs-scope{font-size:12px}
+}
+@container gs (530px <= width < 640px){
+ #sheet[data-panel=game-settings] .inside{--gs-space:5px;--gs-gap:5px;--gs-copy:14px;--gs-detail:12px}
+}
+@container gs (width < 530px){
+ #sheet[data-panel=game-settings] .inside{
+  --gs-space:clamp(4px,calc(4cqh - 15px),11px);--gs-gap:clamp(4px,calc(3cqh - 10px),8px)
+ }
+ .gs-board{grid-template-columns:100%;grid-template-rows:repeat(5,1fr) auto;gap:var(--gs-gap)}
+ .gs-play,.gs-quiz{display:contents}
+ .gs-scope{grid-row:6}
+ .gs-play .gs-label{display:flex}
+ .gs-play .gs-label span{margin-left:auto}
+ #sheet[data-panel=game-settings] .gs-reset{padding-inline:5px;flex:none}
+}
+@container gs (height < 500px) or (width < 300px){
+ #sheet[data-panel=game-settings] .inside{--gs-space:4px;--gs-gap:4px}
+ #sheet[data-panel=game-settings] header{padding-block:2px}
+ .gs-row{border:0;border-radius:10px;padding:3px 4px 5px;gap:3px}
+ .gs-label svg{display:none}
+ .gs-scope{font-size:12px}
+}
+@container gs (width < 530px) and (460px <= height < 534px){
+ .gs-row{padding-block:2px;gap:2px}
+}
+@container gs (height < 330px){
+ .gs-row{padding-block:0 2px;gap:2px;box-shadow:none}
+ .gs-label{line-height:1.15}
+}
+@container gs ((width < 530px) and (height < 460px)) or (height < 276px){
+ #sheet[data-panel=game-settings] header{justify-content:space-between;gap:4px}
+ #sheet[data-panel=game-settings] header canvas{display:none}
+ #sheet[data-panel=game-settings] h1{position:absolute;clip-path:inset(50%)}
+ .gs-tab{display:block}
+ .gs-board{display:block}
+ .gs-play,.gs-quiz{display:grid;height:100%}
+ .gs-board[data-current=play] .gs-quiz,.gs-board[data-current=quiz] .gs-play{display:none}
+ .gs-scope{grid-row:auto}
+}
+/* A 360px safe viewport leaves a 346px container. Put each question
+   count beside its label so the last five 44px buttons stay on screen. */
+@container gs (height < 276px) and (width >= 346px){
+ .gs-quiz .gs-row{display:flex;align-items:center}
+ .gs-quiz .gs-label{display:block;flex:1;line-height:1.4}
+ .gs-quiz .gs-label span{display:block;white-space:normal}
+ .gs-quiz .gs-options{width:max(236px,64%)}
+ .gs-play .gs-label{display:flex}
+ .gs-play .gs-label span{margin-left:auto}
+}
+@container gs (height < 235px){
+ #sheet[data-panel=game-settings] .inside{margin:0;height:100%;border:0}
+ #sheet[data-panel=game-settings] header{padding-block:0}
+ .gs-play{min-height:152px}
+ .gs-scope b{display:none}
+ .gs-quiz{min-height:148px}
+ .gs-quiz .gs-label{line-height:1.3}
+}
+@container gs (height < 276px) and (width < 346px){
+ .gs-quiz{min-height:194px}
+}
+@container gs (width < 335px){
+ #sheet[data-panel=game-settings] :is(.gs-tab,.gs-reset){padding-inline:3px}
+ .gs-reset span{display:none}
+}
+@container gs (width < 300px){
+ .gs-tab span{display:none}
+}
+/* Keep all five choices reachable in an unusually narrow split view. */
+@container gs (width < 266px){
+ .gs-board,.gs-play,.gs-quiz{height:auto;grid-template-rows:auto}
+ .gs-row{padding:4px 2px}
+ .gs-label{flex-wrap:wrap;white-space:normal}
+ .gs-options{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+ .gs-save{overflow-wrap:anywhere}
+}

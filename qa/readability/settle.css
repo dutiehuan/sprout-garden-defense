@@ -1,0 +1,8 @@
+/* Extra space on the 320x601 / 52px stress case. Keep 2px between
+   each pair of buttons, reduce only the lower stats and outer margin. */
+@media (min-height:601px) and (max-height:680px) and (max-aspect-ratio:6/5){
+ [data-players="4"] .people-answer-zones{padding-bottom:calc(var(--safe-bottom) + 2px)}
+ @container answer-grid (max-height:299px){
+  [data-players="4"] .people-player-zone:nth-child(n+3) .pd-info{font-size:11px}
+ }
+}

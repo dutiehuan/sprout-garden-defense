@@ -15,6 +15,7 @@ const Profile=(()=>{
   let raw,available=true;
   try{raw=JSON.parse(storage().getItem(key))}catch{available=false}
   const valid=(v,low,high,fallback)=>Number.isInteger(v)&&v>=low&&v<=high?v:fallback;
+  const volume=(v,fallback)=>Number.isFinite(v)&&v>=0&&v<=1?v:fallback;
   const count=Campaign.levels.length;
   const best=Array.from({length:count},(_,i)=>valid(raw?.best?.[i],0,3,0));
   let open=1;
@@ -24,6 +25,9 @@ const Profile=(()=>{
   const cards=seeds.filter(s=>!s.starter&&(best[seedStage[s.id]-1]||
     s.id<previousLimit&&Array.isArray(raw?.cards)&&raw.cards.includes(s.id))).map(s=>s.id);
   const discovered=id=>!!best[foeStage[id]-1];
+  // A saved choice is a preference, never an independent unlock.
+  const canDefendBoss=id=>Number.isInteger(id)&&!!foeStats[id]?.rank&&discovered(id);
+  const arenaBoss=raw?.arenaBoss;
   const slot=raw?.slot||null;
   if(slot&&Array.isArray(slot.cd)&&slot.cd.length===50)slot.cd.push(...Array(seeds.length-50).fill(0));
   const owned=id=>Number.isInteger(id)&&(seeds[id]?.starter||cards.includes(id));
@@ -39,11 +43,16 @@ const Profile=(()=>{
    edition:4,...family,grade,prefer:raw?.prefer!==false,
    best,open,slot,started:raw?.started===true||open>1||!!best[0]||!!raw?.deck&&!Object.hasOwn(raw,'started'),
    speed:raw?.speed===2?2:1,last:valid(raw?.last,1,open,open),
+   musicMuted:raw?.musicMuted===true, sfxMuted:raw?.sfxMuted===true,
+   musicVolume:volume(raw?.musicVolume,.2),sfxVolume:volume(raw?.sfxVolume,.48),
    cards,deck:cleanDeck(raw?.deck),
+   arenaBoss:canDefendBoss(arenaBoss)?arenaBoss:null,
    difficulty:Math.ceil(grade/2),
    subject:Object.hasOwn(Study.subjects,raw?.subject)?raw.subject:'mix',
    data:Study.restore(raw?.data),muted:raw?.muted===true,available
   };
+  const rules=typeof GameSettingsRules==='undefined'?null:GameSettingsRules;
+  if(rules)profile.nextGate=rules.gateFor(open,best,raw?.nextGate);
   function save(){
    try{
     storage().setItem(key,JSON.stringify({...profile,data:{log:profile.data.log}}));
@@ -58,7 +67,10 @@ const Profile=(()=>{
    return 'locked';
   }
   function reward(kind,id){
-   if(kind==='level'&&access(id)==='quiz')profile.open=id;
+   if(kind==='level'&&access(id)==='quiz'){
+    if(rules&&rules.gateLeft(profile,id)!==0)return false;
+    profile.open=id;profile.nextGate=null;
+   }
    else return false;
    save();return true;
   }
@@ -72,11 +84,11 @@ const Profile=(()=>{
    battle.entries=battle.firstClear?foeStage.flatMap((stage,t)=>stage===i+1?[t]:[]):[];
    best[i]=Math.max(battle.stars,best[i]);
    cards.push(...battle.prizes);
+   rules?.onVictory(profile,battle);
    save();
   }
-  return {profile,save,access,reward,settleVictory,owned,discovered,cleanDeck};
+  return {profile,save,access,reward,settleVictory,owned,discovered,canDefendBoss,cleanDeck};
  }
  return {load,key,rewards,seedStage,foeStage};
 })();
-const {profile,save,access,reward,settleVictory,owned:hasPlant,discovered,cleanDeck}=Profile.load(()=>window.localStorage);
-muted=profile.muted;
+const {profile,save,access,reward,settleVictory,owned:hasPlant,discovered,canDefendBoss,cleanDeck}=Profile.load(()=>window.localStorage);

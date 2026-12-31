@@ -1,0 +1,496 @@
+{
+  "kind": "webkit",
+  "sha256": "2586e7b39500e8d704fd0dc3fa3c555c39b6f4b7c5d8dec3c712b8defa364f83",
+  "cases": [
+    {
+      "name": "2p-to-landscape",
+      "count": 2,
+      "stage": {
+        "left": 410,
+        "right": 413,
+        "stone": 1029,
+        "centerAlpha": 255,
+        "front": true,
+        "bossHeight": 87.97340393066406,
+        "above": true,
+        "name": "星渊王",
+        "hp": "2400 / 2400",
+        "meter": 165.65625,
+        "rows": 1
+      },
+      "volley": {
+        "labels": [
+          {
+            "s": "−92",
+            "x": 357.3433734939759,
+            "y": 101.84107559715576,
+            "inside": true
+          },
+          {
+            "s": "−92",
+            "x": 494.6566265060241,
+            "y": 101.84107559715576,
+            "inside": true
+          }
+        ],
+        "bolts": [
+          {
+            "x": 386.2998767854614,
+            "y": 117.8485623995463,
+            "alpha": 255
+          },
+          {
+            "x": 507.1843331229181,
+            "y": 108.58121559548157,
+            "alpha": 255
+          }
+        ],
+        "overAnswers": false
+      },
+      "capture": "a7abe5250d63f46f10a1521a5f3e830bde78c6a0e797676fe97eae5237e615d5",
+      "hp": [
+        2216,
+        1916
+      ],
+      "cooldown": [
+        [
+          "disabled:6s",
+          "disabled:6s"
+        ],
+        [
+          "disabled:1s",
+          "disabled:1s"
+        ],
+        [
+          "技能",
+          "技能"
+        ]
+      ],
+      "heal": 18,
+      "allTapped": true
+    },
+    {
+      "name": "2p-to-portrait",
+      "count": 2,
+      "stage": {
+        "left": 859,
+        "right": 887,
+        "stone": 2283,
+        "centerAlpha": 255,
+        "front": true,
+        "bossHeight": 114.67509460449219,
+        "above": true,
+        "name": "星渊王",
+        "hp": "2400 / 2400",
+        "meter": 163.84375,
+        "rows": 1
+      },
+      "volley": {
+        "labels": [
+          {
+            "s": "−92",
+            "x": 127.8433734939759,
+            "y": 250.68732559715576,
+            "inside": true
+          },
+          {
+            "s": "−92",
+            "x": 265.1566265060241,
+            "y": 250.68732559715576,
+            "inside": true
+          }
+        ],
+        "bolts": [
+          {
+            "x": 171.02028935724636,
+            "y": 280.10433477825586,
+            "alpha": 255
+          },
+          {
+            "x": 245.66166746377144,
+            "y": 263.5828814836748,
+            "alpha": 255
+          }
+        ],
+        "overAnswers": false
+      },
+      "capture": "96fd363cf6a0c7ad006934e823d045af4b9a1a8bda230ea31c7f432483ee5e5e",
+      "hp": [
+        2216,
+        1916
+      ],
+      "cooldown": [
+        [
+          "disabled:6s",
+          "disabled:6s"
+        ],
+        [
+          "disabled:1s",
+          "disabled:1s"
+        ],
+        [
+          "技能",
+          "技能"
+        ]
+      ],
+      "heal": 18,
+      "allTapped": true
+    },
+    {
+      "name": "3p-to-landscape",
+      "count": 3,
+      "stage": {
+        "left": 423,
+        "right": 423,
+        "stone": 945,
+        "centerAlpha": 255,
+        "front": true,
+        "bossHeight": 75.39674377441406,
+        "above": true,
+        "name": "星渊王",
+        "hp": "3600 / 3600",
+        "meter": 165.65625,
+        "rows": 1
+      },
+      "volley": {
+        "labels": [
+          {
+            "s": "P1 −92",
+            "x": 288.6789344879518,
+            "y": 98.81703945257745,
+            "inside": true
+          },
+          {
+            "s": "P2 −92",
+            "x": 425.9921875,
+            "y": 98.81703945257745,
+            "inside": true
+          },
+          {
+            "s": "P3 −92",
+            "x": 563.3054405120482,
+            "y": 98.81703945257745,
+            "inside": true
+          }
+        ],
+        "bolts": [
+          {
+            "x": 366.3584363091498,
+            "y": 98.67603425097502,
+            "alpha": 255
+          },
+          {
+            "x": 443.73859850565594,
+            "y": 106.81873891088696,
+            "alpha": 255
+          },
+          {
+            "x": 521.118760702162,
+            "y": 106.81873891088696,
+            "alpha": 255
+          }
+        ],
+        "overAnswers": false
+      },
+      "capture": "4a09da9ab0fc4cf8bd2240e610eb75893329c4a39d09ba91a66f09dbd59e42eb",
+      "hp": [
+        3324,
+        2874
+      ],
+      "cooldown": [
+        [
+          "disabled:6s",
+          "disabled:6s",
+          "disabled:6s"
+        ],
+        [
+          "disabled:1s",
+          "disabled:1s",
+          "disabled:1s"
+        ],
+        [
+          "技能",
+          "技能",
+          "技能"
+        ]
+      ],
+      "heal": 30,
+      "allTapped": true
+    },
+    {
+      "name": "3p-to-portrait",
+      "count": 3,
+      "stage": {
+        "left": 651,
+        "right": 667,
+        "stone": 1821,
+        "centerAlpha": 255,
+        "front": true,
+        "bossHeight": 90.9753646850586,
+        "above": true,
+        "name": "星渊王",
+        "hp": "3600 / 3600",
+        "meter": 163.84375,
+        "rows": 3
+      },
+      "volley": {
+        "labels": [
+          {
+            "s": "P1 −92",
+            "x": 68.16666666666666,
+            "y": 204.53084216342083,
+            "inside": true
+          },
+          {
+            "s": "P2 −92",
+            "x": 196.5,
+            "y": 204.53084216342083,
+            "inside": true
+          },
+          {
+            "s": "P3 −92",
+            "x": 324.83333333333337,
+            "y": 204.53084216342083,
+            "inside": true
+          }
+        ],
+        "bolts": [
+          {
+            "x": 163.64367261437053,
+            "y": 178.7559901357249,
+            "alpha": 255
+          },
+          {
+            "x": 207.96929873360529,
+            "y": 196.83345015843707,
+            "alpha": 255
+          },
+          {
+            "x": 252.29492485284004,
+            "y": 196.83345015843707,
+            "alpha": 255
+          }
+        ],
+        "overAnswers": false
+      },
+      "capture": "1c7b6a33af067c0b117249dc53864ff822b6d92939f2d87d21f66bc4af21530b",
+      "hp": [
+        3324,
+        2874
+      ],
+      "cooldown": [
+        [
+          "disabled:6s",
+          "disabled:6s",
+          "disabled:6s"
+        ],
+        [
+          "disabled:1s",
+          "disabled:1s",
+          "disabled:1s"
+        ],
+        [
+          "技能",
+          "技能",
+          "技能"
+        ]
+      ],
+      "heal": 30,
+      "allTapped": true
+    },
+    {
+      "name": "4p-to-landscape",
+      "count": 4,
+      "stage": {
+        "left": 423,
+        "right": 423,
+        "stone": 945,
+        "centerAlpha": 255,
+        "front": true,
+        "bossHeight": 75.39674377441406,
+        "above": true,
+        "name": "星渊王",
+        "hp": "4800 / 4800",
+        "meter": 165.65625,
+        "rows": 1
+      },
+      "volley": {
+        "labels": [
+          {
+            "s": "P1 −92",
+            "x": 220.03012048192772,
+            "y": 92.47545059715577,
+            "inside": true
+          },
+          {
+            "s": "P2 −92",
+            "x": 357.3433734939759,
+            "y": 92.47545059715577,
+            "inside": true
+          },
+          {
+            "s": "P3 −92",
+            "x": 494.6566265060241,
+            "y": 92.47545059715577,
+            "inside": true
+          },
+          {
+            "s": "P4 −92",
+            "x": 631.9698795180723,
+            "y": 92.47545059715577,
+            "inside": true
+          }
+        ],
+        "bolts": [
+          {
+            "x": 359.9592392605387,
+            "y": 98.67603425097502,
+            "alpha": 255
+          },
+          {
+            "x": 415.8096135952465,
+            "y": 106.81873891088696,
+            "alpha": 255
+          },
+          {
+            "x": 471.66378567300984,
+            "y": 106.81873891088696,
+            "alpha": 255
+          },
+          {
+            "x": 527.5141600077176,
+            "y": 106.81873891088696,
+            "alpha": 255
+          }
+        ],
+        "overAnswers": false
+      },
+      "capture": "0fc9f93139296e4bc6dab829cbb06d9ff6fd701ea0ac8f8456428d5196ec600d",
+      "hp": [
+        4432,
+        3832
+      ],
+      "cooldown": [
+        [
+          "disabled:6s",
+          "disabled:6s",
+          "disabled:6s",
+          "disabled:6s"
+        ],
+        [
+          "disabled:1s",
+          "disabled:1s",
+          "disabled:1s",
+          "disabled:1s"
+        ],
+        [
+          "技能",
+          "技能",
+          "技能",
+          "技能"
+        ]
+      ],
+      "heal": 30,
+      "allTapped": true
+    },
+    {
+      "name": "4p-to-portrait",
+      "count": 4,
+      "stage": {
+        "left": 587,
+        "right": 600,
+        "stone": 1731,
+        "centerAlpha": 255,
+        "front": true,
+        "bossHeight": 83.10704803466797,
+        "above": true,
+        "name": "星渊王",
+        "hp": "4800 / 4800",
+        "meter": 163.84375,
+        "rows": 2
+      },
+      "volley": {
+        "labels": [
+          {
+            "s": "P1 −92",
+            "x": 52.125,
+            "y": 157.22670059715577,
+            "inside": true
+          },
+          {
+            "s": "P2 −92",
+            "x": 148.375,
+            "y": 157.22670059715577,
+            "inside": true
+          },
+          {
+            "s": "P3 −92",
+            "x": 244.625,
+            "y": 157.22670059715577,
+            "inside": true
+          },
+          {
+            "s": "P4 −92",
+            "x": 340.875,
+            "y": 157.22670059715577,
+            "inside": true
+          }
+        ],
+        "bolts": [
+          {
+            "x": 163.6205846360075,
+            "y": 172.55150532759265,
+            "alpha": 255
+          },
+          {
+            "x": 193.11909956040472,
+            "y": 189.89476415846082,
+            "alpha": 255
+          },
+          {
+            "x": 222.61761448480198,
+            "y": 189.89476415846082,
+            "alpha": 255
+          },
+          {
+            "x": 252.11612940919923,
+            "y": 189.89476415846082,
+            "alpha": 255
+          }
+        ],
+        "overAnswers": false
+      },
+      "capture": "15029fb9b8b632a050d0b94892bffe904df371d1d761b89872ecb937ea18f4a3",
+      "hp": [
+        4432,
+        3832
+      ],
+      "cooldown": [
+        [
+          "disabled:6s",
+          "disabled:6s",
+          "disabled:6s",
+          "disabled:6s"
+        ],
+        [
+          "disabled:1s",
+          "disabled:1s",
+          "disabled:1s",
+          "disabled:1s"
+        ],
+        [
+          "技能",
+          "技能",
+          "技能",
+          "技能"
+        ]
+      ],
+      "heal": 30,
+      "allTapped": true
+    }
+  ],
+  "errors": [],
+  "browser": "27.2",
+  "input": "sequential, same battle time",
+  "passed": true
+}

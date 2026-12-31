@@ -1,0 +1,62 @@
+/* Candidate stylesheet for the four-seat arena. Keep the HUD in normal flow.
+   An absolute grid child uses its assigned track as its containing block,
+   even in the layout before ResizeObserver has updated --hud-height. */
+[data-players="4"] .people-boss-zone{
+ display:grid;grid-template: auto minmax(0,1fr) / minmax(0,1fr);
+ --warning-space:calc(var(--safe-x) + var(--edge) + 5.1 * clamp(12px,3vmin,22px) + 6px);
+}
+[data-players="4"] .pd-hud{grid-area:1 / 1}
+[data-players="4"] .pd-warning{grid-area:2 / 1;place-self:start}
+[data-players="4"] .people-boss-stage{
+ grid-area:2 / 1;bottom:2px;
+ height:min(calc((100% - 2px) * .92), 68vw, max(30vw, 100vw - 2 * var(--warning-space)));
+}
+@media(prefers-reduced-motion:no-preference){
+ /* The avatar is 2/3 of the stage width and scales to 1.08 during a cast.
+    Reserve its half-width on the left without snapping at spell start. */
+ [data-players="4"] .pa-patrol{
+  --stride:clamp(0px,50vw - var(--warning-space) - 37%,min(15vw,90%));
+ }
+}
+
+/* Six answer rows leave too little height for both the boss and questions.
+   On short screens share the width, reserving a row for each of three answers. */
+@media (min-height:360px) and (max-height:600px) and (max-aspect-ratio:6/5),
+       (min-height:360px) and (max-height:600px) and (max-width:440px){
+ .people-defense-screen[data-players="4"]{
+  --gap:2px;--edge:4px;
+  grid-template-rows:min(50%,100% - var(--safe-bottom) - 190px) minmax(0,1fr);
+ }
+ [data-players="4"] .people-answer-zones{grid-template-columns:repeat(4,minmax(0,1fr))}
+ [data-players="4"] .people-player-zone{
+  --pad:2px;grid-template-rows:auto minmax(0,1fr) minmax(70px,1.85fr);
+ }
+ [data-players="4"] .pd-info{grid-template-columns:auto minmax(0,1fr);column-gap:1px;row-gap:2px;font-size:10px}
+ [data-players="4"] .pd-info>span{gap:1px;letter-spacing:-.3px}
+ [data-players="4"] .pd-info>span b{font-size:1em}
+ [data-players="4"] .pd-health img{display:none}
+ [data-players="4"] .pd-health b{word-spacing:-2px;line-height:1.5}
+ [data-players="4"] .pd-id{font-size:1em;min-width:1.65em}
+ [data-players="4"] .people-answer-zone h2{line-height:1.1}
+ [data-players="4"] .pd-hud{font-size:14px}
+ [data-players="4"] .pd-title{font-size:13px}
+}
+@media (min-height:601px) and (max-aspect-ratio:6/5){
+ /* Preserve the two-by-two reading width. Put the first row of scores
+    just above the midpoint so the answer buttons start below it. */
+ .people-defense-screen[data-players="4"]{
+  grid-template-rows:min(50% - 44px,100% - var(--safe-bottom) - 321px) minmax(0,1fr);
+ }
+}
+@media (min-width:441px) and (min-height:300px) and (max-height:320px){
+ .people-defense-screen[data-players="4"]{
+  grid-template-rows:calc(50% - 40px) minmax(0,1fr);
+ }
+}
+/* The score row sets the vertical origin of both question and buttons.
+   Resolve its font from this seat's current content width and padding.
+   The inline observer value is still the fallback in older engines. */
+@supports (width:1cqw){
+ [data-players="4"] .people-player-zone{container-type:inline-size}
+ [data-players="4"] .pd-info{--stat-limit:calc((100cqw + 2 * var(--pad)) / 12)}
+}

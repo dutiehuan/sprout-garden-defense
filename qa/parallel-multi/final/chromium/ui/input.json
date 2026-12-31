@@ -1,0 +1,12 @@
+{
+  "input": ".build/rc352/close/pre/pilot.html",
+  "version": "3.5.2",
+  "baseline": "8f37ed3fdae0da1764780544c38ce27f251e80182c1be594f4710e126e7a85e2",
+  "preview": "2586e7b39500e8d704fd0dc3fa3c555c39b6f4b7c5d8dec3c712b8defa364f83",
+  "css": "4b32f555ad1eb9896c6b83adbcd649e3b9aee19cd29c07dcddeb6c6270592811",
+  "garden": "b6135602f878bd697fd539c330327bf070ebec71bd3a2849067880ba11436a68",
+  "test": "tests/people-ui.cjs",
+  "testSHA256": "aa3171210037a8f0483af2678b01e023c43685cda6ceb48f91a0022cc4d4f7f5",
+  "engine": "chromium",
+  "exit": 0
+}

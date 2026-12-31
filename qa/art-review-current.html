@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萌芽保卫战 · 逐项看图</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4eb;color:#18382f;font:16px/1.6 "Microsoft YaHei UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:clamp(12px,3vw,36px)}
+header,.line,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{margin:0 0 16px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(21px,4vw,32px);letter-spacing:.04em}
+h2{font-size:22px}
+small,#meter,figcaption{color:#49685e;font-size:14px}
+button,textarea,select{font:inherit;border:1px solid #adc3b8;background:white;color:#18382f;border-radius:10px;padding:7px 12px;max-width:100%}
+select{min-width:0}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:#236b50}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d36e12;outline-offset:3px}
+button[aria-pressed=true],#export{background:#1b5842;color:white;border-color:#1b5842}
+button[value=check][aria-pressed=true]{background:#8d4318;border-color:#8d4318}
+a{color:#185d47;text-underline-offset:3px}
+progress{accent-color:#338258;width:118px;vertical-align:middle}
+section{background:white;border:1px solid #d7e3d8;padding:clamp(12px,2.3vw,25px);border-radius:18px;min-width:0}
+#stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:16px;margin:14px 0}
+#images,#plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:14px 0}
+#images img{display:block;width:100%;height:clamp(145px,26vw,260px);object-fit:contain;border-radius:12px;background:#183229}
+figure{min-width:0;text-align:center}
+#plates{background:#edf3ec;border-radius:12px;padding:12px;align-items:end}
+#plates:empty{display:none}
+#plates img{vertical-align:middle;max-width:100%;height:auto}
+#hint{border-left:4px solid #e4ac49;background:#fff6de;padding:10px 14px;margin:12px 0 16px;border-radius:4px 10px 10px 4px}
+textarea{width:100%;resize:vertical;min-height:98px;margin:6px 0 10px}
+#choices{margin:10px 0 14px}
+#message{color:#8d4318}
+#pager{border-top:1px solid #d7e3d8;padding-top:12px}
+#compare{font-size:14px}
+footer{font-size:14px;color:#49685e}
+@media(max-width:750px){#stage{grid-template-columns:minmax(0,1fr)}#images,#plates{grid-template-columns:repeat(auto-fit,minmax(min(100%,113px),1fr))}button,select{padding:7px 9px}.controls{gap:7px}}
+</style></head>
+<body><main>
+<header><div><small id="version"></small><h1>萌芽保卫战 · 逐项看图</h1></div>
+<div class="controls"><progress max="24" value="0" aria-label="判定进度"></progress><span id="meter" role="status"></span>
+<button id="export">导出评审</button></div></header>
+<nav class="controls" aria-label="切换评审项目">
+<select id="group" aria-label="查看范围"><option value="all">全部 24 项</option><option value="priority"></option><option value="focus">技术建议复核</option><option value="todo">待判定</option><option value="check">需复核</option></select>
+<select id="item" aria-label="素材"></select>
+<select id="engine" aria-label="截图来源"><option value="chromium">Edge · APK 网页</option><option value="webkit">WebKit · IPA 网页</option></select>
+</nav>
+<p id="message" role="alert"></p><div id="empty" hidden>该范围暂无项目。可切换到全部项目。</div>
+<div id="stage">
+<section><div class="line"><h2 id="title"></h2><small id="priority"></small></div>
+<div id="images"></div>
+<div id="compare" class="line"><strong id="sizeLabel"></strong><button id="hide" aria-pressed="false">隐藏角色</button></div>
+<div id="plates"></div>
+<div class="controls"><a id="original" target="_blank" rel="noopener">查看原稿</a><a id="cut" target="_blank" rel="noopener">查看游戏图</a>
+<a href="underlay-audit.md" target="_blank" rel="noopener">逐项测量</a></div></section>
+<section><strong id="advice"></strong><p id="hint"></p>
+<strong>真人判定</strong>
+<div id="choices" class="controls"><button value="todo">待判定</button><button value="pass">通过</button><button value="check">需复核</button></div>
+<label for="note">备注</label><textarea id="note" placeholder="记录场景、部位和观察结果"></textarea>
+<div id="pager" class="line"><button id="prev">上一项</button><span id="counter"></span><button id="next">下一项</button></div>
+</section></div>
+<footer><p>图片来自本机浏览器。点击场景图可查看完整画面。判定与备注仅保存在本浏览器，建议在关闭前导出。此页与原评审页分别保存。</p>
+<details><summary>读数与版本说明</summary>
+<p>角色小图按截图像素比 1.5 换算。显隐图的最大通道差超过 24 计为可见，超过 60 计为强差。图下注明缩小后强差像素数与可见像素数。舞者另列夜间顶部三分之一区域。背景与图标列出投影框的 CSS 尺寸、灰度标准差。静态读数无法评估实机动态辨识度。</p>
+<p id="origin"></p></details></footer>
+</main>
+<script id="data" type="application/json">/*REVIEW_DATA*/</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {build,decisionBuild,manifestHash,cards} = JSON.parse(el('data').textContent);
+const names = {todo:'待判定', pass:'通过', check:'需复核'};
+const key = 'sprout.art.current.' + build + '.' + manifestHash;
+let saved = {}, current, filtered;
+const state = c => saved[c.key]?.state || 'todo';
+const label = c => String(c.number).padStart(2,'0') + '　' + c.title;
+const warning = () => el('message').textContent = '无法存入本地。请在关闭评审页前导出文件。';
+try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {} } catch { warning() }
+el('version').textContent = '本版显隐图　/　' + build.slice(0,8);
+el('origin').textContent = '技术建议来自 ' + decisionBuild.slice(0,8) + ' 存档。优先名单包含原优先项和全部技术复核项。真人意见由评审者独立填写。';
+el('group').options[1].textContent = '优先查看 ' + cards.filter(c=>c.priority).length + ' 项';
+function meter(){
+ const total = cards.filter(c=>state(c)!=='todo').length;
+ document.querySelector('progress').value = total;
+ el('meter').textContent = '已判定 ' + total + ' / 24';
+}
+function store(change){
+ saved[current.key] = {...saved[current.key],...change};
+ try {localStorage.setItem(key,JSON.stringify(saved))} catch {warning()}
+ meter();
+}
+function picture(src,alt){
+ const img = new Image(); img.alt=alt; img.src=src; return img;
+}
+function caption(text){
+ const node = document.createElement('figcaption');node.textContent=text;return node;
+}
+function draw(){
+ const card = current, shots = card.samples[el('engine').value];
+ const hasPlates = Boolean(shots[0].on);
+ el('title').textContent = label(card);
+ el('priority').textContent = card.priority?'优先查看':'';
+ el('advice').textContent = '存档技术建议 · ' + card.recommendation;
+ el('hint').textContent = card.note;
+ el('original').href = card.jpg; el('cut').href = card.webp;
+ el('images').replaceChildren(); el('plates').replaceChildren();
+ el('hide').hidden = !hasPlates;
+ el('hide').setAttribute('aria-pressed','false'); el('hide').textContent='隐藏角色';
+ el('sizeLabel').textContent = hasPlates?'实战尺寸 · 强差占比':'投影尺寸 · 灰度标准差';
+ for(const s of shots){
+  const name = card.title + ' · ' + s.label;
+  const fig = document.createElement('figure'), link=document.createElement('a');
+  link.href=s.full;link.target='_blank';link.rel='noopener';
+  link.append(picture(s.crop,name)); fig.append(link,caption(s.label));el('images').append(fig);
+  const small=document.createElement('figure');
+  if(hasPlates){
+   const img=picture(s.on,name);img.width=s.w;
+   small.append(img,caption(s.label+' · '+s.reading),caption(s.strong+' / '+s.n));
+   if(s.top)small.append(caption('上部 '+s.top));
+  }else{
+   if(s.css[0]<230){const img=picture(s.crop,name);img.width=s.css[0];small.append(img)}
+   small.append(caption(s.reading));
+  }
+  el('plates').append(small);
+ }
+ el('hide').onclick=()=>{
+  const hide=el('hide').getAttribute('aria-pressed')==='false';
+  el('hide').setAttribute('aria-pressed',String(hide)); el('hide').textContent=hide?'恢复角色':'隐藏角色';
+  el('plates').querySelectorAll('img').forEach((img,i)=>{
+   img.src=shots[i][hide?'off':'on'];img.alt=card.title+' · '+shots[i].label+(hide?' 底图':'');
+  });
+ };
+ el('note').value=saved[card.key]?.note||'';
+ for(const b of el('choices').children)b.setAttribute('aria-pressed',String(b.value===state(card)));
+ const index=filtered.indexOf(card);
+ el('counter').textContent=(index+1)+' / '+filtered.length;
+ el('prev').disabled=index===0;el('next').disabled=index===filtered.length-1;
+}
+function select(card){
+ current=card;el('item').disabled=!card;el('stage').style.display=card?'':'none';el('empty').hidden=!!card;
+ if(card){el('item').value=card.key;draw()}
+}
+function list(index=0){
+ const mode=el('group').value;
+ filtered=cards.filter(c=> mode==='all'||(mode==='priority'&&c.priority)||
+   (mode==='focus'&&c.recommendation==='复核')||mode===state(c));
+ el('item').replaceChildren(...filtered.map(c=>new Option(label(c)+' · '+names[state(c)],c.key)));
+ select(filtered[Math.min(index,filtered.length-1)]);
+}
+el('group').onchange=()=>list();
+el('item').onchange=()=>select(filtered[el('item').selectedIndex]);
+el('engine').onchange=()=>{if(current)draw()};
+el('prev').onclick=()=>select(filtered[filtered.indexOf(current)-1]);
+el('next').onclick=()=>select(filtered[filtered.indexOf(current)+1]);
+el('note').oninput=()=>store({note:el('note').value});
+for(const button of el('choices').children)button.onclick=()=>{
+ if(button.value===state(current))return;
+ store({state:button.value});list(filtered.indexOf(current));
+};
+el('export').onclick=()=>{
+ const rows=cards.map(c=>({name:c.key,verdict:names[state(c)],note:saved[c.key]?.note||''}));
+ const link=document.createElement('a');
+ link.download='萌芽保卫战-美术评审-'+build.slice(0,8)+'-同版.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({build,decisionBuild,manifestHash,rows},null,2)],{type:'application/json'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+list();meter();
+</script></body></html>

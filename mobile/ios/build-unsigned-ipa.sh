@@ -22,6 +22,6 @@ xcodebuild \
 rm -rf "$ROOT/.build/mobile/Payload"
 mkdir -p "$ROOT/.build/mobile/Payload"
 cp -R "$ROOT/.build/mobile/SproutGarden.xcarchive/Products/Applications/App.app" "$ROOT/.build/mobile/Payload/App.app"
-rm -f "$OUT/萌芽保卫战-iOS-3.1.0-unsigned.ipa"
-(cd "$ROOT/.build/mobile" && zip -qry "$OUT/萌芽保卫战-iOS-3.1.0-unsigned.ipa" Payload)
-shasum -a 256 "$OUT/萌芽保卫战-iOS-3.1.0-unsigned.ipa"
+rm -f "$OUT/萌芽保卫战-iOS-3.9.0-unsigned.ipa"
+(cd "$ROOT/.build/mobile" && zip -qry "$OUT/萌芽保卫战-iOS-3.9.0-unsigned.ipa" Payload)
+shasum -a 256 "$OUT/萌芽保卫战-iOS-3.9.0-unsigned.ipa"

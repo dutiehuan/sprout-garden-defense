@@ -1,0 +1,170 @@
+/* Load after people-battle.css. Keep all targets in the same coordinates as
+   peopleEffects.resize. Text and controls remain real, measured DOM nodes. */
+@media (min-aspect-ratio:3/2) and (min-height:461px){
+ .people-defense-screen[data-players="2"]{--arena:60%}
+ .people-defense-screen[data-players="3"]{--arena:56.5%}
+ .people-defense-screen[data-players="4"]{--arena:54.75%}
+ .people-defense-screen[data-players="4"] .pa-line{margin-inline:10%}
+ /* Include the space above the gauge in the HUD height used to size
+    the stage. A relative offset let the gauge extend below the HUD. */
+ .people-defense-screen[data-players="4"] .pd-vitals{margin-top:min(.87vh,7px)}
+ .people-defense-screen:not([data-players="2"]) .pa-guards{
+  transform:scale(1.7,1.25);transform-origin:50% 70%;
+ }
+ .people-defense-screen[data-players="2"] .pd-vitals{
+  display:flex;flex-direction:column-reverse;gap:.15em;padding-block:.27em .08em;
+ }
+ .people-defense-screen[data-players="2"] .pd-title{padding-block:0}
+}
+@media (min-aspect-ratio:3/2) and (min-width:960px) and (min-height:560px),
+ (orientation:portrait) and (min-width:540px) and (min-height:960px){
+ .people-defense-screen[data-players="4"] .people-player-zone:not(.pd-down){
+  grid-template-rows:auto minmax(0,1fr) minmax(86px,2.7fr) auto;
+ }
+}
+@media (min-aspect-ratio:3/2) and (min-width:960px) and (min-height:560px){
+ .people-defense-screen[data-players="3"] .people-player-zone:not(.pd-down){
+  grid-template-rows:auto minmax(0,1fr) minmax(86px,2.7fr) auto;
+ }
+ .people-defense-screen:not([data-players="2"]) .people-choices{gap:calc(.65 * var(--gap))}
+}
+@media (orientation:portrait) and (min-height:758px){
+ .people-defense-screen[data-players="2"]{--arena:56%;--line:60%}
+ .people-defense-screen[data-players="3"]{--arena:44%;--line:51%}
+ .people-defense-screen[data-players="4"]{--arena:42%;--line:51%}
+ /* Leave the middle stone path visible between the two inner plants. */
+ .people-defense-screen[data-players="4"] .pa-line{
+  margin-inline:5%;bottom:9%;height:min(19vw,32%,max(24px,91% - var(--feet)));
+ }
+ .people-defense-screen[data-players="3"] .pa-line{bottom:9%}
+ .people-defense-screen[data-players="2"] .pa-line{bottom:11%;height:min(28%,26vw)}
+ .people-defense-screen[data-players="2"] .pd-vitals{margin-top:clamp(24px,8.2vh,100px)}
+ .people-defense-screen[data-players="2"] .pa-guards{transform:scale(1.24,1.06)}
+ .people-defense-screen[data-players="2"] .pd-hud>:not(.pd-vitals){align-self:start}
+}
+/* The team badge matches the projectile colour. A shadow under the badge
+   keeps white digits legible even on the yellow flower's glow. */
+.people-defense-screen .pa-plant span{
+ color:white;text-shadow:0 1px 2px #071222;
+ background:linear-gradient(180deg,#ffffff30,transparent 54%),color-mix(in srgb,var(--accent) 32%,#061631);
+ border-color:var(--accent);box-shadow:0 1px 3px #041122cc;
+}
+@media (min-width:481px) and (min-height:461px){
+ .people-defense-screen .pa-plant span{font-size:clamp(11px,2.05vmin,18px)}
+}
+/* The red gauge has fixed tick marks. Keep both the name and the life
+   count readable as it empties. Retain the compact HUD on short phones. */
+@media (min-width:481px) and (min-height:461px){
+ .people-defense-screen .pd-vitals{
+  width:min(100%,max(14.6em,22vw));padding:.17em .47em .27em;
+  border-color:#eabc6d;background:linear-gradient(#302139f5,#140e21f5);
+  box-shadow:0 2px 0 #321923,0 4px 6px #0007,inset 0 1px 0 #ffeb9994;
+ }
+ .people-defense-screen .pd-title{padding:0 .18em .12em}
+ .people-defense-screen .pd-title strong{text-shadow:0 2px 1px #501d1b}
+ .people-defense-screen .pd-title b{color:#fff5cd}
+ .people-defense-screen .pd-vitals .pd-meter{height:1.06em}
+ .people-defense-screen .pd-brand,.people-defense-screen .pd-clock{
+  border-color:#619cdc;box-shadow:inset 0 2px 1px #aecfff42,0 2px 3px #020f27a8;
+ }
+}
+@media (orientation:portrait) and (min-width:481px) and (min-height:758px){
+ /* Use identical outer columns. The vitals have their own type scale, so
+    compensating in em on that child would move the bar off the dais. */
+ .people-defense-screen .pd-hud{
+  grid-template-columns:3.9em minmax(0,1fr) minmax(0,42%) minmax(0,1fr) 3.9em;
+ }
+ .people-defense-screen .pd-vitals{left:0}
+ .people-defense-screen .pd-vitals{width:100%;font-size:clamp(13px,2.55vw,21px)}
+ /* Keep the lower portrait gauge clear of the notch. The stage measures
+    this header before sizing the boss, so it cannot overlap the bar. */
+ .people-defense-screen[data-players="2"] .pd-vitals{
+  margin-top:clamp(24px,10vh - var(--safe-top),128px);
+ }
+ .people-defense-screen[data-players="2"] .pd-vitals .pd-meter{height:1.28em}
+ /* Leave at least 2px below the safe area, even on very tall screens. */
+ .people-defense-screen[data-players="4"] .pd-vitals{top:max(-.6vh,2px - var(--edge))}
+ .people-defense-screen[data-players="4"] .pd-vitals .pd-meter{height:1.34em}
+}
+.people-defense-screen .people-answer-zones{
+ background:linear-gradient(#070f17,#081b31 22%,#061222);box-shadow:inset 0 2px 2px #0a0b20ad;
+}
+.people-defense-screen .people-player-zone{
+ --rim:color-mix(in srgb,var(--accent) 64%,var(--shade));
+ border-color:var(--rim);
+}
+.people-defense-screen .people-player-zone:not(.pd-target){
+ box-shadow:0 2px 4px #010716,inset 0 0 0 2px #ffffff10,inset 0 -8px 15px #050e21a6;
+}
+.people-defense-screen .pd-info{
+ border-radius:clamp(5px,1.35vmin,18px) clamp(5px,1.35vmin,18px) .28em .28em;
+}
+.people-defense-screen .pd-health .pd-meter{
+ box-shadow:0 1px 1px #ffffff30,inset 0 1px 2px #0009;
+}
+.people-defense-screen .pd-health .pd-meter i{
+ background:linear-gradient(#dfff95,#61eb72 45%,#13b16c 80%,#129457);
+}
+@container seat (min-width:210px) and (min-height:182px){
+ .people-defense-screen .pd-info{
+  margin-inline:calc(-1 * var(--gap));padding-inline:.5em;
+  box-shadow:inset 0 2px 0 #ffeec75e,inset 0 -2px 2px #02132680,0 2px 4px #0106187a;
+ }
+ .people-defense-screen:not([data-players="2"]) .pd-info{
+  background:linear-gradient(110deg,#fff2,transparent 36%,#12183252),
+   linear-gradient(180deg,#ffffff24,transparent 36%,#0a182d4d),var(--shade);
+ }
+ .people-defense-screen .pd-id{
+  padding-right:.35em;gap:.32em;
+  background:linear-gradient(130deg,#09132de6,#06153570);
+  box-shadow:0 1px 0 #ffffff57,inset 0 2px 3px #09112766;
+ }
+ .people-defense-screen .pd-id img{outline:2px solid var(--accent)}
+ .people-defense-screen .pd-health .pd-meter{height:clamp(5px,.43em,9px)}
+ .people-defense-screen .people-choices:not(.pd-wide) .people-choice b{
+  border-radius:36%;width:1.65em;height:1.65em;
+  box-shadow:0 2px 1px #0005,inset 0 2px 1px #ffffff7a,inset 0 -2px 2px #100e2b42;
+ }
+ .people-defense-screen .people-choice:not(.pd-right,.pd-wrong){
+  text-shadow:0 2px 2px #05132b;
+  box-shadow:inset 0 1px 2px #9ae0ff45,inset 0 -4px 6px #040c2552,0 2px 1px #020b17;
+ }
+ .people-defense-screen .pd-skill:enabled[aria-pressed=false]{
+  background:linear-gradient(#704564,#392c50 50%,#2b1b39);
+  box-shadow:inset 0 2px 1px #fff4,0 2px 1px #110d20;
+ }
+ .people-defense-screen .pd-chain span{color:#fff1c7}
+}
+@container seat (min-width:210px) and (min-height:221px){
+ .people-defense-screen .pd-info{padding-block:.24em}
+ .people-defense-screen .people-answer-zone h2{font-size:clamp(14px,min(10.2cqh,8.6cqw),36px)}
+}
+@container seat (min-width:355px) and (min-height:155px){
+ .people-defense-screen[data-players="3"] .people-choice,
+ .people-defense-screen[data-players="2"] .people-choice{
+  font-size:clamp(14px,min(9.4cqh,6cqw),30px);
+ }
+}
+@media (orientation:portrait){
+ .people-defense-screen:not([data-players="2"]) .people-choice:not(.pd-wrong,.pd-right){
+  border-color:color-mix(in srgb,var(--rim) 42%,#31527b);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--shade) 13%,#163854),#0b2641 72%);
+ }
+ .people-defense-screen[data-players="2"] .people-choice:not(.pd-wrong,.pd-right){
+  background:radial-gradient(ellipse at 0 40%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 52%),
+   linear-gradient(#145296,#082e62);
+ }
+ .people-defense-screen[data-players="2"] .people-choice b{
+  color:white;text-shadow:0 1px 2px #02132c;outline:1px solid var(--accent);
+  background:linear-gradient(160deg,#fff5,transparent 65%),var(--shade);
+ }
+}
+/* Feedback must override the idle fill, including on devices emulating hover. */
+.people-defense-screen .people-choice.pd-right{
+ background:linear-gradient(115deg,#1d935e,#126943);border-color:#aaff75;
+ box-shadow:inset 0 1px 2px #ffffb08c,0 0 6px #90ff5866;
+}
+.people-defense-screen .people-choice.pd-wrong{
+ background:linear-gradient(115deg,#bf364f,#741d39);border-color:#ffc595;
+ box-shadow:inset 0 1px 2px #ffd1b88c,0 0 6px #ff5c4a66;
+}

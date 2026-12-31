@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萌芽保卫战 · 58 株攻击回看</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(14px,3.5vw,52px);max-width:1520px;background:#faf8ee;color:#163f36;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,4vw,38px);letter-spacing:.05em}
+header,nav,.heading,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,footer{color:#4f655b;font-size:14px}
+nav{margin:22px 0 26px;padding:14px 0;border-block:1px solid #c2d1bc}
+.switch{gap:6px}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #a5bda9;border-radius:10px;height:44px;padding:0 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#195949;color:white;border-color:#195949}
+select{min-width:166px}
+:focus-visible{outline:3px solid #ba6521;outline-offset:2px}
+a{color:#196658;text-underline-offset:4px}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+article{background:#fff;border:1px solid #d9e0d1;border-radius:12px;overflow:hidden}
+article p,article h3{padding:10px 14px;font-size:15px;margin:0}
+article h3{font-size:14px;color:#35695b;background:#edf2e4}
+article:nth-child(n+3) h3{color:#3c587d;background:#e9eff8}
+.tile{display:block;overflow:hidden}
+.tile img{display:block;width:400%;transform:translateX(var(--offset))}
+#numbers{font-variant-numeric:tabular-nums;margin:10px 0 16px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;max-width:820px;gap:12px}
+.compare img{display:block;width:100%;border-radius:10px}
+.compare figcaption{margin-bottom:6px}
+footer{border-top:1px solid #c2d1bc;margin-top:20px;padding-top:14px}
+@media(max-width:930px){.frames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.frames{grid-template-columns:1fr}.switch{width:100%}button,select{flex:auto;padding:0 8px}select{min-width:120px}.compare{gap:6px}nav{gap:8px}article p,article h3{padding:6px 10px}}
+</style>
+<header><div><small>萌芽保卫战　/　3.7.0　·　30700</small><h1>58 株攻击回看</h1></div>
+<a href="../../../qa/rc370_plants.md">查看完整排查表</a></header>
+<nav aria-label="回看选择">
+<div class="switch"><button id="prev">上一株</button><select id="plant" aria-label="选择植物"></select><button id="next">下一株</button></div>
+<div class="switch"><button id="chromium">Edge · APK 内页</button><button id="webkit">WebKit · IPA 内页</button></div>
+</nav>
+<main aria-live="polite">
+<div class="heading"><h2 id="name"></h2><a id="original">打开四格原图</a></div>
+<section class="frames" aria-label="动作与反馈"></section>
+<p id="skill"></p>
+<p id="numbers"></p>
+<details id="compare"><summary>月霜菇在第 1 关的同帧对照</summary>
+<p>观察植株和敌人之间的三行。旧版只在目标上画圈，新版从施放点显示霜环和冰晶。点击查看原图。</p>
+<div class="compare">
+<figure><figcaption>3.5.5　旧版</figcaption><a><img alt="旧版月霜菇"></a></figure>
+<figure><figcaption>3.7.0　新版</figcaption><a><img alt="新版月霜菇"></a></figure>
+</div></details>
+</main>
+<footer>图片来自桌面浏览器运行包内网页的测试副本，竖屏 390 × 844。普攻和专属分开触发。数据下限取两端各三种场景，按指标分别统计。真机可读性仍待验收。</footer>
+<script>
+'use strict';
+const rows=/*PLANT_ROWS*/;
+const $=id=>document.getElementById(id);
+const pick=$('plant');
+let engine='chromium';
+for(const row of rows)pick.add(new Option(String(row.id).padStart(2,'0')+'　'+row.name,row.id));
+const titles=['普攻动作','命中或生效','专属施放','专属生效'];
+const cards=titles.map((title,i)=>{
+  const item=document.createElement('article');
+  item.innerHTML='<h3></h3><a class="tile"><img></a><p></p>';
+  item.querySelector('h3').textContent=title;
+  item.style.setProperty('--offset',String(-25*i)+'%');
+  document.querySelector('.frames').append(item);
+  return item;
+});
+function show(id){
+  const r=rows[id], m=r.minimum;
+  pick.value=String(id);
+  for(const key of ['chromium','webkit'])$(key).setAttribute('aria-pressed',String(engine===key));
+  const base='../visibility-'+engine+'/';
+  const url=base+'plant-'+id+'.png';
+  $('name').textContent=r.name+'　·　'+r.result;
+  $('original').href=url;
+  cards.forEach((card,i)=>{
+    const img=card.querySelector('img');
+    img.src=url;
+    img.alt=r.name+' · '+titles[i]+'，打开四格原图';
+    img.parentNode.href=url;
+    card.querySelector('p').textContent=r.cells[[1,2,4,5][i]];
+  });
+  $('skill').textContent='专属技能　'+r.cells[6]+'（8 组中最少可见帧数）';
+  $('numbers').textContent=r.samples+' 次绘制的实测下限　达标像素 '+m.opaque+' 个　不透明度峰值 '+m.alpha+'/255　宽 '+m.width+'、高 '+m.height+' 像素　草坪显著变化 '+m.contrast+' CSS 像素²';
+  $('compare').hidden=id!==12;
+  if(id===12)document.querySelectorAll('.compare img').forEach((img,i)=>{
+    img.src=base+(i?'current':'previous')+'-390-1-2-2-10.png';
+    img.parentNode.href=img.src;
+  });
+}
+pick.onchange=()=>show(+pick.value);
+$('prev').onclick=()=>show((+pick.value+rows.length-1)%rows.length);
+$('next').onclick=()=>show((+pick.value+1)%rows.length);
+for(const key of ['chromium','webkit'])$(key).onclick=()=>{engine=key;show(+pick.value)};
+show(12);
+</script>
+</html>

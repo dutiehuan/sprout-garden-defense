@@ -1,6 +1,36 @@
 // Illustrations share the same local coordinates on the lawn, seed packets and field guide.
+let petalHighlights,cultivarParts;
+// The caller isolates the flower's pen. Keep the gradient in petal-local
+// coordinates and preserve fill/stroke order where the petals overlap.
+function bloomPetals(fill,ink,angle){
+ const petal=shape('M0 1 Q-30 -35 0 -47 Q30 -33 0 1Z');
+ c.fillStyle=fill;c.strokeStyle=ink;c.lineWidth=2.6;
+ petalRing(9,()=>{c.fill(petal);c.stroke(petal)},angle);
+}
+// The nine highlights lie outside the overlap between petals. Rotate their
+// shared path with the ring, keeping each underlying gradient petal-local.
+function bloomHighlights(angle){
+ if(!petalHighlights){
+  const glint=ellipsePath(0,-34,4,7);
+  petalHighlights=new Path2D();
+  for(let i=0;i<9;i++){
+   const a=cos(i*TAU/9),b=sin(i*TAU/9);
+   petalHighlights.addPath(glint,{a,b,c:-b,d:a});
+  }
+ }
+ c.save();c.rotate(angle);
+ fillstroke(petalHighlights,'#ffffff70');
+ c.restore();
+}
+// These contours are local to the face or the projectile. The canvas still
+// supplies the current sway, kick and scale for every plant and seed packet.
+function makeCultivarParts(){
+ const cheeks=ellipsePath(-15,4,4,2.5);
+ cheeks.addPath(ellipsePath(15,4,4,2.5));
+ return {face:ellipsePath(0,0,25,21),cheeks,orb:ellipsePath(0,0,13,13)};
+}
 function cultivarArt(t,tm,bob,blink,kick){
- const {shape,color,shot}=seeds[t],ink='#493149';
+ const seed=seeds[t],{shape,color}=seed,ink='#493149';
  at(-kick*5,bob*2-2*kick,1,.035*bob);
  const fill=grad(-36,69,'#fffac7',color,color,'#683950');
  if(t>=50){
@@ -34,11 +64,8 @@ function cultivarArt(t,tm,bob,blink,kick){
   }
   leaf(0,-38,.6,-1.1);leaf(0,-37,.73,.87);
  }else if(shape==='bloom'){
-  for(let j=0;j<9;j++){
-   at(0,0,1,j*TAU/9+tm*.17);
-   path('M0 1 Q-30 -35 0 -47 Q30 -33 0 1Z',fill,ink,2.6);
-   oval(0,-34,4,7,'#ffffff70');end();
-  }
+  bloomPetals(fill,ink,tm*.17);
+  bloomHighlights(tm*.17);
  }else if(shape==='cap'){
   box(-23,-16,46,53,17,'#ffefbc',ink,3);
   path('M-45 -1 Q-41 -37 -6 -47 Q27 -54 45 -1 Q26 11 0 3 Q-20 12 -45 -1Z',fill,ink,3);
@@ -67,16 +94,20 @@ function cultivarArt(t,tm,bob,blink,kick){
   path('M0 -27 C-53 -47 -42 35 -10 35 Q-4 35 0 32 C30 47 54 -42 0 -27Z',fill,ink,3.2);
   oval(-21,-13,8,4,'#fff9c5',null,0,-.7);
  }
+ cultivarFace(seed,tm,blink,kick,ink);
+ end();
+}
+function cultivarFace({shape,color,shot},tm,blink,kick,ink){
+ const parts=cultivarParts??=makeCultivarParts();
  const y=shape==='cap'?17:shape==='bulb'||shape==='pearl'?8:4;
  at(0,y);
  if(['herb','berry','bloom','reed','pine','gourd'].includes(shape))
-  oval(0,0,25,21,grad(-20,42,'#fffdd6','#ffdc79','#eb9340'),ink,2.8);
+  fillstroke(parts.face,grad(-20,42,'#fffdd6','#ffdc79','#eb9340'),ink,2.8);
  eyes(0,-3,.92,blink,shot>1.5);
  path('M-5 6 Q0 12 6 5',null,ink,2.4);
- for(const d of [-1,1])oval(d*15,4,4,2.5,'#fa776c');
+ fillstroke(parts.cheeks,'#fa776c');
  end();
- if(shot){at(29+kick*3,19,.76);disk(0,0,13,color,ink,3);star(0,0,10,'#fff9bd',tm*.7);end()}
- end();
+ if(shot){at(29+kick*3,19,.76);fillstroke(parts.orb,color,ink,3);star(0,0,10,'#fff9bd',tm*.7);end()}
 }
 function newSprout(t,tm,bob,blink,kick){
  if(t>=13)return cultivarArt(t,tm,bob,blink,kick);
@@ -150,6 +181,19 @@ function newSprout(t,tm,bob,blink,kick){
  end();
 }
 
+// The four emblem designs are fixed. Only the hat's parent transform moves.
+const emblems=[];
+function hatEmblem(n){
+ if(!emblems[n]){
+  const rays=new Path2D();
+  for(let i=0;i<n;i++){
+   const a=i*TAU/n;
+   rays.moveTo(0,0);rays.lineTo(7*sin(a),-7*cos(a));
+  }
+  emblems[n]=rays;
+ }
+ fillstroke(emblems[n],null,'#fffbdc',2.6);
+}
 function spiritHat(t,step,low){
  const ink='#302247';
  at(0,-28,1,step*.045);
@@ -177,9 +221,7 @@ function spiritHat(t,step,low){
   box(-35,-6,70,14,6,color,ink,2.8);
   at(0,-5,rank==='final'?1.22:.9);
   disk(0,0,13,'#ffe994',ink,2.4);disk(0,0,10,color);
-  for(let j=0;j<3+world%4;j++){
-   at(0,0,1,j*TAU/(3+world%4));line(0,0,0,-7,'#fffbdc',2.6);end();
-  }end();
+  hatEmblem(3+world%4);end();
  }else if(t===5){
   path('M-30 2 Q-19 -32 12 -23 Q24 -22 30 4Z','#cf3552',ink,3);
   for(const d of [-1,1]){

@@ -62,3 +62,38 @@ test('3.0 旧卡、未完对局保留，按已过关卡补发奖励，不提前�
  assert.ok([5,6,7,8,9,11,12,49].every(a.owned));assert.ok(!a.owned(51));
  assert.equal(a.profile.slot.cd.length,58);assert.equal(a.profile.slot.cd[50],0);
 });
+
+test('多人首领随图鉴首通点亮，逐关保存、读档均只允许已点亮的首领',()=>{
+ let json;
+ const storage=()=>({getItem:()=>json??null,setItem:(_,s)=>{json=s}});
+ let a=Profile.load(storage),last=null;
+ const bosses=ctx.foeStats.filter(f=>f.rank);
+ assert.equal(bosses.length,20);
+ for(let stage=1;stage<=50;stage++){
+  const level={id:stage};
+  a.settleVictory({phase:'lost',level});
+  for(const b of bosses)assert.equal(a.canDefendBoss(b.id),Profile.foeStage[b.id]<stage);
+  a.settleVictory({phase:'won',level,used:0});
+  for(const f of ctx.foeStats){
+   assert.equal(a.canDefendBoss(f.id),!!f.rank&&a.discovered(f.id));
+   if(f.rank&&Profile.foeStage[f.id]===stage)last=f.id;
+  }
+  a.profile.arenaBoss=last;
+  if(stage<50)assert.ok(a.reward('level',stage+1));else a.save();
+  a=Profile.load(storage);
+  assert.equal(a.profile.arenaBoss,last);
+  assert.equal(a.canDefendBoss(last),true);
+ }
+});
+
+test('过期、普通敌人和错误类型的首领偏好不会越过图鉴或更改冒险存档',()=>{
+ const slot={id:1,time:8};
+ for(const arenaBoss of [null,false,0,'7',[7],-1,7.5,8,9,49,50,{}]){
+  const data={open:1,best:[3],slot,arenaBoss};
+  const a=Profile.load(()=>({getItem:()=>JSON.stringify(data)}));
+  assert.equal(a.profile.arenaBoss,null);
+  assert.equal(a.canDefendBoss(arenaBoss),false);
+  assert.equal(a.canDefendBoss(7),true);
+  assert.equal(JSON.stringify(a.profile.slot),JSON.stringify(slot));
+ }
+});

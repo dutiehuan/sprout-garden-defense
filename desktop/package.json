@@ -1,7 +1,7 @@
 {
   "name": "sprout-garden-defense",
   "productName": "萌芽保卫战",
-  "version": "3.1.0",
+  "version": "3.5.1",
   "main": "main.cjs",
   "private": true
 }

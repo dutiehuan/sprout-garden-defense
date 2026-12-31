@@ -1,0 +1,1345 @@
+{
+  "engine": "webkit",
+  "sha256": "2586e7b39500e8d704fd0dc3fa3c555c39b6f4b7c5d8dec3c712b8defa364f83",
+  "results": [
+    {
+      "count": 2,
+      "view": [
+        568,
+        320,
+        44,
+        0,
+        21,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        348,
+        348
+      ],
+      "minType": 12,
+      "minBadge": 9,
+      "minButton": 43.390625,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-0",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        320,
+        568,
+        0,
+        24,
+        16,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        348,
+        348
+      ],
+      "minType": 13,
+      "minBadge": 10.27,
+      "minButton": 35.046875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn1-sound-0",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        844,
+        390,
+        47,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 9,
+      "minButton": 58.65625,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        390,
+        844,
+        0,
+        47,
+        34
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 13.616,
+      "minBadge": 10.75664,
+      "minButton": 55.859375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        1024,
+        576
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 20.132156,
+      "minBadge": 14,
+      "minButton": 75.859375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        576,
+        1024
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 19.472406,
+      "minBadge": 15.383201,
+      "minButton": 68.859375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        420,
+        320,
+        32,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 10,
+      "minBadge": 9,
+      "minButton": 42.484375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        394,
+        298,
+        42,
+        0,
+        21,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        348,
+        348
+      ],
+      "minType": 10,
+      "minBadge": 9,
+      "minButton": 46.65625,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-0",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        480,
+        280,
+        44,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 9,
+      "minButton": 41.828125,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        568,
+        260,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 9,
+      "minButton": 41.828125,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        320,
+        480,
+        0,
+        24,
+        16
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 12,
+      "minBadge": 10.27,
+      "minButton": 31.96875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        320,
+        601,
+        0,
+        59,
+        52
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 10.27,
+      "minButton": 30.21875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        320,
+        640,
+        0,
+        32,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 10.27,
+      "minButton": 40.75,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        320,
+        400,
+        0,
+        59,
+        34
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 10.27,
+      "minButton": 23.3125,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        440,
+        360,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 12,
+      "minBadge": 9,
+      "minButton": 43.390625,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 2,
+      "view": [
+        480,
+        280,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 10,
+      "seatStates": [
+        5,
+        5
+      ],
+      "minType": 12,
+      "minBadge": 9,
+      "minButton": 41.828125,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        568,
+        320,
+        44,
+        0,
+        21,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        232,
+        232,
+        232
+      ],
+      "minType": 12,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 1,
+        "id": "cn2-read-0",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        320,
+        568,
+        0,
+        24,
+        16,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        232,
+        232,
+        232
+      ],
+      "minType": 13,
+      "minBadge": 9,
+      "minButton": 37.734375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn1-sound-0",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        844,
+        390,
+        47,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 10.27,
+      "minButton": 25.1875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        390,
+        844,
+        0,
+        47,
+        34
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 10.27,
+      "minButton": 57.546875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        1024,
+        576
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 16,
+      "minBadge": 14.994657,
+      "minButton": 32.234375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        576,
+        1024
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 16.044624,
+      "minBadge": 12.675253,
+      "minButton": 66.09375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        420,
+        320,
+        32,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 10,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        394,
+        298,
+        42,
+        0,
+        21,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        232,
+        232,
+        232
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-0",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        480,
+        280,
+        44,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        568,
+        260,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 10,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        320,
+        480,
+        0,
+        24,
+        16
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 9,
+      "minButton": 37.59375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        320,
+        601,
+        0,
+        59,
+        52
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 9,
+      "minButton": 38.5625,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        320,
+        640,
+        0,
+        32,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 9,
+      "minButton": 38.5625,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        320,
+        400,
+        0,
+        59,
+        34
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22.921875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        440,
+        360,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 12,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 3,
+      "view": [
+        480,
+        280,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 15,
+      "seatStates": [
+        5,
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        568,
+        320,
+        44,
+        0,
+        21,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        174,
+        174,
+        174,
+        174
+      ],
+      "minType": 10,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        320,
+        568,
+        0,
+        24,
+        16,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        174,
+        174,
+        174,
+        174
+      ],
+      "minType": 11,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 2,
+        "id": "cn2-read-0",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        844,
+        390,
+        47,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 10.27,
+      "minButton": 24.578125,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        390,
+        844,
+        0,
+        47,
+        34
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 13.616,
+      "minBadge": 10.75664,
+      "minButton": 27.734375,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        1024,
+        576
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 17,
+      "minBadge": 13.646757,
+      "minButton": 35.75,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        576,
+        1024
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 19.472406,
+      "minBadge": 15.383201,
+      "minButton": 38.6875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        420,
+        320,
+        32,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        394,
+        298,
+        42,
+        0,
+        21,
+        true
+      ],
+      "full": true,
+      "bank": 696,
+      "states": 696,
+      "seatStates": [
+        174,
+        174,
+        174,
+        174
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 2,
+        "id": "cn2-read-0",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        480,
+        280,
+        44,
+        0,
+        21
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        568,
+        260,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 10,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        320,
+        480,
+        0,
+        24,
+        16
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        320,
+        601,
+        0,
+        59,
+        52
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 11,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "cn2-read-6",
+        "label": "prompt"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        320,
+        640,
+        0,
+        32,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 13,
+      "minBadge": 10.27,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        320,
+        400,
+        0,
+        59,
+        34
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22.921875,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en3-tense-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        440,
+        360,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 9,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    },
+    {
+      "count": 4,
+      "view": [
+        480,
+        280,
+        0,
+        24,
+        24
+      ],
+      "full": false,
+      "bank": 696,
+      "states": 20,
+      "seatStates": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "minType": 10,
+      "minBadge": 9,
+      "minButton": 22,
+      "failures": 0,
+      "examples": [],
+      "smallest": {
+        "seat": 0,
+        "id": "en1-dialog-6",
+        "label": "A label"
+      }
+    }
+  ],
+  "errors": [],
+  "version": "27.2",
+  "states": 6849,
+  "passed": true
+}

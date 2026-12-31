@@ -4,18 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#538f44">
-<title>萌芽保卫战 · 学习冒险</title>
+<meta name="application-version" content="__APP_VERSION__">
+<title>萌芽保卫战</title>
 <style>/*CSS*/</style>
 </head>
 <body>
+<div id="garden-safe" aria-hidden="true"><span></span></div>
 <canvas id="game" tabindex="0" aria-label="萌芽保卫战。数字 1 到 7 选植物，8 铲除，方向键移动，回车种植。空格开始或暂停，H 查看玩法，I 图鉴，L 选关，B 学习，S 植物技能，Q 答题必杀。">请使用支持 Canvas 的现代浏览器。</canvas>
 <div id="a11y" aria-live="polite"></div>
 <dialog id="sheet" aria-labelledby="panel-title"></dialog>
+<div hidden aria-hidden="true"><!--ART--></div>
 <script>
 'use strict';
-(()=>{
+/*PIXI*/
+window.addEventListener('load',async()=>{
+// Wait for the embedded images before building the first cached card or landscape.
+const clayArt=Object.create(null);
+for(const img of document.querySelectorAll('img[data-clay]')){
+ if(img.naturalWidth)clayArt[img.dataset.clay]=img;
+}
+function clayImage(key){return clayArt[key]||null}
+function clayURL(key){return clayArt[key]?.src||''}
+const gardenRenderer=await loadGardenRenderer(document.getElementById('game'));
 /*JS*/
-})();
+},{once:true});
 </script>
 </body>
 </html>

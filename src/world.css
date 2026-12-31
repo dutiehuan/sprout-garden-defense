@@ -1,13 +1,17 @@
 dialog[data-panel=map]{width:min(97vw,1120px)}
 [data-panel=map] header{padding:4px 14px}
 [data-panel=map] header canvas{height:50px;width:50px}
-[data-panel=map] .content{padding:10px 14px 13px}
+[data-panel=map] .content{display:flex;flex-direction:column;min-height:0;padding:10px 14px 13px;touch-action:pan-x pan-y}
+.map-tools,.map-bottom{flex:none}
 .map-tools,.map-bottom,.map-pager{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .map-pager button{padding:5px 14px;font-size:15px;line-height:21px;border-radius:13px}
-.map-pager [data-prev],.map-pager [data-follow]{font-size:26px;min-width:36px;padding:3px 7px 6px}
+.map-pager [data-prev],.map-pager [data-follow]{display:grid;place-items:center;min-width:36px;min-height:34px;padding:0}
+.map-pager :is([data-prev],[data-follow])::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateX(2px) rotate(135deg)}
+.map-pager [data-follow]::before{transform:translateX(-2px) rotate(-45deg)}
 .map-pager button:disabled{filter:grayscale(.85);opacity:.45}
 .map-bottom small{display:block;font-size:13px}
-.terrain{position:relative;isolation:isolate;margin:12px 0 9px;overflow:auto;height:clamp(284px,calc(90dvh - 214px),610px);border:3px solid #705239;border-radius:18px;scrollbar-width:none;background:#5ebee1;overscroll-behavior:contain;cursor:grab;touch-action:pan-x pan-y}
+/* Only the terrain pans. Keep both toolbars in view when the dialog shrinks. */
+.terrain{position:relative;isolation:isolate;margin:12px 0 9px;overflow:auto;min-height:0;height:min(65dvh,610px);border:3px solid #705239;border-radius:18px;scrollbar-width:none;background:#5ebee1;overscroll-behavior:contain;cursor:grab;touch-action:pan-x pan-y}
 .terrain:active{cursor:grabbing}
 .atlas-land{position:relative;overflow:hidden;width:100%;height:100%}
 .geography{display:block;width:100%;height:100%;pointer-events:none}
@@ -41,9 +45,9 @@ dialog[data-panel=map]{width:min(97vw,1120px)}
  .map-pager,.map-tools,.map-bottom{gap:5px}
  .map-bottom{flex-wrap:wrap}
  .map-pager button{font-size:13px;padding:5px 7px}
- .map-pager b{font-size:13px}
- .map-pager [data-prev],.map-pager [data-follow]{min-width:27px;padding:2px 4px 5px}
- .terrain{height:clamp(315px,53dvh,490px)}
+ .map-pager b{font-size:13px;text-align:center}
+ .map-pager [data-prev],.map-pager [data-follow]{min-width:30px}
+ .terrain{height:min(56dvh,490px)}
  .terrain .waypoint:not(.overview .waypoint){width:74px}
  .map-caption{font-size:12px;padding:3px}
  .map-bottom small{font-size:11px}
@@ -51,6 +55,19 @@ dialog[data-panel=map]{width:min(97vw,1120px)}
 @media(max-height:570px){
  [data-panel=map] header canvas{width:37px;height:37px}
  [data-panel=map] .content{padding:6px 8px 9px}
- .terrain{height:calc(88dvh - 168px);min-height:230px}
+ .terrain{margin:8px 0 6px}
  .map-bottom small{display:none}
+}
+@media(max-height:420px){
+ dialog[data-panel=map]{border-width:3px;border-radius:21px}
+ dialog[data-panel=map] .inside{margin:4px;border-radius:15px}
+ [data-panel=map] header{padding:2px 10px}
+ [data-panel=map] header canvas{width:32px;height:32px}
+ [data-panel=map] h1{font-size:20px}
+ [data-panel=map] button.close{font-size:22px;min-width:32px;padding:2px 5px 4px}
+ [data-panel=map] .content{padding:3px 7px 6px}
+ .map-pager button{padding:3px 8px;font-size:13px}
+ .map-pager [data-prev],.map-pager [data-follow]{min-width:31px;min-height:31px}
+ .map-pager b,.map-bottom b{font-size:13px}
+ .terrain{margin:7px 0 5px;border-radius:12px}
 }

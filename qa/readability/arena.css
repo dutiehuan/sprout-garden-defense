@@ -1,0 +1,16 @@
+/* Extra space for two lines on a short two-row board. Keep the first
+   score row and boss boundary in place, and three 22px answer tracks.
+   At 601px with a 34px bottom inset the first question starts at 300.84px. */
+@media (min-height:601px) and (max-height:680px) and (max-aspect-ratio:6/5){
+ [data-players="4"] .people-answer-zones{
+  padding-inline:calc(var(--safe-x) + 3px);
+  padding-bottom:calc(var(--safe-bottom) + 3px);
+  gap:2px;
+ }
+ [data-players="4"] .people-player-zone{
+  --pad:2px;
+  row-gap:2px;
+  grid-template-rows:auto minmax(0,1fr) minmax(70px,2fr);
+ }
+ [data-players="4"] .people-choices{gap:2px}
+}

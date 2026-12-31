@@ -1,0 +1,894 @@
+{
+  "entry": ".build\\rc352\\close\\pre\\pilot.html",
+  "version": "3.5.2",
+  "sha256": "8f37ed3fdae0da1764780544c38ce27f251e80182c1be594f4710e126e7a85e2",
+  "pixiSha256": "f049bd1ae2a586a7eb5c66ade02636149e02215f8c524d7863cdbbc5a17efbe1",
+  "shared": {
+    "engineSha": "bb1c954ce10cba492e7127942ff8cb2fe2a35f020eb1f9889ebf6bd20411e0c4",
+    "routingSha": "f832486c20d1209cd992550ac7bd7b169d95bcaab054d8ddb9ce52b88a18d080",
+    "routingMatches": true,
+    "bindingMatches": true,
+    "fullEngineMatches": false,
+    "files": {
+      "game.js": {
+        "sha": "95586e136ce9ecea24220d813c82499bf23dab5e5dedae62a478010e7e02da9f",
+        "matches": true
+      },
+      "people-screen.js": {
+        "sha": "751b943d850e44860169c46070bfaa8e9e1824cece1a5cb06f5184925fba968b",
+        "matches": true
+      },
+      "people-effects.js": {
+        "sha": "9b2af3b11e48c6e58b6eb8f46185609df921c5bceceaf6eb7dceb1b0b40609d4",
+        "matches": true
+      },
+      "menu.js": {
+        "sha": "26a2b02db7e1690e8103aa01355cd0b7154b4a3ac83d2860814e6e85c98d390d",
+        "matches": true
+      },
+      "panels.js": {
+        "sha": "48dadd0eab5baf4f73a4f0456d896bd6be3798187fe83c53cb119b7801701002",
+        "matches": true
+      }
+    }
+  },
+  "desktop": {
+    "chromium": {
+      "version": "159.0.4402.78",
+      "runs": [
+        {
+          "mode": "normal",
+          "init": 1,
+          "frames": {
+            "home": 14,
+            "garden": 7,
+            "arena": 55
+          },
+          "calls": {
+            "home-0": 14,
+            "garden-0": 7,
+            "garden-1": 7,
+            "garden-2": 7,
+            "garden-3": 7,
+            "garden-4": 7,
+            "garden-5": 7,
+            "garden-6": 7,
+            "garden-7": 7,
+            "garden-8": 7,
+            "garden-9": 7,
+            "arena-0": 55,
+            "arena-1": 55
+          },
+          "outputs": {
+            "home": "#game",
+            "garden": "#game",
+            "arena": ".pa-lights"
+          },
+          "ops": {
+            ".cover": {
+              "home-0": {
+                "drawImage": 6,
+                "fill": 6
+              }
+            },
+            ".menu-art": {
+              "home-0": {
+                "fill": 186,
+                "fillText": 36,
+                "drawImage": 30
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 3
+              },
+              "garden/pixi": {
+                "drawImage": 7
+              },
+              "garden-2": {
+                "fill": 70,
+                "drawImage": 35
+              },
+              "garden-3": {
+                "fill": 84,
+                "drawImage": 42
+              },
+              "garden-4": {
+                "fill": 105,
+                "drawImage": 21
+              },
+              "garden-5": {
+                "fill": 21,
+                "drawImage": 7
+              },
+              "garden-8": {
+                "fill": 114,
+                "fillText": 88,
+                "drawImage": 98
+              },
+              "garden-9": {
+                "fill": 3,
+                "fillText": 6
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 5,
+                "drawImage": 1
+              },
+              "arena-0": {
+                "fill": 275,
+                "drawImage": 55
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pa-lights": {
+              "arena/pixi": {
+                "drawImage": 1678
+              }
+            },
+            ".pd-effects": {
+              "arena-1": {
+                "arc": 964,
+                "fill": 1342,
+                "fillText": 10
+              },
+              "direct": {
+                "arc": 4,
+                "fill": 4,
+                "fillText": 4
+              }
+            }
+          },
+          "failed": 0,
+          "lights": 55,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 58112,
+            "controls": 6,
+            "hp": "1650 / 1800"
+          },
+          "panels": {
+            "map": {
+              "panel": "map",
+              "before": {
+                "home": 4
+              },
+              "after": {
+                "home": 4
+              }
+            },
+            "atlas": {
+              "panel": "atlas",
+              "before": {
+                "home": 6
+              },
+              "after": {
+                "home": 6
+              }
+            },
+            "settings": {
+              "panel": "settings",
+              "before": {
+                "home": 8
+              },
+              "after": {
+                "home": 8
+              }
+            },
+            "bank": {
+              "panel": "bank",
+              "before": {
+                "home": 10
+              },
+              "after": {
+                "home": 10
+              }
+            },
+            "lineup": {
+              "panel": "lineup",
+              "before": {
+                "home": 12
+              },
+              "after": {
+                "home": 12
+              }
+            },
+            "pause": {
+              "panel": "pause",
+              "before": {
+                "home": 12,
+                "garden": 7
+              },
+              "after": {
+                "home": 12,
+                "garden": 7
+              }
+            },
+            "boss-picker": {
+              "panel": "boss-picker",
+              "before": {
+                "home": 14,
+                "garden": 7
+              },
+              "after": {
+                "home": 14,
+                "garden": 7
+              }
+            },
+            "arena-pause": {
+              "panel": "arena-pause",
+              "before": {
+                "home": 14,
+                "garden": 7,
+                "arena": 54
+              },
+              "after": {
+                "home": 14,
+                "garden": 7,
+                "arena": 54
+              }
+            }
+          },
+          "errors": [],
+          "warnings": [],
+          "remote": []
+        },
+        {
+          "mode": "reduced",
+          "init": 1,
+          "frames": {
+            "home": 4,
+            "arena": 56
+          },
+          "calls": {
+            "home-0": 4,
+            "arena-0": 56,
+            "arena-1": 56
+          },
+          "outputs": {
+            "home": "#game",
+            "arena": ".pa-lights"
+          },
+          "ops": {
+            ".cover": {
+              "home-0": {
+                "drawImage": 1,
+                "fill": 1
+              }
+            },
+            ".menu-art": {
+              "home-0": {
+                "fill": 31,
+                "fillText": 6,
+                "drawImage": 5
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 1
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 5,
+                "drawImage": 1
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pd-effects": {
+              "arena-1": {
+                "arc": 429,
+                "fill": 369,
+                "fillText": 6
+              }
+            }
+          },
+          "failed": 0,
+          "lights": 0,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 0,
+            "controls": 6,
+            "hp": "1650 / 1800"
+          },
+          "panels": {},
+          "errors": [],
+          "warnings": [],
+          "remote": []
+        },
+        {
+          "mode": "setup-error",
+          "init": 0,
+          "frames": {},
+          "calls": {},
+          "outputs": {},
+          "ops": {
+            ".cover": {
+              "direct": {
+                "drawImage": 1,
+                "fill": 1
+              }
+            },
+            ".menu-art": {
+              "direct": {
+                "fill": 31,
+                "fillText": 6,
+                "drawImage": 5
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 1
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 275,
+                "drawImage": 55
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pd-effects": {
+              "direct": {
+                "arc": 965,
+                "fill": 1363,
+                "fillText": 2
+              }
+            }
+          },
+          "failed": 1,
+          "lights": 0,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 0,
+            "controls": 6,
+            "hp": "1650 / 1800"
+          },
+          "panels": {},
+          "errors": [],
+          "warnings": [
+            "warning"
+          ],
+          "remote": []
+        },
+        {
+          "mode": "frame-error",
+          "init": 1,
+          "frames": {
+            "home": 4,
+            "arena": 3
+          },
+          "calls": {
+            "home-0": 4,
+            "arena-0": 3,
+            "arena-1": 3
+          },
+          "outputs": {
+            "home": "#game",
+            "arena": ".pa-lights"
+          },
+          "ops": {
+            ".cover": {
+              "home-0": {
+                "drawImage": 1,
+                "fill": 1
+              }
+            },
+            ".menu-art": {
+              "home-0": {
+                "fill": 31,
+                "fillText": 6,
+                "drawImage": 5
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 1
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 5,
+                "drawImage": 1
+              },
+              "arena-0": {
+                "fill": 15,
+                "drawImage": 3
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pa-lights": {
+              "arena/pixi": {
+                "drawImage": 72
+              }
+            }
+          },
+          "failed": 1,
+          "lights": 3,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 583,
+            "controls": 6,
+            "hp": "1800 / 1800"
+          },
+          "panels": {
+            "arena": {
+              "panel": "arena",
+              "before": {
+                "home": 4,
+                "arena": 3
+              },
+              "after": {
+                "home": 4,
+                "arena": 3
+              }
+            }
+          },
+          "errors": [
+            "test/arena-frame"
+          ],
+          "warnings": [],
+          "remote": []
+        }
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "runs": [
+        {
+          "mode": "normal",
+          "init": 1,
+          "frames": {
+            "home": 14,
+            "garden": 5,
+            "arena": 22
+          },
+          "calls": {
+            "home-0": 14,
+            "garden-0": 5,
+            "garden-1": 5,
+            "garden-2": 5,
+            "garden-3": 5,
+            "garden-4": 5,
+            "garden-5": 5,
+            "garden-6": 5,
+            "garden-7": 5,
+            "garden-8": 5,
+            "garden-9": 5,
+            "arena-0": 22,
+            "arena-1": 22
+          },
+          "outputs": {
+            "home": "#game",
+            "garden": "#game",
+            "arena": ".pa-lights"
+          },
+          "ops": {
+            ".cover": {
+              "home-0": {
+                "drawImage": 6,
+                "fill": 6
+              }
+            },
+            ".menu-art": {
+              "home-0": {
+                "fill": 186,
+                "fillText": 36,
+                "drawImage": 30
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 3
+              },
+              "garden/pixi": {
+                "drawImage": 5
+              },
+              "garden-2": {
+                "fill": 50,
+                "drawImage": 25
+              },
+              "garden-3": {
+                "fill": 60,
+                "drawImage": 30
+              },
+              "garden-4": {
+                "fill": 75,
+                "drawImage": 15
+              },
+              "garden-5": {
+                "fill": 15,
+                "drawImage": 5
+              },
+              "garden-8": {
+                "fill": 78,
+                "fillText": 62,
+                "drawImage": 70
+              },
+              "garden-9": {
+                "fill": 3,
+                "fillText": 6
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 5,
+                "drawImage": 1
+              },
+              "arena-0": {
+                "fill": 110,
+                "drawImage": 22
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pa-lights": {
+              "arena/pixi": {
+                "drawImage": 597
+              }
+            },
+            ".pd-effects": {
+              "arena-1": {
+                "arc": 189,
+                "fill": 257,
+                "fillText": 12
+              },
+              "direct": {
+                "arc": 4,
+                "fill": 4,
+                "fillText": 4
+              }
+            }
+          },
+          "failed": 0,
+          "lights": 22,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 58235,
+            "controls": 6,
+            "hp": "1650 / 1800"
+          },
+          "panels": {
+            "map": {
+              "panel": "map",
+              "before": {
+                "home": 4
+              },
+              "after": {
+                "home": 4
+              }
+            },
+            "atlas": {
+              "panel": "atlas",
+              "before": {
+                "home": 6
+              },
+              "after": {
+                "home": 6
+              }
+            },
+            "settings": {
+              "panel": "settings",
+              "before": {
+                "home": 8
+              },
+              "after": {
+                "home": 8
+              }
+            },
+            "bank": {
+              "panel": "bank",
+              "before": {
+                "home": 10
+              },
+              "after": {
+                "home": 10
+              }
+            },
+            "lineup": {
+              "panel": "lineup",
+              "before": {
+                "home": 12
+              },
+              "after": {
+                "home": 12
+              }
+            },
+            "pause": {
+              "panel": "pause",
+              "before": {
+                "home": 12,
+                "garden": 5
+              },
+              "after": {
+                "home": 12,
+                "garden": 5
+              }
+            },
+            "boss-picker": {
+              "panel": "boss-picker",
+              "before": {
+                "home": 14,
+                "garden": 5
+              },
+              "after": {
+                "home": 14,
+                "garden": 5
+              }
+            },
+            "arena-pause": {
+              "panel": "arena-pause",
+              "before": {
+                "home": 14,
+                "garden": 5,
+                "arena": 21
+              },
+              "after": {
+                "home": 14,
+                "garden": 5,
+                "arena": 21
+              }
+            }
+          },
+          "errors": [],
+          "warnings": [],
+          "remote": []
+        },
+        {
+          "mode": "reduced",
+          "init": 1,
+          "frames": {
+            "home": 4,
+            "arena": 17
+          },
+          "calls": {
+            "home-0": 4,
+            "arena-0": 17,
+            "arena-1": 17
+          },
+          "outputs": {
+            "home": "#game",
+            "arena": ".pa-lights"
+          },
+          "ops": {
+            ".cover": {
+              "home-0": {
+                "drawImage": 1,
+                "fill": 1
+              }
+            },
+            ".menu-art": {
+              "home-0": {
+                "fill": 31,
+                "fillText": 6,
+                "drawImage": 5
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 1
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 5,
+                "drawImage": 1
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pd-effects": {
+              "arena-1": {
+                "arc": 79,
+                "fill": 69,
+                "fillText": 2
+              }
+            }
+          },
+          "failed": 0,
+          "lights": 0,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 0,
+            "controls": 6,
+            "hp": "1650 / 1800"
+          },
+          "panels": {},
+          "errors": [],
+          "warnings": [],
+          "remote": []
+        },
+        {
+          "mode": "setup-error",
+          "init": 0,
+          "frames": {},
+          "calls": {},
+          "outputs": {},
+          "ops": {
+            ".cover": {
+              "direct": {
+                "drawImage": 1,
+                "fill": 1
+              }
+            },
+            ".menu-art": {
+              "direct": {
+                "fill": 31,
+                "fillText": 6,
+                "drawImage": 5
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 1
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 90,
+                "drawImage": 18
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pd-effects": {
+              "direct": {
+                "arc": 164,
+                "fill": 230,
+                "fillText": 2
+              }
+            }
+          },
+          "failed": 1,
+          "lights": 0,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 0,
+            "controls": 6,
+            "hp": "1650 / 1800"
+          },
+          "panels": {},
+          "errors": [],
+          "warnings": [
+            "warning"
+          ],
+          "remote": []
+        },
+        {
+          "mode": "frame-error",
+          "init": 1,
+          "frames": {
+            "home": 4,
+            "arena": 3
+          },
+          "calls": {
+            "home-0": 4,
+            "arena-0": 3,
+            "arena-1": 3
+          },
+          "outputs": {
+            "home": "#game",
+            "arena": ".pa-lights"
+          },
+          "ops": {
+            ".cover": {
+              "home-0": {
+                "drawImage": 1,
+                "fill": 1
+              }
+            },
+            ".menu-art": {
+              "home-0": {
+                "fill": 31,
+                "fillText": 6,
+                "drawImage": 5
+              }
+            },
+            "#game": {
+              "direct": {
+                "drawImage": 1
+              }
+            },
+            ".pa-avatar": {
+              "direct": {
+                "fill": 5,
+                "drawImage": 1
+              },
+              "arena-0": {
+                "fill": 15,
+                "drawImage": 3
+              }
+            },
+            ".pa-meadow": {
+              "direct": {
+                "fill": 8667,
+                "fillText": 4
+              }
+            },
+            ".pa-lights": {
+              "arena/pixi": {
+                "drawImage": 72
+              }
+            }
+          },
+          "failed": 1,
+          "lights": 3,
+          "version": "8.24.0",
+          "surface": {
+            "width": 1688,
+            "height": 476,
+            "nonzero": 598,
+            "controls": 6,
+            "hp": "1800 / 1800"
+          },
+          "panels": {
+            "arena": {
+              "panel": "arena",
+              "before": {
+                "home": 4,
+                "arena": 3
+              },
+              "after": {
+                "home": 4,
+                "arena": 3
+              }
+            }
+          },
+          "errors": [
+            "test/arena-frame"
+          ],
+          "warnings": [],
+          "remote": []
+        }
+      ]
+    }
+  },
+  "sampledAt": "2026-12-30T07:12:04.677Z"
+}

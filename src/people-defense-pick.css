@@ -1,0 +1,221 @@
+/* Inside the existing modal, use the actual safe rectangle, including a
+   one-sided notch. Each seat is independently paged, never scrollable. */
+dialog#sheet[data-panel=people-defense-pick]{
+ inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+ width:min(1440px,100vw - var(--safe-left) - var(--safe-right) - 6px);
+ height:min(980px,100dvh - var(--safe-top) - var(--safe-bottom) - 8px);
+ max-width:none;max-height:none;border:2px solid #62391d;border-radius:19px;
+ background:#ffd980;animation:none;box-shadow:0 3px #77431e,0 14px 40px #071b2d88;
+ container:pd-pick / size
+}
+#sheet[data-panel=people-defense-pick] .inside{
+ --gap:clamp(3px,1cqmin,10px);--tap:clamp(34px,6.35cqmin,49px);
+ --tray:clamp(38px,8cqmin,68px);
+ --text:clamp(12px,2.3cqmin,18px);
+ margin:2px;height:calc(100% - 4px);max-height:none;border:0;border-radius:15px;box-shadow:none;
+ background:linear-gradient(#fff6d7,#ffe9a8);line-height:1.2;white-space:nowrap
+}
+#sheet[data-panel=people-defense-pick] :is(header canvas,.warning){display:none}
+#sheet[data-panel=people-defense-pick] header{gap:var(--gap);padding:var(--gap) calc(var(--gap) * 1.5);border-bottom:1px solid #c38537}
+#sheet[data-panel=people-defense-pick] h1{font-size:clamp(16px,3.7cqmin,28px)}
+#sheet[data-panel=people-defense-pick] button{
+ display:grid;place-items:center;min-height:0;min-width:0;padding:0;line-height:1.15;
+ border-width:1px;border-radius:10px;font-size:var(--text);touch-action:none;transform:none;
+ box-shadow:0 1px 0 #86452988,inset 0 1px 0 #fff9
+}
+#sheet[data-panel=people-defense-pick] button:focus-visible{outline-offset:-3px}
+#sheet[data-panel=people-defense-pick] button:active:enabled{filter:brightness(.92)}
+#sheet[data-panel=people-defense-pick] button:disabled{
+ opacity:1;color:#746652;border-color:#b6a184;background:#ebdfc9;box-shadow:none
+}
+#sheet[data-panel=people-defense-pick] header button{height:var(--tap);width:calc(var(--tap) * 1.47);font-size:clamp(13px,2.5cqmin,19px)}
+#sheet[data-panel=people-defense-pick] header .close{width:var(--tap);border-radius:50%;font:800 min(22px,var(--tap) * .68)/1.05 Arial}
+.pdp-levels{display:flex;gap:var(--gap)}
+#sheet .pdp-levels [aria-pressed=true],#sheet[data-panel=people-defense-pick] [data-pd-start]:enabled{
+ background:linear-gradient(#96d954,#54a335);color:#112f1a;border-color:#2b6a25;box-shadow:inset 0 1px #e6ffbf,0 2px #356624
+}
+#sheet[data-panel=people-defense-pick] .content{
+ flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ gap:var(--gap);padding:var(--gap) var(--gap) calc(var(--gap) + 1px);
+ overflow:hidden;touch-action:none;font-size:var(--text);outline:none
+}
+.pdp-boss,.pdp-foot{display:flex;align-items:center;justify-content:center;gap:calc(var(--gap) * 2);font-weight:800}
+.pdp-boss{color:#714121;line-height:1.45}
+.pdp-boss strong{color:#9a3e2b}
+.pdp-foot{justify-content:space-between;padding-inline:var(--gap);--action:max(44px,var(--tap))}
+.pdp-health{
+ display:grid;grid-template-columns:auto repeat(3,minmax(44px,1fr));align-items:center;
+ gap:var(--gap);color:#863322;flex:1;max-width:32em
+}
+#sheet[data-panel=people-defense-pick] [data-pd-health]{
+ height:var(--action);display:flex;align-items:center;justify-content:center;gap:.3em;
+ color:#773222;background:linear-gradient(#fff9e8,#ffdfb7);border-color:#bb7043
+}
+.pdp-health small{font:800 max(12px,.92em)/1.42 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.pdp-health span{line-height:1.35}
+#sheet[data-panel=people-defense-pick] [data-pd-health][aria-pressed=true]{
+ color:#fff9dd;background:linear-gradient(#b64633,#902b24);border-color:#73271b;
+ box-shadow:inset 0 0 0 2px #ffca76,0 1px 0 #74241b
+}
+#sheet[data-panel=people-defense-pick] [data-pd-start]{width:clamp(86px,26cqmin,212px);height:var(--action);font-size:clamp(14px,2.6cqmin,20px)}
+@container pd-pick (max-width:860px){
+ #sheet[data-panel=people-defense-pick] [data-pd-health]{flex-direction:column;gap:1px;font-size:clamp(14px,2cqmin,15px)}
+}
+@container pd-pick (max-width:680px){
+ .pdp-foot [role=status]{max-width:7em;white-space:normal;text-align:center;text-wrap:balance}
+}
+@container pd-pick (max-width:475px) and (min-height:261px){
+ .pdp-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:var(--gap);padding:0}
+ .pdp-foot [role=status]{grid-column:1/-1;grid-row:1;max-width:none}
+}
+@container pd-pick (max-width:345px){
+ #sheet[data-panel=people-defense-pick] [data-pd-start]{width:78px}
+}
+.pdp-team{display:grid;min-height:0;gap:var(--gap);grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(var(--players),minmax(0,1fr))}
+.pdp-team[data-count="2"]{--players:2}
+.pdp-team[data-count="3"]{--players:3}
+.pdp-team[data-count="4"]{--players:4}
+.pdp-team [data-pd-seat]{
+ container:pd-seat / size;min-width:0;min-height:0;padding:var(--gap);
+ display:grid;grid-template-rows:var(--tap) minmax(0,1fr) var(--tap) var(--tray);
+ grid-template-columns:minmax(0,1fr);gap:var(--gap);
+ grid-template-areas:"head" "grid" "pages" "tray";
+ border:1px solid color-mix(in srgb,var(--deep) 70%,#321d17);
+ border-radius:14px;background:linear-gradient(155deg,color-mix(in srgb,var(--seat) 42%,#fffcdd),#fff8da 70%);
+ box-shadow:inset 0 2px #fffd,0 1px 1px #90502652
+}
+.pdp-head{grid-area:head;display:flex;gap:var(--gap);align-items:center;font-weight:bold;container-type:inline-size}
+.pdp-head strong{
+ background:linear-gradient(155deg,var(--deep),color-mix(in srgb,var(--deep) 65%,#172339));
+ font:bold clamp(13px,8cqi,22px)/1 Arial;color:white;display:grid;place-items:center;
+ border-radius:35%;height:100%;width:clamp(25px,19cqi,49px);text-shadow:0 1px 2px #33120a
+}
+.pdp-head b{margin-right:auto;font:800 clamp(12px,6cqi,18px)/1.35 Arial;color:#573c21}
+[data-ready=true] .pdp-head b{color:#185927}
+#sheet .pdp-head button{width:clamp(32px,26cqi,78px);height:100%;font-size:clamp(11px,6cqi,17px)}
+#sheet .pdp-head [data-pd-fill]{background:#ffda83;border-color:#b57b29}
+.pdp-grid{
+ grid-area:grid;display:grid;gap:var(--gap);min-width:0;min-height:0;
+ grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));grid-template-rows:repeat(var(--rows,1),minmax(0,1fr))
+}
+#sheet[data-panel=people-defense-pick] [data-pd-card]{
+ grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ background:radial-gradient(ellipse at 50% 45%,var(--tint),#fffdf1 73%);padding:1px 0 2px;
+ border-color:#bf9356;font-size:var(--card-font,12px)
+}
+#sheet[data-panel=people-defense-pick] .pdp-compact [data-pd-card]{
+ grid-template:minmax(0,1fr) / minmax(0,1fr) auto;padding:1px 3px 1px 0;font-size:11px
+}
+#sheet[data-panel=people-defense-pick] [data-pd-card]:disabled{
+ color:#59554b;background:#dedbd1;border-color:#aaa495
+}
+#sheet[data-panel=people-defense-pick] [data-pd-card]:disabled canvas{filter:grayscale(1) brightness(.66);opacity:.7}
+#sheet .pdp-grid [data-pd-card][aria-pressed=true]{
+ background:linear-gradient(#fcffe2,#c6f796);border-color:#34732f;color:#234e1d;
+ box-shadow:inset 0 0 0 1px #519d37,0 1px #38792a
+}
+.pdp-grid [data-order]::after{
+ content:attr(data-order);position:absolute;right:1px;top:1px;color:#fff;background:#30752a;
+ border-radius:50%;width:1.28em;font:bold 12px/1.28 Arial;text-align:center
+}
+.pdp-compact [data-order]::after{left:1px;right:auto}
+.pdp-team canvas{display:block;pointer-events:none;min-width:0;min-height:0;width:100%;height:100%;object-fit:contain}
+.pdp-pages{grid-area:pages;display:grid;align-items:center;grid-template-columns:1fr minmax(36px,32%) 1fr;gap:2px;container-type:inline-size}
+.pdp-page{font:800 clamp(11px,5cqi,16px)/1.35 Arial;text-align:center;font-variant-numeric:tabular-nums}
+#sheet[data-panel=people-defense-pick] .pdp-pages button{height:100%;font:bold 22px/1 Arial}
+.pdp-tray{grid-area:tray;display:grid;gap:var(--gap);grid-template-columns:repeat(var(--slots),minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+#sheet[data-panel=people-defense-pick] [data-pd-slot]{
+ grid-template:minmax(0,1fr) / minmax(0,1fr);border:1px dashed #a78049;color:#86612f;
+ background:#fffae28c;box-shadow:inset 0 2px 4px #6d390d20
+}
+#sheet[data-panel=people-defense-pick] .pdp-next{border:2px dashed #327048;color:#327048;background:#fcffe8}
+#sheet[data-panel=people-defense-pick] [data-pd-slot][data-seed]{
+ border:1px solid var(--deep);background:radial-gradient(ellipse at center,#fffbd3,var(--seat));
+ box-shadow:inset 0 1px 1px #ffffef
+}
+@container pd-pick (max-aspect-ratio: 6/5){
+ .pdp-team[data-count="2"],.pdp-team[data-count="3"]{--players:1}
+ .pdp-team[data-count="4"]{--players:2}
+ .pdp-team[data-count="3"] [data-pd-seat]{
+  grid-template-columns:clamp(116px,37%,220px) minmax(0,1fr);
+  grid-template-rows:var(--tap) minmax(0,1fr) var(--tap);
+  grid-template-areas:"head grid" "tray grid" "pages grid"
+ }
+}
+@container pd-pick (max-width:355px) or (max-height:345px){
+ #sheet[data-panel=people-defense-pick] .inside{--gap:3px;--tap:30px;--tray:33px;--text:12px}
+ #sheet[data-panel=people-defense-pick] h1{font-size:15px}
+ .pdp-boss{font-size:11px}
+ .pdp-team [data-pd-seat]{border-radius:11px}
+}
+@container pd-pick ((max-height:345px) and (min-aspect-ratio:6/5)) or (max-width:345px){
+ #sheet[data-panel=people-defense-pick] .inside{--gap:2px;--tap:28px;--tray:31px}
+ .pdp-head strong{width:23px;font-size:12px}
+ #sheet .pdp-head button{width:30px;font-size:11px}
+}
+@container pd-seat (max-width:120px){
+ #sheet[data-panel=people-defense-pick] .pdp-head button{width:27px;flex:none;font-size:11px}
+ .pdp-head strong{width:21px;font-size:11px}
+ .pdp-head b{font-size:11px}
+}
+@container pd-seat (max-width:98px){
+ .pdp-head b{display:none}
+ .pdp-head strong{margin-right:auto}
+}
+@container pd-pick (min-width:346px) and (max-width:540px){
+ #sheet[data-panel=people-defense-pick] .inside{--gap:3px;--tap:34px;--tray:42px}
+ .pdp-boss{font-size:12px}
+}
+@container pd-pick (max-height:345px) and (min-width:346px){
+ #sheet[data-panel=people-defense-pick] .inside{--gap:2px;--tap:28px;--tray:32px}
+}
+@container pd-pick (max-height:260px) or ((max-height:455px) and (max-aspect-ratio:6/5)){
+ #sheet[data-panel=people-defense-pick] .inside{--gap:2px;--tap:26px;--tray:27px}
+ #sheet[data-panel=people-defense-pick] header{padding-block:0}
+}
+
+/* In the arena the badges are passive, leaving all taps to the shared
+   questions / skills. They use the seat container, including on rotation. */
+/* Update the fill on the same frame as the numeric hit counter. */
+.people-defense-screen[data-difficulty] .pd-vitals .pd-meter i{transition:none}
+.people-defense-screen[data-difficulty] .pd-id{
+ gap:3px;padding:0 2px;background:none;box-shadow:none;font-size:1.05em;line-height:1.4
+}
+.people-defense-screen[data-difficulty] .pd-id:before{display:none}
+.pdr-deck{display:flex;gap:2px;pointer-events:none}
+.pdr-deck canvas{
+ width:clamp(17px,min(6cqw,13cqh),37px);aspect-ratio:1;border-radius:34%;
+ background:#effaffaf;opacity:.86
+}
+.pdr-deck [aria-current=true]{opacity:1;background:#fff5af;outline:2px solid var(--accent);outline-offset:-1px}
+/* Leave room for a four-digit score and a two-digit streak beside the tray. */
+@container seat (min-width:200px) and (max-width:290px){
+ .people-defense-screen[data-difficulty] .pd-info em{display:none}
+ .people-defense-screen[data-difficulty] .pd-info>span :is(svg,img){display:block}
+}
+@media(max-width:610px){
+ .people-defense-screen[data-difficulty] .people-choices{row-gap:min(2px,var(--gap))}
+}
+@container seat (max-width:255px){
+ .people-defense-screen[data-difficulty] .pd-id{flex-direction:column;gap:1px;line-height:1.15}
+ .pdr-deck canvas{width:clamp(13px,9cqw,22px)}
+}
+@container seat (max-width:170px){
+ .people-defense-screen[data-difficulty] .pd-id{padding:0}
+ .people-defense-screen[data-difficulty] .pd-info{padding-inline:1px;column-gap:2px}
+ .people-defense-screen[data-difficulty] .pd-info .pd-health svg{display:none}
+}
+@container seat (max-width:145px){
+ .people-defense-screen[data-difficulty] .pd-info{
+  grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;column-gap:1px
+ }
+ .people-defense-screen[data-difficulty] .pd-info>*{grid-area:auto}
+ .people-defense-screen[data-difficulty] .pd-info>span{display:none}
+ .people-defense-screen[data-difficulty] .pd-info .pd-health span{font-size:9px;word-spacing:-2px}
+ .people-defense-screen[data-difficulty] .pd-info .pd-skill{width:26px}
+}
+@container seat (max-width:117px){
+ .people-defense-screen[data-difficulty] .pd-info .pd-health span{display:none}
+ .people-defense-screen[data-difficulty] .pd-info .pd-health .pd-meter{display:block;height:7px}
+ .pdr-deck canvas{width:11px}
+}
